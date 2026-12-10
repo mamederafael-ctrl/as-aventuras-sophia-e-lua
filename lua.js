@@ -6,6 +6,11 @@
   if (!palco) return;
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lim = (v) => Math.max(0, Math.min(100, v));
+  const img = $("lvImg"), ALT = { feliz: "Lua feliz", come: "Lua comendo biscoito", dorme: "Lua dormindo", brinca: "Lua brincando", triste: "Lua carente" };
+  ["feliz", "come", "dorme", "brinca", "triste"].forEach((n) => { new Image().src = "img/lua-" + n + ".webp"; });
+  const CENA = { feliz: "jardim", come: "cozinha", brinca: "parque", dorme: "quarto", triste: "chuva" };
+  ["jardim", "cozinha", "parque", "quarto", "chuva", "cama"].forEach((n) => { new Image().src = "img/cenas/" + n + ".svg"; });
+  let cur = "feliz", forca = null, tPose;
   let s = { f: 80, h: 80, e: 80 }, dorme = false, cuidados = 0, radiante = false, tFala = 0, tLatido = 0;
 
   // carrega o que foi salvo (validado) e aplica o tempo que passou longe
@@ -47,6 +52,9 @@
     const m = humor();
     $("lvHumor").textContent = "Humor da Lua: " + m.e;
     palco.classList.toggle("triste", m.e === "😢");
+    const p = forca || (dorme ? "dorme" : m.e === "😢" ? "triste" : "feliz");
+    palco.dataset.cena = CENA[p];
+    if (p !== cur) { cur = p; img.src = "img/lua-" + p + ".webp"; img.alt = ALT[p]; }
     palco.classList.toggle("dorme", dorme);
     $("lvDormir").textContent = dorme ? "☀️ Acordar" : "😴 Dormir";
     ["lvComer", "lvBrincar", "lvCarinho"].forEach((id) => ($(id).disabled = dorme));
@@ -61,6 +69,7 @@
       palco.appendChild(e); setTimeout(() => e.remove(), 1600 + i * 120);
     }
   };
+  const pose = (n, ms) => { forca = n; clearTimeout(tPose); tPose = setTimeout(() => { forca = null; pinta(); }, ms); pinta(); };
   const som = (t) => { try { if (typeof somQuiz === "function") somQuiz(t); } catch (e) {} };
   const late = () => { if (Date.now() - tLatido > 1500) { tLatido = Date.now(); try { if (typeof latir === "function") latir(); } catch (e) {} } };
   function cuidou() {
@@ -74,12 +83,12 @@
   }
   $("lvComer").onclick = () => {
     if (s.f >= 95) { fala("Tô cheinha! Mais tarde, tá? 😋", true); return; }
-    solta("🍪", 1, "lv-bis"); setTimeout(() => { anima("come", 1000); solta("😋", 1); }, 700);
+    pose("come", 2200); anima("come", 1000); solta("😋", 1);
     s.f = lim(s.f + 25); s.h = lim(s.h + 3); som("certo"); fala("Nham nham! Que delícia! 🍪", true); cuidou();
   };
   $("lvBrincar").onclick = () => {
     if (s.e < 15) { fala("Tô sem energia… preciso dormir 😴", true); return; }
-    solta("🎾", 1, "lv-bola"); anima("pula", 800); solta("💖", 3);
+    pose("brinca", 1300); anima("pula", 800); solta("💖", 3);
     s.h = lim(s.h + 15); s.e = lim(s.e - 10); s.f = lim(s.f - 5); late(); fala("Au au! Joga de novo! 🎾", true); cuidou();
   };
   const carinho = () => {
@@ -87,7 +96,7 @@
     anima("faz", 650); solta("💖", 2); s.h = lim(s.h + 8); fala(sorteia(FALAS.feliz), true); cuidou();
   };
   $("lvCarinho").onclick = carinho; $("lvLua").onclick = carinho;
-  $("lvDormir").onclick = () => { dorme = !dorme; fala(dorme ? "Boa noite… zzz 🌙" : "Bom dia! Que soninho bom! ☀️", true); pinta(); salva(); };
+  $("lvDormir").onclick = () => { forca = null; clearTimeout(tPose); dorme = !dorme; fala(dorme ? "Boa noite… zzz 🌙" : "Bom dia! Que soninho bom! ☀️", true); pinta(); salva(); };
 
   // o tempo passa: a Lua dá fome e sono; dormindo ela recupera a energia
   setInterval(() => {

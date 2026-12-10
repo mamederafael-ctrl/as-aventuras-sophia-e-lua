@@ -63,6 +63,50 @@ const EPISODIOS = [
       "A receita do Bolo de Chocolate Estrelar",
     ],
   },
+  {
+    id: 5,
+    titulo: "Aventura na Idade dos Dinossauros",
+    categoria: "Aventura",
+    tags: ["Dinossauros", "Aventura"],
+    quadros: 10,
+    img: "img/ep5-dinossauros.jpg",
+    capa: "img/capa-ep5.jpg",
+    resumo: "Sophia e Lua são transportadas para a era dos dinossauros e precisam encontrar o caminho de volta para casa seguindo o rio. Entre um estegossauro curioso e um velociraptor assustador, elas se escondem numa caverna e levam um dente de dinossauro de lembrança.",
+    momentos: ["Um estegossauro curioso perto do rio", "Corrida e esconderijo na caverna", "O dente de dinossauro de lembrança"],
+  },
+  {
+    id: 6,
+    titulo: "O Castelo Encantado",
+    categoria: "Magia",
+    tags: ["Magia", "Enigma"],
+    quadros: 13,
+    img: "img/ep6-castelo-encantado.jpg",
+    capa: "img/capa-ep6.jpg",
+    resumo: "Num castelo cheio de mistérios, a dupla resolve o enigma do espelho mágico, encontra um baú de tesouros e conhece o dragão Dori, guardião do castelo. Depois de ajudar uma fada perdida, elas passam no teste de bondade e ganham o tesouro.",
+    momentos: ["O enigma do espelho mágico", "Dori, o dragão guardião", "A fada perdida e o teste de bondade"],
+  },
+  {
+    id: 7,
+    titulo: "Aventura na Floresta Encantada",
+    categoria: "Magia",
+    tags: ["Floresta", "Fada"],
+    quadros: 10,
+    img: "img/ep7-floresta-encantada.jpg",
+    capa: "img/capa-ep7.jpg",
+    resumo: "Numa floresta mágica cheia de vaga-lumes, a Sophia e a Lua conhecem uma fada e atravessam uma ponte sobre o rio. Quando um macaquinho leva o laço da Sophia, a Lua corre pelos galhos para recuperá-lo. No fim, um unicórnio bebê e um portal levam elas para casa.",
+    momentos: ["A ponte de madeira sobre o rio", "A Lua recupera o laço no alto da árvore", "O unicórnio bebê no arco-íris"],
+  },
+  {
+    id: 8,
+    titulo: "Aventura no Fundo do Mar",
+    categoria: "Aventura",
+    tags: ["Mar", "Natureza"],
+    quadros: 10,
+    img: "img/ep8-fundo-do-mar.jpg",
+    capa: "img/capa-ep8.jpg",
+    resumo: "Mergulhando num recife colorido, Sophia e Lua nadam com golfinhos, cumprimentam o Sr. Tartaruga e encontram um polvo roxo e um navio pirata com tesouro. Depois de fugir de um tubarão, elas acham uma pérola linda e voltam por um portal brilhante.",
+    momentos: ["Os golfinhos e o Sr. Tartaruga", "O navio pirata e o baú de tesouro", "A pérola linda dentro da concha"],
+  },
 ];
 
 const YOUTUBE_URL = "https://www.youtube.com/@SophiaGames1817";
@@ -186,6 +230,91 @@ const QUIZ = [
   {
     p: "Que enfeite a Sophia costuma usar no cabelo?",
     o: ["Uma tiara branca com laço", "Uma coroa", "Um chapéu"],
+    c: 0,
+  },
+  {
+    p: "Para onde Sophia e Lua foram transportadas no episódio dos dinossauros?",
+    o: ["Fundo do mar", "Era dos dinossauros", "Outro planeta"],
+    c: 1,
+  },
+  {
+    p: "Qual dinossauro cheio de placas nas costas elas encontraram perto do rio?",
+    o: ["Estegossauro", "Tiranossauro rex", "Diplodoco"],
+    c: 0,
+  },
+  {
+    p: "Onde elas se esconderam do velociraptor?",
+    o: ["Num barco", "Numa árvore", "Numa caverna"],
+    c: 2,
+  },
+  {
+    p: "O que a Sophia levou de lembrança da era dos dinossauros?",
+    o: ["Um ovo", "Um dente de dinossauro", "Uma pena"],
+    c: 1,
+  },
+  {
+    p: "Qual é o nome do dragão guardião do Castelo Encantado?",
+    o: ["Dori", "Fogo", "Dino"],
+    c: 0,
+  },
+  {
+    p: "Qual era a resposta do enigma do espelho mágico: “Quanto mais você tira, maior fica”?",
+    o: ["Uma sombra", "Um bolo", "Um buraco"],
+    c: 2,
+  },
+  {
+    p: "Que teste o dragão fez para entregar o tesouro?",
+    o: ["De corrida", "De bondade", "De matemática"],
+    c: 1,
+  },
+  {
+    p: "Quem a dupla ajudou, perdida e chorando no castelo?",
+    o: ["Uma fada", "Um fantasma", "Um robô"],
+    c: 0,
+  },
+  {
+    p: "O que o macaquinho pegou da Sophia na floresta encantada?",
+    o: ["Os óculos", "O laço", "O chapéu"],
+    c: 1,
+  },
+  {
+    p: "Quem recuperou o laço correndo pelo galho da árvore?",
+    o: ["A fada", "O unicórnio", "A Lua"],
+    c: 2,
+  },
+  {
+    p: "Que animal mágico apareceu perto da cachoeira com arco-íris?",
+    o: ["Um unicórnio bebê", "Um dragão", "Uma sereia"],
+    c: 0,
+  },
+  {
+    p: "Como elas voltaram para casa na floresta encantada?",
+    o: ["De barco", "Por um portal numa árvore", "De avião"],
+    c: 1,
+  },
+  {
+    p: "Quem a Sophia cumprimentou no fundo do mar chamando de “gigante legal”?",
+    o: ["Sr. Baleia", "Sr. Polvo", "Sr. Tartaruga"],
+    c: 2,
+  },
+  {
+    p: "De que cor era o polvo curioso do fundo do mar?",
+    o: ["Roxo", "Verde", "Laranja"],
+    c: 0,
+  },
+  {
+    p: "O que elas encontraram perto do navio pirata?",
+    o: ["Uma sereia", "Um baú de tesouro", "Um foguete"],
+    c: 1,
+  },
+  {
+    p: "Que perigo fez a Sophia gritar “Corre, Lua!” no fundo do mar?",
+    o: ["Um caranguejo", "Uma baleia", "Um tubarão"],
+    c: 2,
+  },
+  {
+    p: "O que a Sophia achou dentro da concha, perto da caverna?",
+    o: ["Uma pérola", "Uma moeda", "Uma chave"],
     c: 0,
   },
 ];

@@ -1,16 +1,12 @@
 /* ===== Lua Virtual ===== */
 .lv-palco{position:relative;max-width:420px;margin:1rem auto;aspect-ratio:1/1;border-radius:22px;overflow:hidden;border:4px solid var(--roxo);background:linear-gradient(#9fdcff 0 58%,#8fd36a 58% 100%);box-shadow:inset 0 -8px 0 rgba(0,0,0,.08)}
-.lv-palco::before{content:"☁️      ☁️";position:absolute;top:8%;left:0;right:0;text-align:center;font-size:2rem;letter-spacing:3.2rem;opacity:.9;animation:lvNuvem 18s linear infinite alternate}
-.lv-palco::after{content:"🌼  🌷   🌼";position:absolute;bottom:3%;left:0;right:0;text-align:center;font-size:1.4rem;letter-spacing:.6rem;opacity:.85}
-@keyframes lvNuvem{to{transform:translateX(12%)}}
-.lv-lua{position:absolute;left:50%;bottom:10%;width:46%;transform:translateX(-50%);background:none;border:0;padding:0;cursor:var(--pata,pointer);-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:2}
-.lv-lua img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:lvRespira 2.6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.lv-lua{position:absolute;left:50%;bottom:9%;width:66%;height:60%;transform:translateX(-50%);background:none;border:0;padding:0;cursor:var(--pata,pointer);-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:2}
+.lv-lua img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;animation:lvRespira 2.6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
 .lv-palco.pula .lv-lua img{animation:lvPula .7s ease-out}
 .lv-palco.faz .lv-lua img{animation:lvBalanca .6s ease-in-out}
 .lv-palco.come .lv-lua img{animation:lvCome .5s ease-in-out 2}
-.lv-palco.triste .lv-lua img{filter:saturate(.6) drop-shadow(0 8px 6px rgba(0,0,0,.25));animation-duration:4s}
-.lv-palco.dorme .lv-lua img{animation:lvDorme 3.4s ease-in-out infinite;filter:brightness(.72) drop-shadow(0 8px 6px rgba(0,0,0,.25))}
-.lv-palco.dorme{background:linear-gradient(#2c2a6b 0 58%,#3f7a45 58% 100%)}
+.lv-palco.triste .lv-lua img{animation-duration:4s}
+.lv-palco.dorme .lv-lua img{animation:lvDorme 3.4s ease-in-out infinite}
 .lv-zzz{position:absolute;left:58%;bottom:52%;font-weight:900;font-size:1.6rem;color:#fff;opacity:0;z-index:3;pointer-events:none}
 .lv-palco.dorme .lv-zzz{animation:lvZzz 2.4s ease-out infinite}
 @keyframes lvRespira{50%{transform:scaleY(1.025) scaleX(.99)}}
@@ -36,3 +32,13 @@
 .lv-acoes .btn{padding:.6rem 1.1rem}
 .lv-acoes .btn:disabled{opacity:.5}
 @media(prefers-reduced-motion:reduce){.lv-lua img,.lv-palco::before,.lv-palco.dorme .lv-zzz{animation:none!important}.lv-item{animation-duration:.01s!important}}
+
+/* cenários ilustrados: cada estado da Lua tem o seu lugar */
+.lv-fundos{position:absolute;inset:0;z-index:0}
+.lv-fundos .f{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s}
+.f-jardim{background-image:url(img/cenas/jardim.svg)}.f-cozinha{background-image:url(img/cenas/cozinha.svg)}.f-parque{background-image:url(img/cenas/parque.svg)}.f-quarto{background-image:url(img/cenas/quarto.svg)}.f-chuva{background-image:url(img/cenas/chuva.svg)}
+.lv-palco[data-cena="jardim"] .f-jardim,.lv-palco[data-cena="cozinha"] .f-cozinha,.lv-palco[data-cena="parque"] .f-parque,.lv-palco[data-cena="quarto"] .f-quarto,.lv-palco[data-cena="chuva"] .f-chuva{opacity:1}
+.lv-cama{position:absolute;left:50%;bottom:3%;width:92%;height:34%;transform:translateX(-50%);background:url(img/cenas/cama.svg) center/contain no-repeat;opacity:0;transition:opacity .6s;z-index:1}
+.lv-palco[data-cena="quarto"] .lv-cama{opacity:1}
+.lv-palco.dorme .lv-lua{bottom:11%;height:56%}
+.lv-palco[data-cena="quarto"]::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 85% 56%,rgba(255,210,122,.22),transparent 45%),linear-gradient(rgba(20,20,70,.12),rgba(20,20,70,.12))}

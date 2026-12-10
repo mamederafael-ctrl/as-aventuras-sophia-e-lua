@@ -357,8 +357,8 @@
             lendo quadrinhos e descobrindo segredos nas fichas!
           </p>
           <p class="mini-stats">
-            📚 <strong id="nEps" data-alvo="4">0</strong> episódios ·
-            <strong id="nQuadros" data-alvo="26">0</strong> quadros de aventura
+            📚 <strong id="nEps" data-alvo="8">0</strong> episódios ·
+            <strong id="nQuadros" data-alvo="69">0</strong> quadros de aventura
           </p>
           <p class="zerar-linha">
             <button type="button" class="zerar" id="zerarPainel">↺ Recomeçar painel</button>
@@ -562,7 +562,7 @@
             <h3>🌟 Quiz Pet-Estrela</h3>
             <div class="lua-torce" id="luaTorce">
               <img width="512" height="512" loading="lazy" decoding="async"
-                src="img/lua-rosto.webp"
+                src="img/lua-torce.webp"
                 alt="Lua torcendo por você"
                 data-fb="self|🐶|emoji-lua"
               />
@@ -626,7 +626,7 @@
             <h3>🧩 Quebra-cabeça</h3>
             <p class="sub-j">Deslize as peças até montar a foto. Toque numa peça ao lado do espaço vazio!</p>
             <div class="pz-escolha" role="group" aria-label="Escolha a foto">
-              <button class="pz-op on" type="button" data-f="img/sophia-rosto.webp" aria-pressed="true">👧 Sophia</button>
+              <button class="pz-op on" type="button" data-f="img/sophia-puzzle.jpg" aria-pressed="true">👧 Sophia</button>
               <button class="pz-op" type="button" data-f="img/lua-rosto.webp" aria-pressed="false">🐶 Lua</button>
               <button class="pz-op" type="button" data-f="img/parque-puzzle.jpg" aria-pressed="false">🌳 Parque</button>
             </div>
@@ -642,11 +642,13 @@
           <div class="caixa-jogo jx revela" id="luaVirtual">
             <h3>🐶 Lua Virtual</h3>
             <p class="sub-j">Cuide da Lua! Dê biscoito, brinque, faça carinho e coloque-a para dormir. Ela fica esperando você voltar!</p>
-            <div class="lv-palco" id="lvPalco">
+            <div class="lv-palco" id="lvPalco" data-cena="jardim">
+              <div class="lv-fundos" aria-hidden="true"><i class="f f-jardim"></i><i class="f f-cozinha"></i><i class="f f-parque"></i><i class="f f-quarto"></i><i class="f f-chuva"></i></div>
+              <span class="lv-cama" aria-hidden="true"></span>
               <p class="lv-fala" id="lvFala" aria-live="polite"></p>
               <span class="lv-zzz" aria-hidden="true">Z z z</span>
               <button type="button" class="lv-lua" id="lvLua" aria-label="Fazer carinho na Lua">
-                <img src="img/lua-patinha.webp" alt="" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+                <img id="lvImg" src="img/lua-feliz.webp" alt="" width="392" height="720" loading="lazy" decoding="async" draggable="false" />
               </button>
             </div>
             <p class="jg-info" id="lvHumor" aria-live="polite">Humor da Lua: 🙂</p>
