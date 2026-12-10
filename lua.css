@@ -1,0 +1,38 @@
+/* ===== Lua Virtual ===== */
+.lv-palco{position:relative;max-width:420px;margin:1rem auto;aspect-ratio:1/1;border-radius:22px;overflow:hidden;border:4px solid var(--roxo);background:linear-gradient(#9fdcff 0 58%,#8fd36a 58% 100%);box-shadow:inset 0 -8px 0 rgba(0,0,0,.08)}
+.lv-palco::before{content:"☁️      ☁️";position:absolute;top:8%;left:0;right:0;text-align:center;font-size:2rem;letter-spacing:3.2rem;opacity:.9;animation:lvNuvem 18s linear infinite alternate}
+.lv-palco::after{content:"🌼  🌷   🌼";position:absolute;bottom:3%;left:0;right:0;text-align:center;font-size:1.4rem;letter-spacing:.6rem;opacity:.85}
+@keyframes lvNuvem{to{transform:translateX(12%)}}
+.lv-lua{position:absolute;left:50%;bottom:10%;width:46%;transform:translateX(-50%);background:none;border:0;padding:0;cursor:var(--pata,pointer);-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:2}
+.lv-lua img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:lvRespira 2.6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.lv-palco.pula .lv-lua img{animation:lvPula .7s ease-out}
+.lv-palco.faz .lv-lua img{animation:lvBalanca .6s ease-in-out}
+.lv-palco.come .lv-lua img{animation:lvCome .5s ease-in-out 2}
+.lv-palco.triste .lv-lua img{filter:saturate(.6) drop-shadow(0 8px 6px rgba(0,0,0,.25));animation-duration:4s}
+.lv-palco.dorme .lv-lua img{animation:lvDorme 3.4s ease-in-out infinite;filter:brightness(.72) drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.lv-palco.dorme{background:linear-gradient(#2c2a6b 0 58%,#3f7a45 58% 100%)}
+.lv-zzz{position:absolute;left:58%;bottom:52%;font-weight:900;font-size:1.6rem;color:#fff;opacity:0;z-index:3;pointer-events:none}
+.lv-palco.dorme .lv-zzz{animation:lvZzz 2.4s ease-out infinite}
+@keyframes lvRespira{50%{transform:scaleY(1.025) scaleX(.99)}}
+@keyframes lvPula{35%{transform:translateY(-34%) rotate(-4deg)}70%{transform:translateY(-6%)}}
+@keyframes lvBalanca{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes lvCome{50%{transform:scale(1.06,.94)}}
+@keyframes lvDorme{50%{transform:scale(1.02,.97)}}
+@keyframes lvZzz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(24px,-48px) scale(1.4)}}
+.lv-item{position:absolute;font-size:2.2rem;z-index:4;pointer-events:none}
+.lv-bis{left:46%;top:-10%;animation:lvCai .8s ease-in forwards}
+.lv-bola{left:6%;bottom:12%;animation:lvBola 1s ease-out forwards}
+.lv-cor{font-size:1.5rem;animation:lvSobe 1.3s ease-out forwards}
+@keyframes lvCai{to{top:48%;opacity:.2;transform:scale(.6)}}
+@keyframes lvBola{40%{transform:translate(180%,-160%) rotate(200deg)}to{transform:translate(520%,0) rotate(540deg);opacity:.1}}
+@keyframes lvSobe{to{transform:translateY(-110px) scale(1.4);opacity:0}}
+.lv-fala{position:absolute;top:6%;left:50%;transform:translateX(-50%);max-width:86%;background:#fff;color:#2b0a3d;font-weight:800;padding:.45rem .9rem;border:3px solid #2b0a3d;border-radius:16px;text-align:center;z-index:5;font-size:.95rem;line-height:1.25}
+.lv-hud{display:grid;gap:.5rem;max-width:420px;margin:.4rem auto}
+.lv-linha{display:grid;grid-template-columns:7.2rem 1fr;align-items:center;gap:.5rem;font-weight:800;text-align:left}
+.lv-barra{height:16px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden;border:2px solid var(--roxo)}
+.lv-barra i{display:block;height:100%;width:var(--v,50%);border-radius:99px;background:linear-gradient(90deg,#ff7aa8,var(--rosa));transition:width .4s}
+.lv-barra.f i{background:linear-gradient(90deg,#ffd23f,#ff9f1c)}.lv-barra.e i{background:linear-gradient(90deg,#7ad7ff,#3b82f6)}
+.lv-acoes{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:.8rem 0}
+.lv-acoes .btn{padding:.6rem 1.1rem}
+.lv-acoes .btn:disabled{opacity:.5}
+@media(prefers-reduced-motion:reduce){.lv-lua img,.lv-palco::before,.lv-palco.dorme .lv-zzz{animation:none!important}.lv-item{animation-duration:.01s!important}}
