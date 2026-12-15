@@ -150,3 +150,15 @@
     setTimeout(() => { s.remove(); vivas--; }, 850);
   }, { passive: true });
 })();
+
+/* Menu "Jogos": clica em Jogos e abre a lista com todos os jogos, para ir direto a cada um */
+(() => {
+  "use strict";
+  const item = document.getElementById("jogosItem"), link = document.getElementById("jogosLink");
+  if (!item || !link) return;
+  const muda = (abrir) => { item.classList.toggle("aberto", abrir); link.setAttribute("aria-expanded", abrir); };
+  link.addEventListener("click", (e) => { e.preventDefault(); muda(!item.classList.contains("aberto")); });
+  item.querySelectorAll(".submenu a").forEach((a) => a.addEventListener("click", () => muda(false)));
+  document.addEventListener("click", (e) => { if (!item.contains(e.target)) muda(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && item.classList.contains("aberto")) { muda(false); link.focus(); } });
+})();

@@ -1,0 +1,15 @@
+
+/* ===== Menu de Jogos (lista do menu do topo): faixa, moldura dourada e ícones novos ===== */
+.submenu{min-width:17.5rem;padding:3.4rem .9rem 1rem;background:radial-gradient(circle at 50% 0,#4a2a78,#2a1450 70%);border:0;border-radius:20px}
+.submenu::after{content:"";position:absolute;inset:0;border-radius:20px;background:url(img/menu-moldura.webp) center/100% 100% no-repeat;pointer-events:none}
+.mj-topo{position:absolute;left:50%;top:0;width:min(94%,320px);transform:translate(-50%,-40%);z-index:2;pointer-events:none;list-style:none}
+.mj-topo img{display:block;width:100%;height:auto}
+.submenu li{position:relative;z-index:1}
+.submenu a{display:flex;align-items:center;gap:.7rem;margin:.3rem 0;padding:.35rem .75rem;font-weight:800;border-radius:14px;border:2px solid #6d4aa8;background:linear-gradient(#5a3790,#3f2370);white-space:normal}
+.submenu a img{width:36px;height:36px;flex:none}
+.submenu a:hover,.submenu a:focus-visible{background:linear-gradient(#7a4cc0,#5a3790);box-shadow:0 0 12px rgba(255,210,63,.55)}
+.submenu a.dest{border-color:var(--amarelo);background:linear-gradient(#8a3f8f,#6a2a78)}
+@media(max-width:760px){
+  .submenu{position:relative;padding-top:.9rem;margin:.5rem 0}
+  .mj-topo{position:static;transform:none;width:70%;margin:0 auto .3rem}
+}

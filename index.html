@@ -13,10 +13,10 @@
     <meta property="og:description" content="Quadrinhos, jogos e muita fofura com a Sophia e a cachorrinha Lua." />
     <meta property="og:image" content="img/capa-ep4.jpg" />
     <meta property="og:type" content="website" />
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
-<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
-<link rel="apple-touch-icon" href="/favicon-192.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>"
+    />
     <link rel="preload" href="fonts/Nunito-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/Bangers-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -25,9 +25,11 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="polimento.css" />
     <link rel="stylesheet" href="lua.css" />
+    <link rel="stylesheet" href="atelie2.css" />
     <script src="script.js" defer></script>
     <script src="polimento.js" defer></script>
     <script src="lua.js" defer></script>
+    <script src="atelie2.js" defer></script>
   </head>
 
   <body>
@@ -61,7 +63,19 @@
             <li><a href="#personagens">Personagens</a></li>
             <li><a href="#quadrinhos">Quadrinhos</a></li>
             <li><a href="#historia">História</a></li>
-            <li><a href="#jogos">Jogos</a></li>
+            <li class="tem-sub" id="jogosItem">
+              <a href="#jogos" id="jogosLink" data-sub="1" aria-haspopup="true" aria-expanded="false" aria-controls="submenuJogos">Jogos ▾</a>
+              <ul class="submenu" id="submenuJogos" aria-label="Todos os jogos">
+                <li class="mj-topo" aria-hidden="true"><img src="img/menu-faixa.webp" alt="" width="800" height="450" loading="lazy" decoding="async" /></li>
+                <li><a href="#quiz"><img src="img/menu-quiz.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Quiz Pet-Estrela</span></a></li>
+                <li><a href="#memoria"><img src="img/menu-memoria.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Jogo da Memória</span></a></li>
+                <li><a href="#toca"><img src="img/menu-cade-lua.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Cadê a Lua?</span></a></li>
+                <li><a href="#siga"><img src="img/menu-siga.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Siga a Lua</span></a></li>
+                <li><a href="#quebra"><img src="img/menu-quebra.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Quebra-cabeça</span></a></li>
+                <li><a href="#luaVirtual"><img src="img/menu-virtual.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Lua Virtual</span></a></li>
+                <li><a class="dest" href="#atelie"><img src="img/menu-atelie.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Ateliê da Sophia e da Lua</span></a></li>
+              </ul>
+            </li>
           </ul>
         </nav>
       </div>
@@ -558,7 +572,7 @@
         <div class="container">
           <h2 class="revela">Jogos da Sophia e da Lua</h2>
           <p class="sub revela">Mostre que você conhece a Sophia e a Lua!</p>
-          <div class="caixa-jogo revela">
+          <div class="caixa-jogo revela" id="quiz">
             <h3>🌟 Quiz Pet-Estrela</h3>
             <div class="lua-torce" id="luaTorce">
               <img width="512" height="512" loading="lazy" decoding="async"
@@ -575,7 +589,7 @@
             <p id="pergunta"></p>
             <div id="opcoes"></div>
             <p id="placar"></p>
-            <div class="pose">
+            <div class="pose" id="pose">
               <h3>📸 Pose de Estrela</h3>
               <p>Lembre-se: não importa o tamanho, você é única!</p>
               <img width="512" height="512" decoding="async"
@@ -667,14 +681,26 @@
 
           <div class="caixa-jogo atelie revela" id="atelie">
             <h3>👗 Ateliê da Sophia e da Lua</h3>
-            <p class="sub-j">Escolha roupas e acessórios e monte o look mais lindo!</p>
-            <div class="cena f0" id="cena" aria-label="Sophia e Lua vestidas com os looks escolhidos"></div>
-            <div class="abas" id="abasAtelie" role="tablist"></div>
-            <div id="opcoesAtelie" role="tabpanel"></div>
-            <div id="ateStatus" class="sr-only" role="status" aria-live="polite"></div>
+            <p class="sub-j">Monte o look misturando blusas, saias, shorts e vestidos, e arrume a Lua. Toque nelas para brincar!</p>
+            <div class="at-cena" id="atCena">
+              <div class="at-sophia" id="atSophia" role="button" tabindex="0"></div>
+              <div class="at-lua" id="atLua" role="button" tabindex="0"></div>
+            </div>
+            <div class="at-abas" id="atAbas" role="tablist">
+              <button type="button" class="aba" role="tab" data-aba="roupas">👗 Roupas</button>
+              <button type="button" class="aba" role="tab" data-aba="acess">🎀 Acessórios</button>
+              <button type="button" class="aba" role="tab" data-aba="lua">🐶 Lua</button>
+            </div>
+            <div class="at-painel" id="atPainel" role="tabpanel"></div>
+            <div id="atStatus" class="sr-only" role="status" aria-live="polite"></div>
             <div class="acoes-atelie">
-              <button class="btn" type="button" id="ateSurpresa">🎲 Surpresa</button>
-              <button class="btn" type="button" id="ateLimpar">🧹 Limpar</button>
+              <button class="btn" type="button" id="atSurpresa">🎲 Surpresa</button>
+              <button class="btn" type="button" id="atLimpar">🧹 Limpar</button>
+              <button class="btn amarelo" type="button" id="atFoto">📸 Salvar foto</button>
+            </div>
+            <div hidden aria-hidden="true">
+              <div class="cena f0" id="cena"></div><div id="abasAtelie"></div><div id="opcoesAtelie"></div><div id="ateStatus"></div>
+              <button type="button" id="ateSurpresa"></button><button type="button" id="ateLimpar"></button>
             </div>
           </div>
         </div>

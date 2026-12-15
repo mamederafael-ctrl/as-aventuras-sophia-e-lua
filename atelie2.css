@@ -1,0 +1,18 @@
+/* ===== Ateliê 2.0: manequins da Sophia e da Lua, looks em camadas e cenários ===== */
+.at-cena{position:relative;max-width:780px;margin:1rem auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:4px solid var(--roxo);background:#f6d9e8 url(img/cenas/closet.webp) center/cover no-repeat;touch-action:manipulation}
+.at-sophia,.at-lua{position:absolute;bottom:7%;cursor:var(--pata,pointer);transform-origin:50% 100%;animation:atResp 3.4s ease-in-out infinite;filter:drop-shadow(0 5px 4px rgba(0,0,0,.22));-webkit-tap-highlight-color:transparent;outline-offset:4px}
+.at-sophia{left:30%;height:72%;aspect-ratio:450/756}
+.at-lua{animation-name:atRespLua;animation-duration:2.6s;right:26%;height:49.2%;aspect-ratio:310/516;animation-delay:-1.2s}
+@media(max-width:600px){.at-sophia{left:24%;height:80%}.at-lua{right:20%;height:54.7%}}
+.at-sophia::before,.at-lua::before{content:"";position:absolute;left:8%;right:8%;bottom:-1.5%;height:5%;border-radius:50%;background:rgba(0,0,0,.2);filter:blur(3px)}
+.at-sophia img,.at-lua img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.at-pula{animation:atPula .65s ease-out}
+@keyframes atResp{0%,100%{transform:rotate(-.7deg) scaleY(1)}50%{transform:rotate(.7deg) scaleY(1.012)}}
+@keyframes atRespLua{0%,100%{transform:rotate(1.3deg) scaleY(1)}50%{transform:rotate(-1.3deg) scaleY(1.02)}}
+@keyframes atPula{35%{transform:translateY(-7%) rotate(-2deg)}70%{transform:translateY(-1%)}}
+.at-abas{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}
+.at-painel{max-width:640px;margin:0 auto;text-align:left}
+.at-painel .chip{padding:.3rem .5rem;min-width:5.2rem}
+.at-th{display:block;width:3.6rem;height:4.6rem;object-fit:contain;margin:0 auto .15rem}
+.at-th.nada{display:grid;place-items:center;font-size:1.8rem}
+@media(prefers-reduced-motion:reduce){.at-sophia,.at-lua,.at-pula{animation:none!important}}

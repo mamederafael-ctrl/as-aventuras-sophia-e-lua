@@ -451,7 +451,7 @@ desenhaPainel(false);
 const menu = $("#menu");
 $("#menuBtn").onclick = () => menu.classList.toggle("aberto");
 menu
-  .querySelectorAll("a")
+  .querySelectorAll("a:not([data-sub])")
   .forEach((a) => (a.onclick = () => menu.classList.remove("aberto")));
 
 addEventListener(
