@@ -1,0 +1,147 @@
+/* ===== Transição "carregando" ao abrir o Ateliê pelo menu Jogos ===== */
+
+/* cortina rosa: cresce a partir do ponto clicado, cobre a tela toda e depois some */
+#transAtelie {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(circle at 50% 40%, #ff5fb0, var(--rosa) 55%, #7a0050);
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  visibility: hidden;
+  pointer-events: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+#transAtelie.abre {
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+#transAtelie.abre.fecha {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+#transAtelie .pata {
+  font-size: 5rem;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.25));
+  animation: pula 0.7s infinite alternate;
+}
+#transAtelie p {
+  margin: 0.2rem 0 1rem;
+  font-family: "Bangers Local", "Bangers", cursive;
+  font-size: 1.8rem;
+  -webkit-text-stroke: 1.5px #2b0a3d;
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+/* barrinha de carregamento */
+#transAtelie .ta-barra {
+  width: min(70vw, 240px);
+  height: 16px;
+  margin: 0 auto;
+  border: 3px solid #2b0a3d;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+#transAtelie .ta-barra i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--amarelo, #ffd23f);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+#transAtelie.abre .ta-barra i {
+  animation: taEncher var(--dur, 1s) ease-out forwards;
+  animation-delay: 0.3s;
+}
+@keyframes taEncher {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ===== o Ateliê vira uma "página" própria, ocupando a tela toda ===== */
+html.at-cheia { overflow: hidden; }
+.caixa-jogo.atelie.at-tela {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 3rem 1rem 2rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.caixa-jogo.atelie.at-tela:hover { transform: none; }
+.at-tela .titulo-atelie img { width: min(100%, 320px); }
+/* a cena cresce o quanto couber na altura da tela */
+.at-tela .at-cena {
+  max-width: min(100%, 100rem, max(22rem, calc((100vh - 14rem) * 16 / 9)));
+  max-width: min(100%, 100rem, max(22rem, calc((100svh - 14rem) * 16 / 9)));
+}
+.at-tela .at-painel { max-width: 70rem; }
+/* botão de voltar: pequeno, no canto, numa faixa própria acima do título */
+.btn.at-voltar {
+  display: none;
+  position: fixed;
+  top: 0.6rem;
+  left: 0.8rem;
+  z-index: 76;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  min-height: 0;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  border-width: 2px;
+  border-radius: 99px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+.btn.at-voltar:hover { transform: translateY(-1px); }
+.btn.at-voltar:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
+html.at-cheia .btn.at-voltar { display: inline-flex; }
+/* música e volume continuam acessíveis por cima do ateliê; o botão de subir não faz sentido aqui */
+html.at-cheia .musica, html.at-cheia .vol, html.at-cheia .faixas { z-index: 75; }
+html.at-cheia #topoBtn { display: none; }
+@media (max-width: 600px) {
+  .caixa-jogo.atelie.at-tela { padding: 3rem 0.5rem 6rem; }
+}
+
+/* o Ateliê aparece com um zoom suave */
+.caixa-jogo.atelie.atelie-entra {
+  animation: ateEntra 0.7s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+}
+@keyframes ateEntra {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #transAtelie {
+    display: none;
+  }
+  .caixa-jogo.atelie.atelie-entra {
+    animation: none;
+  }
+}
