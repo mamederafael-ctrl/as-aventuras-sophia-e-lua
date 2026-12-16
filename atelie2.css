@@ -1,5 +1,5 @@
 /* ===== Ateliê 2.0: manequins da Sophia e da Lua, looks em camadas e cenários ===== */
-.at-cena{position:relative;max-width:780px;margin:1rem auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:4px solid var(--roxo);background:#f6d9e8 url(img/cenas/closet.webp) center/cover no-repeat;touch-action:manipulation}
+.at-cena{position:relative;max-width:min(100%,62rem);margin:1rem auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:4px solid var(--roxo);background:#f6d9e8 url(img/cenas/closet.webp) center/cover no-repeat;touch-action:manipulation}
 .at-sophia,.at-lua{position:absolute;bottom:7%;cursor:var(--pata,pointer);transform-origin:50% 100%;animation:atResp 3.4s ease-in-out infinite;filter:drop-shadow(0 5px 4px rgba(0,0,0,.22));-webkit-tap-highlight-color:transparent;outline-offset:4px}
 .at-sophia{left:30%;height:72%;aspect-ratio:450/756}
 .at-lua{animation-name:atRespLua;animation-duration:2.6s;right:26%;height:49.2%;aspect-ratio:310/516;animation-delay:-1.2s}
@@ -11,7 +11,7 @@
 @keyframes atRespLua{0%,100%{transform:rotate(1.3deg) scaleY(1)}50%{transform:rotate(-1.3deg) scaleY(1.02)}}
 @keyframes atPula{35%{transform:translateY(-7%) rotate(-2deg)}70%{transform:translateY(-1%)}}
 .at-abas{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}
-.at-painel{max-width:640px;margin:0 auto;text-align:left}
+.at-painel{max-width:52rem;margin:0 auto;text-align:left}
 .at-painel .chip{padding:.3rem .5rem;min-width:5.2rem}
 .at-th{display:block;width:3.6rem;height:4.6rem;object-fit:contain;margin:0 auto .15rem}
 .at-th.nada{display:grid;place-items:center;font-size:1.8rem}
@@ -29,3 +29,43 @@
 @keyframes atAbaPop{0%{transform:scale(.9)}60%{transform:scale(1.13)}100%{transform:scale(1.07)}}
 @media(max-width:600px){.at-abas .aba{width:calc(50% - .6rem);max-width:140px}}
 @media(prefers-reduced-motion:reduce){.at-abas .aba,.at-abas .aba.on{transition:none;animation:none}}
+
+/* título do Ateliê: imagem no lugar do texto (o alt mantém o nome para leitores de tela) */
+.caixa-jogo.atelie .titulo-atelie{margin:0 auto .3rem;line-height:0;text-align:center}
+.caixa-jogo.atelie .titulo-atelie img{display:block;width:min(100%,620px);height:auto;margin:0 auto}
+.atelie .sub-j{text-align:center}
+
+/* Ateliê mais largo: a caixa ocupa todo o container e a cena (16:9) cresce junto.
+   Sophia e Lua usam % da cena, então aumentam na mesma proporção. */
+.caixa-jogo.atelie{max-width:100%}
+@media(max-width:600px){
+  /* no celular, menos margem interna para a cena ocupar mais da tela */
+  .caixa-jogo.atelie{padding:1rem .6rem}
+  .caixa-jogo.atelie .at-cena{border-radius:16px}
+}
+
+/* ===== Guarda-roupa: cada categoria é uma gaveta que abre com as peças (uma por vez) ===== */
+.at-painel{display:grid;gap:.6rem}
+.gaveta{border:3px solid var(--roxo);border-radius:18px;background:var(--card);overflow:hidden}
+.gaveta h4{margin:0;font:inherit}
+.gaveta-btn{display:flex;align-items:center;gap:.7rem;width:100%;min-height:3.6rem;padding:.4rem .8rem;border:0;background:var(--rosa-claro);color:var(--texto);font:inherit;font-weight:800;text-align:left;cursor:var(--pata,pointer);transition:background .2s,color .2s}
+.gaveta-btn:focus-visible{outline:3px solid var(--amarelo);outline-offset:-6px}
+.gv-rot{flex:1 1 auto;font-size:1.05rem}
+.gv-atual{display:flex;align-items:center;gap:.4rem;min-width:0;font-size:.8rem}
+.gv-mini .at-th{width:2.1rem;height:2.7rem;margin:0}
+.gv-mini .at-th.nada{font-size:1.2rem}
+.gv-nome{max-width:11rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gv-puxador{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border:3px solid #000;border-radius:50%;background:var(--amarelo);color:#000;font-size:.9rem;line-height:1;transition:transform .3s}
+.gaveta.aberta .gaveta-btn{background:var(--roxo);color:#fff}
+.gaveta.aberta .gv-puxador{transform:rotate(180deg)}
+.gaveta-corpo{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
+.gaveta.aberta .gaveta-corpo{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.gaveta-int{min-height:0;overflow:hidden}
+.gaveta .chips{justify-content:center;gap:.5rem;padding:.8rem}
+@media(max-width:600px){
+  .gv-nome{max-width:6rem}
+  /* no celular as peças ficam numa fileira que se arrasta para o lado, sem alongar a página */
+  .gaveta .chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:1rem}
+  .gaveta .chip{flex:0 0 auto;scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){.gaveta-corpo,.gv-puxador,.gaveta-btn{transition:none}}

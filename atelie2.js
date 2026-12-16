@@ -20,7 +20,7 @@
   const PAD = { inteiro: "", top: "", bottom: "short", sapato: "tenis", cabeca: "", mochila: "", lua: "", lua2: "" };
   const GRUPOS = { roupas: [["top", "👚 Blusas e casacos"], ["bottom", "👖 Parte de baixo"], ["inteiro", "👗 Vestidos e macacão"]], acess: [["cabeca", "🎀 Cabeça"], ["mochila", "🎒 Mochila e bolsa"]], calcados: [["sapato", "👟 Calçados"]], lua: [["lua", "🎩 Chapéus e óculos da Lua"], ["lua2", "🧣 Pescoço e brinquedo da Lua"]] };
   const valido = (g, v) => D[g].some((o) => o[0] === v);
-  let st = { ...PAD }, aba = "roupas", pronto = false;
+  let st = { ...PAD }, aba = "roupas", aberto = "top", pronto = false;
   try {
     const x = JSON.parse(localStorage.getItem("atelie2") || "{}");
     if (x && typeof x === "object") for (const g in PAD) if (typeof x[g] === "string" && valido(g, x[g])) st[g] = x[g];
@@ -44,22 +44,38 @@
     const t = { top: "top-" + v, bottom: "bottom-" + v, inteiro: "inteiro-" + v, sapato: "sap-" + v, cabeca: "cab-" + v, mochila: v === "bolsa" ? "bolsa-coracao" : "mochila", lua: "lua-" + v, lua2: "lua-" + v }[g];
     return `<img class="at-th" src="${IMG}t-${t}.webp" alt="" loading="lazy" decoding="async">`;
   };
+  // guarda-roupa: cada categoria é uma gaveta; só uma fica aberta por vez, então a lista não fica enorme
+  const gaveta = ([g, rot]) => {
+    const on = g === aberto;
+    const chips = D[g].map(([v, n]) => `<button type="button" class="chip${st[g] === v ? " on" : ""}" data-g="${g}" data-v="${v}" aria-pressed="${st[g] === v}">${thumb(g, v)}<small>${n}</small></button>`).join("");
+    return `<section class="gaveta${on ? " aberta" : ""}" data-gaveta="${g}"><h4><button type="button" class="gaveta-btn" id="gb-${g}" data-gaveta="${g}" aria-expanded="${on}" aria-controls="gv-${g}"><span class="gv-rot">${rot}</span><span class="gv-atual"><span class="gv-mini">${thumb(g, st[g])}</span><span class="gv-nome">${nome(g, st[g])}</span></span><span class="gv-puxador" aria-hidden="true">▾</span></button></h4><div class="gaveta-corpo" id="gv-${g}" role="region" aria-labelledby="gb-${g}"><div class="gaveta-int"><div class="chips">${chips}</div></div></div></section>`;
+  };
   function painel() {
     document.querySelectorAll("#atAbas .aba").forEach((b) => { const on = b.dataset.aba === aba; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-    $("#atPainel").innerHTML = GRUPOS[aba].map(([g, rot]) => `<div class="grupo"><b>${rot}</b><div class="chips">${D[g].map(([v, n]) => `<button type="button" class="chip${st[g] === v ? " on" : ""}" data-g="${g}" data-v="${v}" aria-pressed="${st[g] === v}">${thumb(g, v)}<small>${n}</small></button>`).join("")}</div></div>`).join("");
+    $("#atPainel").innerHTML = GRUPOS[aba].map(gaveta).join("");
   }
+  // atualiza só as marcações (sem refazer a lista), para não perder a rolagem lateral das peças no celular
+  function marca() {
+    document.querySelectorAll("#atPainel .chip").forEach((b) => { const on = st[b.dataset.g] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    document.querySelectorAll("#atPainel .gaveta").forEach((sec) => { const g = sec.dataset.gaveta; sec.querySelector(".gv-mini").innerHTML = thumb(g, st[g]); sec.querySelector(".gv-nome").textContent = nome(g, st[g]); });
+  }
+  const abreGaveta = (g) => {
+    aberto = aberto === g ? "" : g;
+    document.querySelectorAll("#atPainel .gaveta").forEach((sec) => { const on = sec.dataset.gaveta === aberto; sec.classList.toggle("aberta", on); sec.querySelector(".gaveta-btn").setAttribute("aria-expanded", on); });
+  };
   const avisa = (t) => ($("#atStatus").textContent = t);
   const recompensa = (x, y) => { try { vestiu(x, y); } catch (e) {} };
   const salto = (el) => { el.classList.remove("at-pula"); void el.offsetWidth; el.classList.add("at-pula"); setTimeout(() => el.classList.remove("at-pula"), 700); };
 
-  $("#atAbas").onclick = (e) => { const b = e.target.closest("[data-aba]"); if (b) { aba = b.dataset.aba; painel(); } };
+  $("#atAbas").onclick = (e) => { const b = e.target.closest("[data-aba]"); if (b) { aba = b.dataset.aba; aberto = GRUPOS[aba][0][0]; painel(); } };
   $("#atPainel").onclick = (e) => {
+    const gb = e.target.closest(".gaveta-btn"); if (gb) { abreGaveta(gb.dataset.gaveta); return; }
     const b = e.target.closest(".chip"); if (!b) return;
     const g = b.dataset.g, v = b.dataset.v;
     st[g] = v;
     if (g === "inteiro" && v) { st.top = ""; st.bottom = ""; }           // vestido/macacão substitui blusa e parte de baixo
     if ((g === "top" || g === "bottom") && v) st.inteiro = "";
-    salva(); desenha(); painel(); avisa(`${nome(g, v)} escolhido.`);
+    salva(); desenha(); marca(); avisa(`${nome(g, v)} escolhido.`);
     const r = b.getBoundingClientRect(); recompensa(r.left + r.width / 2, r.top);
     salto(g === "lua" ? $("#atLua") : $("#atSophia"));
   };
@@ -67,11 +83,11 @@
   $("#atSurpresa").onclick = (e) => {
     const inteiro = Math.random() < 0.3 ? rnd(D.inteiro.slice(1)) : "";
     st = { inteiro, top: inteiro ? "" : rnd(D.top.slice(1)), bottom: inteiro ? "" : rnd(D.bottom.slice(1)), sapato: rnd(D.sapato), cabeca: Math.random() < 0.4 ? rnd(D.cabeca.slice(1)) : "", mochila: Math.random() < 0.3 ? rnd(D.mochila.slice(1)) : "", lua: rnd(D.lua), lua2: Math.random() < 0.5 ? rnd(D.lua2.slice(1)) : "" };
-    salva(); desenha(); painel(); avisa("Look sorteado!");
+    salva(); desenha(); marca(); avisa("Look sorteado!");
     const r = e.currentTarget.getBoundingClientRect();
     try { confete(r.left + r.width / 2, r.top, 60); } catch (x) {} recompensa(r.left + r.width / 2, r.top);
   };
-  $("#atLimpar").onclick = () => { st = { ...PAD }; salva(); desenha(); painel(); avisa("Voltou ao começo."); };
+  $("#atLimpar").onclick = () => { st = { ...PAD }; salva(); desenha(); marca(); avisa("Voltou ao começo."); };
 
   const bate = (el, lua) => {
     salto(el); const r = el.getBoundingClientRect();
