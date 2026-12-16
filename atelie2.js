@@ -18,7 +18,7 @@
     lua2: [["", "Nada"], ["coleira", "Coleira rosa"], ["lenco", "Lenço de bolinhas"], ["osso", "Osso de brinquedo"]],
   };
   const PAD = { inteiro: "", top: "", bottom: "short", sapato: "tenis", cabeca: "", mochila: "", lua: "", lua2: "" };
-  const GRUPOS = { roupas: [["top", "👚 Blusas e casacos"], ["bottom", "👖 Parte de baixo"], ["inteiro", "👗 Vestidos e macacão"]], acess: [["sapato", "👟 Sapatos"], ["cabeca", "🎀 Cabeça"], ["mochila", "🎒 Mochila e bolsa"]], lua: [["lua", "🎩 Chapéus e óculos da Lua"], ["lua2", "🧣 Pescoço e brinquedo da Lua"]] };
+  const GRUPOS = { roupas: [["top", "👚 Blusas e casacos"], ["bottom", "👖 Parte de baixo"], ["inteiro", "👗 Vestidos e macacão"]], acess: [["cabeca", "🎀 Cabeça"], ["mochila", "🎒 Mochila e bolsa"]], calcados: [["sapato", "👟 Calçados"]], lua: [["lua", "🎩 Chapéus e óculos da Lua"], ["lua2", "🧣 Pescoço e brinquedo da Lua"]] };
   const valido = (g, v) => D[g].some((o) => o[0] === v);
   let st = { ...PAD }, aba = "roupas", pronto = false;
   try {

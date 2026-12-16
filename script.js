@@ -460,11 +460,9 @@ addEventListener(
     const h = document.documentElement;
     $("#progresso").style.width =
       (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
-    $("#topoBtn").classList.toggle("ver", h.scrollTop > 600);
   },
   { passive: true },
 );
-$("#topoBtn").onclick = () => scrollTo({ top: 0 });
 
 const links = [...menu.querySelectorAll("a")];
 const obsSecao = new IntersectionObserver(
@@ -603,8 +601,12 @@ function somQuiz(tipo) {
 }
 
 const musica = $("#musica"),
-  mBtn = $("#musicaBtn"),
-  VOL = 0.6;
+  mBtn = $("#musicaBtn");
+let VOL = 0.6; // volume da música (0 a 1); o controle de volume 🔊 muda este valor
+try {
+  const sv = parseFloat(localStorage.getItem("musicaVol"));
+  if (isFinite(sv)) VOL = Math.max(0, Math.min(1, sv));
+} catch (e) {}
 let querTocar = true;
 try {
   querTocar = localStorage.getItem("musica") !== "off";
@@ -618,7 +620,7 @@ function atualizaBtn() {
   const t = !musica.paused;
   mBtn.classList.toggle("tocando", t);
   mBtn.setAttribute("aria-pressed", t);
-  mBtn.title = t ? "Desligar a música" : "Ligar a música";
+  mBtn.title = t ? "Música tocando (volume: botão 🔊)" : "Ligar a música";
   if (!atualizaBtn.temp) $("#musicaRotulo").textContent = mBtn.title;
 }
 function mostraRotulo(txt, ms = 2200) {
@@ -709,10 +711,7 @@ mBtn.onclick = () => {
     comecar(800).catch(() => {});
     mostraRotulo("🎵 Música ligada");
   } else {
-    querTocar = false;
-    guarda("off");
-    fade(0, 600);
-    mostraRotulo("Música desligada");
+    mostraRotulo("🎵 Use o botão 🔊 para o volume"); // a música não para mais por aqui
   }
 };
 musica.addEventListener("error", () =>
@@ -722,7 +721,7 @@ musica.addEventListener("error", () =>
 );
 function abaixaMusica() {
   if (musica.paused || musica.volume < VOL - 0.02) return;
-  musica.volume = 0.2;
+  musica.volume = Math.min(0.2, VOL * 0.35); // abaixa só um pouco (e nunca sobe se o volume já está baixo)
   setTimeout(() => {
     if (!musica.paused) musica.volume = VOL;
   }, 1400);
@@ -1409,6 +1408,7 @@ function sophiaItens(s) {
   if (s.rosto === 2) front += P("rosto", 2) || MASCARA(21, giro);
   if (s.cabeca === 1) front += P("cabeca", 1) || ao(211, 62, 50, 8) + sombra(COROA, "translate(211 60) rotate(-5) scale(.88)");
   if (s.cabeca === 2) front += P("cabeca", 2) || ao(210, 60, 54, 9, 0.38) + sombra(CARTOLA, "translate(210 56) rotate(-5) scale(.86)");
+
   if (s.cabeca === 3)
     front +=
       P("cabeca", 3) ||

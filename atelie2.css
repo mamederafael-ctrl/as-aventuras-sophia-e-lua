@@ -16,3 +16,16 @@
 .at-th{display:block;width:3.6rem;height:4.6rem;object-fit:contain;margin:0 auto .15rem}
 .at-th.nada{display:grid;place-items:center;font-size:1.8rem}
 @media(prefers-reduced-motion:reduce){.at-sophia,.at-lua,.at-pula{animation:none!important}}
+
+/* abas do Ateliê: botões ilustrados (Roupas, Acessórios, Calçados, Lua) */
+.at-abas{gap:.5rem .6rem;margin:1rem 0 .6rem}
+.at-abas .aba{width:clamp(100px,15vw,150px);padding:0;border:0;border-radius:0;background:none;line-height:0;cursor:var(--pata,pointer);opacity:.8;filter:saturate(.85);transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .2s,filter .2s}
+.at-abas .aba img{display:block;width:100%;height:auto;pointer-events:none}
+.at-abas .aba:hover{transform:translateY(-3px) scale(1.04);opacity:1}
+.at-abas .aba.on{background:none;opacity:1;filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 4px 0 rgba(0,0,0,.25));transform:scale(1.07)}
+.at-abas .aba.on{animation:atAbaPop .4s cubic-bezier(.34,1.56,.64,1)}
+.at-abas .aba.on:hover{transform:translateY(-3px) scale(1.1)}
+.at-abas .aba:active,.at-abas .aba.on:active{transform:scale(.95)}
+@keyframes atAbaPop{0%{transform:scale(.9)}60%{transform:scale(1.13)}100%{transform:scale(1.07)}}
+@media(max-width:600px){.at-abas .aba{width:calc(50% - .6rem);max-width:140px}}
+@media(prefers-reduced-motion:reduce){.at-abas .aba,.at-abas .aba.on{transition:none;animation:none}}

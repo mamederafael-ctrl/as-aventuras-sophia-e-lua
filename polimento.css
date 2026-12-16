@@ -1,132 +1,662 @@
 /* ===== polimento.css: camada final de acabamento (carregar DEPOIS de style.css) ===== */
-:root{--elastico:cubic-bezier(.34,1.56,.64,1)}
-:focus-visible{outline:4px solid var(--amarelo);outline-offset:3px;border-radius:8px}
-.pular{position:fixed;left:1rem;top:-5rem;z-index:200;background:var(--amarelo);color:#2b1b00;font-weight:800;padding:.6rem 1.2rem;border-radius:999px;border:3px solid #000;transition:top .2s}
-.pular:focus{top:1rem}
-body{background:radial-gradient(circle at 1px 1px,rgba(230,0,126,.08) 1.5px,transparent 1.7px) 0 0/28px 28px,var(--fundo)}
+:root {
+  --elastico: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+:focus-visible {
+  outline: 4px solid var(--amarelo);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.pular {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 200;
+  background: var(--amarelo);
+  color: #2b1b00;
+  font-weight: 800;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 3px solid #000;
+  transition: top 0.2s;
+}
+.pular:focus {
+  top: 1rem;
+}
+body {
+  background:
+    radial-gradient(
+        circle at 1px 1px,
+        rgba(230, 0, 126, 0.08) 1.5px,
+        transparent 1.7px
+      )
+      0 0/28px 28px,
+    var(--fundo);
+}
 
 /* barra de progresso e cabeçalho */
-#progresso{height:6px;background:linear-gradient(90deg,var(--rosa),var(--amarelo),var(--azul));box-shadow:0 0 10px rgba(255,210,63,.8);border-radius:0 6px 6px 0}
-header.topo{background:rgba(230,0,126,.9);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4)}
-header.topo .container{transition:padding .25s}
-header.topo.rolou .container{padding:.3rem 0}
-header.topo.rolou{box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.logo{text-shadow:2px 2px 0 rgba(0,0,0,.25);transition:transform .25s var(--elastico)}
-.logo:hover{transform:rotate(-4deg) scale(1.08)}
-nav a{border-bottom:0;border-radius:999px;padding:.35rem .95rem;transition:background .2s,transform .2s var(--elastico)}
-nav a:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
-nav a.ativo{background:var(--amarelo);color:#2b1b00}
-nav.aberto{animation:desce .25s ease-out}
-@keyframes desce{from{opacity:0;transform:translateY(-10px)}}
+#progresso {
+  height: 6px;
+  background: linear-gradient(90deg, var(--rosa), var(--amarelo), var(--azul));
+  box-shadow: 0 0 10px rgba(255, 210, 63, 0.8);
+  border-radius: 0 6px 6px 0;
+}
+header.topo {
+  background: rgba(230, 0, 126, 0.9);
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+}
+header.topo .container {
+  transition: padding 0.25s;
+}
+header.topo.rolou .container {
+  padding: 0.3rem 0;
+}
+header.topo.rolou {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.logo {
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s var(--elastico);
+}
+.logo:hover {
+  transform: rotate(-4deg) scale(1.08);
+}
+nav a {
+  border-bottom: 0;
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  transition:
+    background 0.2s,
+    transform 0.2s var(--elastico);
+}
+nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+nav a.ativo {
+  background: var(--amarelo);
+  color: #2b1b00;
+}
+nav.aberto {
+  animation: desce 0.25s ease-out;
+}
+@keyframes desce {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
 
 /* títulos em estilo gibi */
-.hero h1{color:var(--rosa);-webkit-text-stroke:3px #2b0a3d;paint-order:stroke fill;text-shadow:4px 4px 0 var(--amarelo),8px 8px 0 rgba(0,0,0,.35);animation:tituloPop .9s var(--elastico) .25s backwards}
-@keyframes tituloPop{from{opacity:0;transform:scale(.6) rotate(-4deg)}}
-section h2{-webkit-text-stroke:2px #2b0a3d;paint-order:stroke fill;text-shadow:3px 3px 0 var(--amarelo)}
-section h2::after{content:"🐾 🐾 🐾";display:block;font-size:.9rem;letter-spacing:.6rem;margin-top:.2rem;opacity:.7;-webkit-text-stroke:0;text-shadow:none}
-.canal h2,.painel-titulo{-webkit-text-stroke:2px #2b0a3d}
-.canal h2{text-shadow:3px 3px 0 var(--rosa)}
+.hero h1 {
+  color: var(--rosa);
+  -webkit-text-stroke: 3px #2b0a3d;
+  paint-order: stroke fill;
+  text-shadow:
+    4px 4px 0 var(--amarelo),
+    8px 8px 0 rgba(0, 0, 0, 0.35);
+  animation: tituloPop 0.9s var(--elastico) 0.25s backwards;
+}
+@keyframes tituloPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-4deg);
+  }
+}
+section h2 {
+  -webkit-text-stroke: 2px #2b0a3d;
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--amarelo);
+}
+section h2::after {
+  content: "🐾 🐾 🐾";
+  display: block;
+  font-size: 0.9rem;
+  letter-spacing: 0.6rem;
+  margin-top: 0.2rem;
+  opacity: 0.7;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+.canal h2,
+.painel-titulo {
+  -webkit-text-stroke: 2px #2b0a3d;
+}
+.canal h2 {
+  text-shadow: 3px 3px 0 var(--rosa);
+}
 
 /* botões: relevo, brilho que passeia e ondinha ao clicar */
-.btn{position:relative;overflow:hidden;background:linear-gradient(180deg,#ff44a8,var(--rosa));text-shadow:0 2px 0 rgba(0,0,0,.2);transition:transform .2s var(--elastico),box-shadow .15s}
-.btn.amarelo{background:linear-gradient(180deg,#ffe477,var(--amarelo));text-shadow:none}
-.btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
-.btn:hover::after{left:130%}
-.btn:disabled{opacity:.55;filter:grayscale(.4)}
-.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ondinha .6s ease-out forwards;pointer-events:none}
-@keyframes ondinha{to{transform:scale(4);opacity:0}}
+.btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ff44a8, var(--rosa));
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.2s var(--elastico),
+    box-shadow 0.15s;
+}
+.btn.amarelo {
+  background: linear-gradient(180deg, #ffe477, var(--amarelo));
+  text-shadow: none;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.6s;
+}
+.btn:hover::after {
+  left: 130%;
+}
+.btn:disabled {
+  opacity: 0.55;
+  filter: grayscale(0.4);
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: ondinha 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes ondinha {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
 
 /* filtros dos quadrinhos (a classe .chip também é usada no Ateliê) */
-#filtros .chip{flex-direction:row;min-width:0;padding:.4rem 1.3rem;border-color:var(--rosa);color:var(--rosa);font-size:1rem}
-#filtros .chip:hover,#filtros .chip.ativo{background:var(--rosa);color:#fff;border-color:var(--rosa);transform:translateY(-2px)}
-.chip.on{box-shadow:0 4px 0 rgba(0,0,0,.35)}
+#filtros .chip {
+  flex-direction: row;
+  min-width: 0;
+  padding: 0.4rem 1.3rem;
+  border-color: var(--rosa);
+  color: var(--rosa);
+  font-size: 1rem;
+}
+#filtros .chip:hover,
+#filtros .chip.ativo {
+  background: var(--rosa);
+  color: #fff;
+  border-color: var(--rosa);
+  transform: translateY(-2px);
+}
+.chip.on {
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
 
 /* cartões com leve inclinação 3D seguindo o mouse */
-.card.ficha.visivel,.ep-card:not(.breve){transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .25s}
-.card.ficha.visivel:hover{transform:perspective(900px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg)) translateY(-4px)}
-.ep-card:not(.breve):hover{transform:perspective(900px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg)) translateY(-6px)}
-.foto{transition:transform .4s var(--elastico)}
-.ficha:hover .foto{transform:rotate(-6deg) scale(1.06)}
+.card.ficha.visivel,
+.ep-card:not(.breve) {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.25s;
+}
+.card.ficha.visivel:hover {
+  transform: perspective(900px) rotateX(var(--ry, 0deg))
+    rotateY(var(--rx, 0deg)) translateY(-4px);
+}
+.ep-card:not(.breve):hover {
+  transform: perspective(900px) rotateX(var(--ry, 0deg))
+    rotateY(var(--rx, 0deg)) translateY(-6px);
+}
+.foto {
+  transition: transform 0.4s var(--elastico);
+}
+.ficha:hover .foto {
+  transform: rotate(-6deg) scale(1.06);
+}
 
 /* festão de bolinhas separando as seções */
-.historia{--cor:var(--rosa-claro)}.jogos{--cor:var(--fundo)}.canal{--cor:var(--roxo)}
-.historia::before,.jogos::before,.canal::before{content:"";position:absolute;left:0;right:0;top:-19px;height:20px;z-index:1;pointer-events:none;background:radial-gradient(circle at 20px 20px,var(--cor) 19px,transparent 20px) 0 0/40px 20px repeat-x}
-.caixa-jogo{border-width:4px;transition:transform .25s}
-.caixa-jogo:hover{transform:translateY(-3px)}
+.historia {
+  --cor: var(--rosa-claro);
+}
+.jogos {
+  --cor: var(--fundo);
+}
+.canal {
+  --cor: var(--roxo);
+}
+.historia::before,
+.jogos::before,
+.canal::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -19px;
+  height: 20px;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+      circle at 20px 20px,
+      var(--cor) 19px,
+      transparent 20px
+    )
+    0 0/40px 20px repeat-x;
+}
+.caixa-jogo {
+  border-width: 4px;
+  transition: transform 0.25s;
+}
+.caixa-jogo:hover {
+  transform: translateY(-3px);
+}
 
 /* rastro de faíscas e botão de efeitos sonoros */
-.faisca{position:fixed;z-index:97;pointer-events:none;font-size:14px;animation:faisca .85s ease-out forwards}
-@keyframes faisca{to{transform:translate(var(--dx),var(--dy)) rotate(120deg) scale(.3);opacity:0}}
-.sfx{position:fixed;left:1.2rem;bottom:6.2rem;z-index:40;width:2.9rem;height:2.9rem;border-radius:50%;border:3px solid var(--amarelo);background:var(--roxo);color:#fff;font-size:1.3rem;box-shadow:0 4px 0 #3a1060;cursor:var(--pata);transition:transform .2s var(--elastico)}
-.sfx:hover{transform:scale(1.12) rotate(-8deg)}
-.sfx[aria-pressed="false"]{filter:grayscale(.8);opacity:.85}
-#topoBtn{border:3px solid #2b1b00;box-shadow:0 4px 0 #c9a200;transition:opacity .3s,transform .2s var(--elastico)}
-#topoBtn:hover{transform:translateY(-4px)}
+.faisca {
+  position: fixed;
+  z-index: 97;
+  pointer-events: none;
+  font-size: 14px;
+  animation: faisca 0.85s ease-out forwards;
+}
+@keyframes faisca {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(120deg) scale(0.3);
+    opacity: 0;
+  }
+}
 
 /* carregamento e rodapé */
-#loader{background:radial-gradient(circle at 50% 40%,#ff5fb0,var(--rosa) 55%,#7a0050)}
-#loader .pata{font-size:5rem;filter:drop-shadow(0 8px 0 rgba(0,0,0,.25))}
-#loader p{-webkit-text-stroke:1.5px #2b0a3d;paint-order:stroke fill;text-shadow:3px 3px 0 rgba(0,0,0,.3)}
-footer{background:linear-gradient(135deg,var(--roxo),#3a1060);border-top:4px solid var(--amarelo)}
-@media(max-width:600px){.sfx{left:1rem;bottom:5.4rem;width:2.6rem;height:2.6rem}}
-@media(prefers-reduced-motion:reduce){.hero h1,.faisca,.ripple{animation:none!important}.btn::after{display:none}}
+#loader {
+  background: radial-gradient(
+    circle at 50% 40%,
+    #ff5fb0,
+    var(--rosa) 55%,
+    #7a0050
+  );
+}
+#loader .pata {
+  font-size: 5rem;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.25));
+}
+#loader p {
+  -webkit-text-stroke: 1.5px #2b0a3d;
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+footer {
+  background: linear-gradient(135deg, var(--roxo), #3a1060);
+  border-top: 4px solid var(--amarelo);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1,
+  .faisca,
+  .ripple {
+    animation: none !important;
+  }
+  .btn::after {
+    display: none;
+  }
+}
 
 /* botões de trocar a música: ficam grudados nos cantos do botão da patinha */
-.faixas{position:fixed;left:1rem;bottom:1rem;width:4rem;height:4rem;z-index:41;pointer-events:none}
-.faixas button{position:absolute;bottom:-12px;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;border:3px solid var(--amarelo);background:var(--roxo);color:#fff;font-size:.8rem;line-height:1;padding:0;pointer-events:auto;box-shadow:0 3px 0 #3a1060;cursor:var(--pata);transition:transform .2s var(--elastico),background .2s}
-#faixaAnt{left:-14px}#faixaProx{right:-14px}
-.faixas button:hover{transform:scale(1.2);background:var(--rosa)}
-.musica .rotulo{left:calc(100% + 1.8rem)}
-@media(max-width:600px){.faixas{width:3.4rem;height:3.4rem}}
+.faixas {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  width: 4rem;
+  height: 4rem;
+  z-index: 41;
+  pointer-events: none;
+}
+.faixas button {
+  position: absolute;
+  bottom: -12px;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--amarelo);
+  background: var(--roxo);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 0;
+  pointer-events: auto;
+  box-shadow: 0 3px 0 #3a1060;
+  cursor: var(--pata);
+  transition:
+    transform 0.2s var(--elastico),
+    background 0.2s;
+}
+#faixaAnt {
+  left: -14px;
+}
+#faixaProx {
+  right: -14px;
+}
+.faixas button:hover {
+  transform: scale(1.2);
+  background: var(--rosa);
+}
+.musica .rotulo {
+  left: calc(100% + 1.8rem);
+}
+@media (max-width: 600px) {
+  .faixas {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+}
 
 /* ===== Qualquer aparelho: celular, tablet, notebook, TV e 4K ===== */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-a,button,.btn,.chip,summary,[role="button"]{touch-action:manipulation}
-img,video{height:auto}
-@media(min-width:1600px){html{font-size:112.5%}.container{width:min(1360px,90%)}}   /* notebook grande / TV Full HD */
-@media(min-width:2200px){html{font-size:137.5%}.container{width:min(1700px,88%)}}  /* TV 4K */
-@media(min-width:3000px){html{font-size:175%}.container{width:min(2200px,86%)}}
-@media(pointer:coarse){                         /* dedo: alvos de toque maiores (mín. ~44px) */
-  button,.btn,.chip,nav a,summary{min-height:44px}
-  .faixas button{width:2.6rem;height:2.6rem;font-size:1rem}
-  #faixaAnt{left:-18px}#faixaProx{right:-18px}
-  .sfx{width:3.2rem;height:3.2rem}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
-@media(max-height:480px) and (orientation:landscape){   /* celular deitado */
-  section{padding-top:2.4rem;padding-bottom:2.4rem}
-  .hero{min-height:auto;padding-top:4.5rem;padding-bottom:2.5rem}
-  header.topo .container{padding:.2rem 0}
+a,
+button,
+.btn,
+.chip,
+summary,
+[role="button"] {
+  touch-action: manipulation;
 }
-@media(max-width:380px){html{font-size:93.75%}}          /* celulares bem pequenos */
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(forced-colors:active){.btn,.sfx,.faixas{border:2px solid ButtonText}}
+img,
+video {
+  height: auto;
+}
+@media (min-width: 1600px) {
+  html {
+    font-size: 112.5%;
+  }
+  .container {
+    width: min(1360px, 90%);
+  }
+} /* notebook grande / TV Full HD */
+@media (min-width: 2200px) {
+  html {
+    font-size: 137.5%;
+  }
+  .container {
+    width: min(1700px, 88%);
+  }
+} /* TV 4K */
+@media (min-width: 3000px) {
+  html {
+    font-size: 175%;
+  }
+  .container {
+    width: min(2200px, 86%);
+  }
+}
+@media (pointer: coarse) {
+  /* dedo: alvos de toque maiores (mín. ~44px) */
+  button,
+  .btn,
+  .chip,
+  nav a,
+  summary {
+    min-height: 44px;
+  }
+  .faixas button {
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1rem;
+  }
+  #faixaAnt {
+    left: -18px;
+  }
+  #faixaProx {
+    right: -18px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  /* celular deitado */
+  section {
+    padding-top: 2.4rem;
+    padding-bottom: 2.4rem;
+  }
+  .hero {
+    min-height: auto;
+    padding-top: 4.5rem;
+    padding-bottom: 2.5rem;
+  }
+  header.topo .container {
+    padding: 0.2rem 0;
+  }
+}
+@media (max-width: 380px) {
+  html {
+    font-size: 93.75%;
+  }
+} /* celulares bem pequenos */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (forced-colors: active) {
+  .btn,
+  .faixas {
+    border: 2px solid ButtonText;
+  }
+}
 
 /* celular: enquanto um jogo aparece na tela, os botões flutuantes se escondem para não bloquear os toques */
-@media(max-width:640px){
-  #musicaBtn,.sfx,.faixas,#topoBtn{transition:opacity .25s,visibility .25s}
-  body.em-jogo #musicaBtn,body.em-jogo .sfx,body.em-jogo .faixas,body.em-jogo #topoBtn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media (max-width: 640px) {
+  #musicaBtn,
+  .faixas {
+    transition:
+      opacity 0.25s,
+      visibility 0.25s;
+  }
+  body.em-jogo #musicaBtn,
+  body.em-jogo .faixas {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
 }
 
 /* celular: os controles de música viram uma fileira  ⏮ 🐾 ⏭  sem se sobrepor, com o 🔔 logo acima */
-@media(max-width:640px){
-  #musicaBtn{left:4.1rem}
-  .faixas{left:0;bottom:0;width:0;height:0}
-  .faixas button{position:fixed;bottom:1.35rem;width:2.7rem;height:2.7rem;font-size:1rem}
-  #faixaAnt{left:1rem;right:auto}
-  #faixaProx{left:7.85rem;right:auto}
-  .sfx{left:1rem;bottom:5.1rem;width:2.7rem;height:2.7rem}
-  .musica .rotulo{left:0;top:auto;bottom:calc(100% + .9rem);transform:translate(0,8px)}
-  .musica:hover .rotulo,.musica:focus-visible .rotulo,.musica .rotulo.ver{transform:translate(0,0)}
+@media (max-width: 640px) {
+  #musicaBtn {
+    left: 4.1rem;
+  }
+  .faixas {
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 0;
+  }
+  .faixas button {
+    position: fixed;
+    bottom: 1.35rem;
+    width: 2.7rem;
+    height: 2.7rem;
+    font-size: 1rem;
+  }
+  #faixaAnt {
+    left: 1rem;
+    right: auto;
+  }
+  #faixaProx {
+    left: 7.85rem;
+    right: auto;
+  }
+  .musica .rotulo {
+    left: 0;
+    top: auto;
+    bottom: calc(100% + 0.9rem);
+    transform: translate(0, 8px);
+  }
+  .musica:hover .rotulo,
+  .musica:focus-visible .rotulo,
+  .musica .rotulo.ver {
+    transform: translate(0, 0);
+  }
 }
 
 /* menu Jogos com lista de todos os jogos */
-.tem-sub{position:relative}
-.submenu{display:none;position:absolute;top:calc(100% + .7rem);left:50%;transform:translateX(-50%);flex-direction:column;gap:.15rem;min-width:16rem;padding:.5rem;background:var(--roxo);border:3px solid var(--amarelo);border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.4);z-index:60;list-style:none}
-.tem-sub.aberto .submenu{display:flex;animation:desce .2s ease-out}
-.submenu a{display:block;padding:.5rem .8rem;border-radius:10px;white-space:nowrap;font-size:.95rem}
-.submenu a:hover{background:var(--rosa);transform:none}
-@media(max-width:760px){
-  nav{max-height:calc(100vh - 4.5rem);overflow-y:auto}
-  .submenu{position:static;transform:none;min-width:0;margin:.4rem 0 .2rem .6rem;border-width:2px;box-shadow:none;background:rgba(0,0,0,.18)}
-  .submenu a{white-space:normal}
+.tem-sub {
+  position: relative;
 }
+.submenu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.7rem);
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 16rem;
+  padding: 0.5rem;
+  background: var(--roxo);
+  border: 3px solid var(--amarelo);
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  z-index: 60;
+  list-style: none;
+}
+.tem-sub.aberto .submenu {
+  display: flex;
+  animation: desce 0.2s ease-out;
+}
+.submenu a {
+  display: block;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+.submenu a:hover {
+  background: var(--rosa);
+  transform: none;
+}
+@media (max-width: 760px) {
+  nav {
+    max-height: calc(100vh - 4.5rem);
+    overflow-y: auto;
+  }
+  .submenu {
+    position: static;
+    transform: none;
+    min-width: 0;
+    margin: 0.4rem 0 0.2rem 0.6rem;
+    border-width: 2px;
+    box-shadow: none;
+    background: rgba(0, 0, 0, 0.18);
+  }
+  .submenu a {
+    white-space: normal;
+  }
+}
+
+/* ===== Menu de Jogos (lista do menu do topo): faixa, moldura dourada e ícones novos ===== */
+.submenu {
+  min-width: 18rem;
+  top: calc(100% + 5.5rem);
+  padding: 3.6rem 1.5rem 1.6rem;
+  border: 0;
+  border-radius: 18px;
+  background: var(--roxo);
+}
+/* moldura em 9 partes: os cantos e os arabescos não esticam, só o meio das bordas */
+.submenu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  border: 26px solid transparent;
+  border-image: url(img/menu-moldura.webp) 66 fill/26px stretch;
+  border-image-slice: 66;
+  border-image-source: url(img/menu-moldura.webp);
+  border-image-width: 26px;
+  border-radius: 0;
+}
+.submenu .mj-topo {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(94%, 330px);
+  transform: translate(-50%, -42%);
+  z-index: 3;
+  pointer-events: none;
+  list-style: none;
+}
+.submenu .mj-topo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.submenu li {
+  position: relative;
+  z-index: 1;
+}
+.submenu a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.35rem 0;
+  padding: 0.4rem 0.8rem;
+  font-weight: 800;
+  border-radius: 14px;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.18);
+  white-space: normal;
+}
+.submenu a img {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.submenu a:hover,
+.submenu a:focus-visible {
+  background: var(--rosa);
+}
+@media (max-width: 760px) {
+  .submenu {
+    position: relative;
+    padding-top: 1rem;
+    margin: 0.5rem 0;
+  }
+  .submenu .mj-topo {
+    position: static;
+    transform: none;
+    width: 72%;
+    margin: 0 auto 0.3rem;
+  }
+}
+
+/* ===== Volume da música: botão redondo com barrinha ===== */
+.vol{position:fixed;left:1.2rem;bottom:6.2rem;z-index:40}
+.vol-btn{width:2.9rem;height:2.9rem;border-radius:50%;border:3px solid var(--amarelo);background:var(--roxo);color:#fff;font-size:1.25rem;line-height:1;padding:0;box-shadow:0 4px 0 #3a1060;cursor:var(--pata,pointer);transition:transform .2s var(--elastico)}
+.vol-btn:hover{transform:scale(1.12) rotate(-8deg)}
+.vol-painel{position:absolute;left:50%;bottom:calc(100% + .6rem);transform:translateX(-50%);width:2.9rem;height:10.5rem;background:var(--roxo);border:3px solid var(--amarelo);border-radius:999px;box-shadow:0 4px 0 #3a1060}
+.vol-painel[hidden]{display:none}
+/* barra na vertical: para cima aumenta o volume, para baixo diminui */
+.vol-painel input{position:absolute;left:50%;top:50%;width:8rem;height:1.6rem;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:var(--amarelo);cursor:var(--pata,pointer);touch-action:none}
+@media(pointer:coarse){.vol-btn{width:3.2rem;height:3.2rem}.vol-painel{width:3.2rem}}
+/* patinha da música cortada quando o volume está no zero */
+.musica.mudo{filter:saturate(.5)}
+.musica.mudo .corte{opacity:1}
+@media(max-width:640px){
+  .vol{left:1rem;bottom:5.1rem}
+  .vol-btn{width:2.7rem;height:2.7rem}
+  .vol-painel{width:2.7rem}
+  .vol,body.em-jogo .vol{transition:opacity .25s,visibility .25s}
+  body.em-jogo .vol{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+}
+@media(forced-colors:active){.vol-btn,.vol-painel{border:2px solid ButtonText}}

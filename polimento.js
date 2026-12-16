@@ -5,8 +5,7 @@
   const EXT = new Audio().canPlayType('audio/ogg; codecs="vorbis"') ? "ogg" : "mp3";
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const toque = matchMedia("(hover: none)").matches;
-  let sfx = true;
-  try { sfx = localStorage.getItem("sfx") !== "off"; } catch (e) {}
+  const sfx = true; // efeitos sonoros sempre ligados (o botão 🔔 foi removido)
   let ctx;
   const ac = () => {
     try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); return ctx; } catch (e) { return null; }
@@ -19,34 +18,36 @@
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
   }
+  // chiado curtinho (para o som de roupa)
+  function ruido(dur, f1, f2, vol) {
+    const c = sfx && ac(); if (!c) return;
+    const n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime;
+    s.buffer = buf; f.type = "bandpass"; f.Q.value = 1.2;
+    f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f).connect(g).connect(c.destination); s.start(t);
+  }
   const SOM = {
     clique: () => tom(520, 0, 0.09, "triangle", 0.1, 880),
     flip: () => { tom(300, 0, 0.1, "triangle", 0.1, 600); tom(900, 0.07, 0.08, "sine", 0.06); },
     estrela: () => { tom(1175, 0, 0.12, "sine", 0.08); tom(1568, 0.08, 0.18, "sine", 0.07); },
     medalha: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tom(f, i * 0.08, 0.22, "triangle", 0.12)),
+    // abas do Ateliê: cada uma com o seu som
+    roupas: () => { ruido(0.28, 700, 3200, 0.07); tom(420, 0.02, 0.12, "triangle", 0.06, 640); },          // chuá de cabide deslizando
+    acess: () => [1319, 1568, 1976, 2349].forEach((f, i) => tom(f, i * 0.06, 0.16, "triangle", 0.07)),     // brilhinho de purpurina
+    calcados: () => { tom(190, 0, 0.09, "square", 0.07, 95); tom(160, 0.16, 0.09, "square", 0.07, 85); ruido(0.05, 1500, 900, 0.04); }, // toc-toc de passinhos
+    lua: () => { try { if (sfx && typeof latir === "function") latir(); else tom(500, 0, 0.12, "triangle", 0.1, 800); } catch (e) {} },     // au!
   };
 
-  // botão liga/desliga dos efeitos (a música tem o dela)
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "sfx";
-  const pinta = () => {
-    b.textContent = sfx ? "🔔" : "🔕";
-    b.setAttribute("aria-pressed", sfx);
-    b.title = sfx ? "Desligar efeitos sonoros" : "Ligar efeitos sonoros";
-    b.setAttribute("aria-label", b.title);
-  };
-  b.onclick = () => {
-    sfx = !sfx; pinta();
-    try { localStorage.setItem("sfx", sfx ? "on" : "off"); } catch (e) {}
-    SOM.clique();
-  };
-  pinta(); document.body.appendChild(b);
 
   // som + ondinha em todo botão (os jogos já têm os próprios sons)
-  const PROPRIO = ".mem-c,.buraco,.pad,.pz-p,#opcoes button,#musicaBtn,.sfx,.faixas button";
+  const PROPRIO = ".mem-c,.buraco,.pad,.pz-p,#opcoes button,#musicaBtn,.faixas button";
   document.addEventListener("click", (e) => {
     const el = e.target.closest("button,.btn,.btn-yt,summary");
     if (!el || el.disabled || el.matches(PROPRIO)) return;
+    if (el.closest("#atAbas")) { (SOM[el.dataset.aba] || SOM.clique)(); return; }   // abas do Ateliê têm som próprio
     el.classList.contains("tile") ? SOM.flip() : SOM.clique();
     if (el.classList.contains("btn") && !rm) {
       const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) / 2, s = document.createElement("span");
@@ -107,6 +108,27 @@
   document.body.appendChild(gp);
   document.getElementById("faixaAnt").onclick = () => { SOM.clique(); trocaFaixa(faixa - 1, true); };
   document.getElementById("faixaProx").onclick = () => { SOM.clique(); trocaFaixa(faixa + 1, true); };
+
+  // 🔊 controle de volume da música: botão redondo que abre uma barrinha (o valor fica salvo no aparelho)
+  const vb = document.createElement("div");
+  vb.className = "vol";
+  vb.innerHTML = '<button type="button" class="vol-btn" id="volBtn" aria-expanded="false" aria-controls="volPainel" aria-label="Volume da música" title="Volume da música"></button><div class="vol-painel" id="volPainel" hidden><input type="range" id="volRange" min="0" max="100" step="5" aria-orientation="vertical" aria-label="Volume da música"></div>';
+  document.body.appendChild(vb);
+  const vBtn = document.getElementById("volBtn"), vPainel = document.getElementById("volPainel"), vRange = document.getElementById("volRange");
+  const vIcone = () => { const v = typeof VOL === "number" ? VOL : 0.6; vBtn.textContent = v === 0 ? "🔇" : v < 0.34 ? "🔈" : v < 0.67 ? "🔉" : "🔊"; vRange.value = Math.round(v * 100); document.getElementById("musicaBtn").classList.toggle("mudo", v === 0); vRange.setAttribute("aria-valuetext", Math.round(v * 100) + "%"); };
+  vRange.addEventListener("input", () => {
+    try {
+      VOL = vRange.value / 100;
+      try { localStorage.setItem("musicaVol", String(VOL)); } catch (e) {}
+      if (querTocar && !mus.paused) { clearInterval(fade.t); mus.volume = VOL; }   // vale na hora, sem esperar a música recomeçar
+    } catch (e) {}
+    vIcone();
+  });
+  const abreVol = (abrir) => { vPainel.hidden = !abrir; vBtn.setAttribute("aria-expanded", abrir); };
+  vBtn.addEventListener("click", () => abreVol(vPainel.hidden));
+  document.addEventListener("click", (e) => { if (!vb.contains(e.target)) abreVol(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !vPainel.hidden) { abreVol(false); vBtn.focus(); } });
+  vIcone();
 
   // cabeçalho encolhe ao rolar
   const topo = document.querySelector("header.topo");
