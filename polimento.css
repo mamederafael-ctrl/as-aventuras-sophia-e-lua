@@ -627,16 +627,44 @@ video {
   background: var(--rosa);
 }
 @media (max-width: 760px) {
+  /* a lista rola dentro do menu; 100dvh respeita a barra do navegador no celular */
+  nav {
+    max-height: calc(100vh - 4.5rem);
+    max-height: calc(100dvh - 4.5rem);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
   .submenu {
+    /* zera o posicionamento do desktop (left:50% e top empurravam a caixa para fora da tela) */
     position: relative;
-    padding-top: 1rem;
-    margin: 0.5rem 0;
+    left: auto;
+    top: auto;
+    transform: none;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0.5rem 0 0.3rem;
+    /* 26px = largura da moldura dourada: o conteúdo não encosta nela */
+    padding: 0.9rem 2rem 1.3rem;
+    box-shadow: none;
   }
   .submenu .mj-topo {
     position: static;
     transform: none;
-    width: 72%;
-    margin: 0 auto 0.3rem;
+    width: 58%;
+    max-width: 220px;
+    margin: 0 auto 0.2rem;
+  }
+  .submenu a {
+    min-height: 48px; /* alvo de toque confortável para dedinhos */
+    margin: 0.3rem 0;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    border-bottom: 0;
+  }
+  .submenu a img {
+    width: 34px;
+    height: 34px;
   }
 }
 
