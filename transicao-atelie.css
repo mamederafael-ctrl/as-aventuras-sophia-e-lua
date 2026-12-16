@@ -9,7 +9,8 @@
   place-items: center;
   text-align: center;
   color: #fff;
-  background: radial-gradient(circle at 50% 40%, #ff5fb0, var(--rosa) 55%, #7a0050);
+  background: linear-gradient(135deg, #f8d9e7 0%, #e4dbf3 52%, #faedd3 100%);
+  overflow: hidden;
   clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
   visibility: hidden;
   pointer-events: none;
@@ -27,18 +28,57 @@
   transition: opacity 0.6s ease;
 }
 
-#transAtelie .pata {
-  font-size: 5rem;
-  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.25));
-  animation: pula 0.7s infinite alternate;
+/* imagem da transição: a arte fica centralizada sobre um degradê com as cores dela */
+#transAtelie .ta-foto {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+#transAtelie .ta-foto {
+  /* mesma proporção da arte (16:9), centralizada acima do texto; as bordas esmaecem no degradê */
+  left: 50%;
+  top: calc(50% - 3.5rem);
+  transform: translate(-50%, -50%);
+  width: min(100vw, calc((100vh - 7rem) * 16 / 9));
+  width: min(100vw, calc((100svh - 7rem) * 16 / 9));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  /* bordas esmaecidas (some nas 4 pontas), para a arte se misturar com o fundo sem emenda */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+@media (max-aspect-ratio: 1/1) {
+  /* celular em pé: a arte fica maior, para a Sophia e a Lua aparecerem bem */
+  #transAtelie .ta-foto {
+    width: 230vw;
+    width: min(230vw, calc((100svh - 7rem) * 16 / 9));
+  }
+}
+#transAtelie .ta-texto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(2rem, 6vh);
+  bottom: max(2rem, 6vh, calc(env(safe-area-inset-bottom, 0px) + 1.2rem));
+  padding: 0 1rem;
 }
 #transAtelie p {
-  margin: 0.2rem 0 1rem;
+  margin: 0 auto 0.9rem;
+  max-width: 100%;
   font-family: "Bangers Local", "Bangers", cursive;
-  font-size: 1.8rem;
-  -webkit-text-stroke: 1.5px #2b0a3d;
+  font-size: clamp(1.9rem, 8vw, 2.7rem);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+  color: #fff;
+  /* contorno grosso e sombra sólida: o nome aparece forte mesmo sobre o fundo clarinho */
+  -webkit-text-stroke: 6px #2b0a3d;
   paint-order: stroke fill;
-  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  text-shadow: 3px 4px 0 #2b0a3d;
 }
 /* barrinha de carregamento */
 #transAtelie .ta-barra {
@@ -69,57 +109,153 @@
   }
 }
 
-/* ===== o Ateliê vira uma "página" própria, ocupando a tela toda ===== */
+/* ===== o Ateliê vira uma "página" própria: sem a barra do site, com a imagem do ateliê ocupando a tela ===== */
 html.at-cheia { overflow: hidden; }
+/* a barra rosa do topo (e a barrinha de progresso) saem enquanto o Ateliê está aberto */
+html.at-cheia header.topo,
+html.at-cheia #progresso { display: none; }
+
 .caixa-jogo.atelie.at-tela {
+  --pad: 1rem; /* margem lateral do conteúdo; a imagem do ateliê ignora e vai de ponta a ponta */
   position: fixed;
   inset: 0;
   z-index: 60;
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 3rem 1rem 2rem;
+  /* a faixa de cima é do botão Voltar */
+  padding: calc(env(safe-area-inset-top, 0px) + 3.6rem) var(--pad) 3rem;
   border: 0;
   border-radius: 0;
   box-shadow: none;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  /* fundo azul claro (igual no modo claro e no escuro) */
+  --card: #fff;
+  --texto: #2b1b33;
+  --rosa-claro: #ffd6ec;
+  background: #4fc3ea;
+  background: linear-gradient(180deg, #a6e5fb 0%, #6fd0f2 45%, #3fb6e2 100%);
+  color: var(--texto);
 }
 .caixa-jogo.atelie.at-tela:hover { transform: none; }
 .at-tela .titulo-atelie img { width: min(100%, 320px); }
-/* a cena cresce o quanto couber na altura da tela */
-.at-tela .at-cena {
-  max-width: min(100%, 100rem, max(22rem, calc((100vh - 14rem) * 16 / 9)));
-  max-width: min(100%, 100rem, max(22rem, calc((100svh - 14rem) * 16 / 9)));
-}
 .at-tela .at-painel { max-width: 70rem; }
-/* botão de voltar: pequeno, no canto, numa faixa própria acima do título */
+
+/* a imagem do ateliê: de ponta a ponta, sem moldura, sem cantos arredondados */
+.caixa-jogo.atelie.at-tela .at-cena {
+  max-width: none;
+  margin: 0.4rem calc(var(--pad) * -1) 1rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* botãozinho "Escolher o look" (só aparece quando a imagem ocupa a tela inteira) */
+.at-dica { display: none; }
+
+/* tela larga (computador, tablet deitado, celular deitado): a imagem preenche a tela toda
+   e as peças ficam logo abaixo, é só rolar */
+@media (min-aspect-ratio: 16/9) {
+  .caixa-jogo.atelie.at-tela {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+  }
+  .caixa-jogo.atelie.at-tela .at-cena {
+    order: 0;
+    flex: none;
+    height: 100vh;
+    height: 100svh;
+    aspect-ratio: auto;
+    margin: 0 calc(var(--pad) * -1) 1rem;
+    background-position: center bottom;
+    /* palco 16:9 que cabe na tela: Sophia e Lua mantêm as mesmas proporções de sempre */
+    --pw: min(100vw, calc(100svh * 16 / 9));
+  }
+  .caixa-jogo.atelie.at-tela .at-cena .at-sophia {
+    left: calc(50% - var(--pw) / 2 + var(--pw) * 0.3);
+    height: calc(var(--pw) * 0.405);
+    bottom: calc(var(--pw) * 0.039375);
+  }
+  .caixa-jogo.atelie.at-tela .at-cena .at-lua {
+    right: calc(50% - var(--pw) / 2 + var(--pw) * 0.26);
+    height: calc(var(--pw) * 0.27675);
+    bottom: calc(var(--pw) * 0.039375);
+  }
+  .at-tela .titulo-atelie { order: 1; margin-top: 0.8rem; }
+  .at-tela .at-abas { order: 2; }
+  .at-tela .at-painel { order: 3; width: 100%; margin-inline: auto; }
+  .at-tela .acoes-atelie { order: 4; }
+  .at-dica {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: absolute;
+    /* canto de baixo à direita: longe da Sophia e da Lua */
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    z-index: 5;
+    min-height: 44px;
+    padding: 0.4rem 1.1rem;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 900;
+    color: #3a2a00;
+    background: var(--amarelo, #ffd23f);
+    border: 2px solid #fff;
+    border-radius: 999px;
+    box-shadow: 0 3px 0 #c9a200, 0 6px 14px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    animation: atDica 1.6s ease-in-out infinite;
+  }
+}
+@keyframes atDica {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* botão amarelo "← Voltar": no cantinho de cima, sobre a imagem, e cabe bem no celular */
 .btn.at-voltar {
   display: none;
   position: fixed;
-  top: 0.6rem;
-  left: 0.8rem;
+  top: max(0.6rem, env(safe-area-inset-top, 0px));
+  left: max(0.7rem, env(safe-area-inset-left, 0px));
   z-index: 76;
   align-items: center;
-  gap: 0.3rem;
+  justify-content: center;
+  gap: 0.35rem;
+  width: auto;
+  height: auto;
+  min-height: 44px;
   margin: 0;
-  min-height: 0;
-  padding: 0.3rem 0.85rem;
-  font-size: 0.85rem;
-  line-height: 1.2;
+  padding: 0.35rem 1.05rem 0.35rem 0.85rem;
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
   border-width: 2px;
-  border-radius: 99px;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #c9a200, 0 5px 12px rgba(0, 0, 0, 0.18);
 }
+.btn.at-voltar .seta { font-size: 1.25rem; line-height: 1; }
 .btn.at-voltar:hover { transform: translateY(-1px); }
-.btn.at-voltar:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
+.btn.at-voltar:active { transform: translateY(2px); box-shadow: none; }
 html.at-cheia .btn.at-voltar { display: inline-flex; }
 /* música e volume continuam acessíveis por cima do ateliê; o botão de subir não faz sentido aqui */
 html.at-cheia .musica, html.at-cheia .vol, html.at-cheia .faixas { z-index: 75; }
 html.at-cheia #topoBtn { display: none; }
 @media (max-width: 600px) {
-  .caixa-jogo.atelie.at-tela { padding: 3rem 0.5rem 6rem; }
+  .caixa-jogo.atelie.at-tela { --pad: 0.5rem; padding-bottom: 6rem; }
+  .btn.at-voltar { font-size: 1rem; padding: 0.3rem 0.95rem 0.3rem 0.75rem; }
+}
+
+/* celular deitado: pouca altura, então o texto e a barra da transição ficam mais compactos */
+@media (max-height: 480px) and (orientation: landscape) {
+  #transAtelie p { font-size: 1.7rem; margin-bottom: 0.5rem; -webkit-text-stroke-width: 5px; }
+  #transAtelie .ta-texto { bottom: 0.8rem; }
+  #transAtelie .ta-barra { height: 12px; }
 }
 
 /* o Ateliê aparece com um zoom suave */

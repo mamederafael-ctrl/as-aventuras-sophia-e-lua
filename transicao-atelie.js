@@ -16,7 +16,9 @@
   const ov = document.createElement("div");
   ov.id = "transAtelie";
   ov.setAttribute("aria-hidden", "true");
-  ov.innerHTML = '<div><div class="pata">🐾</div><p></p><div class="ta-barra"><i></i></div></div>';
+  const FOTO = "img/transicao-atelie.webp?v=3";
+  new Image().src = FOTO; // já deixa a imagem da transição carregada antes do clique
+  ov.innerHTML = `<img class="ta-foto" src="${FOTO}" alt="" decoding="async" /><div class="ta-texto"><p></p><div class="ta-barra"><i></i></div></div>`;
   const txt = ov.querySelector("p");
   document.body.appendChild(ov);
   const trava = (e) => e.preventDefault();
@@ -27,8 +29,23 @@
   const voltar = document.createElement("button");
   voltar.type = "button";
   voltar.className = "btn amarelo at-voltar";
-  voltar.textContent = "← Voltar ao site";
+  voltar.innerHTML = '<span class="seta" aria-hidden="true">←</span><span>Voltar</span>';
+  voltar.setAttribute("aria-label", "Voltar ao site");
+  voltar.title = "Voltar ao site";
   document.body.appendChild(voltar);
+
+  // botãozinho no pé da imagem (só aparece em tela larga, onde a imagem ocupa a tela toda): leva às roupas
+  const dica = document.createElement("button");
+  dica.type = "button";
+  dica.className = "at-dica";
+  dica.innerHTML = '<span>👗 Escolher o look</span><span aria-hidden="true">▼</span>';
+  document.getElementById("atCena")?.appendChild(dica);
+  dica.addEventListener("click", () => {
+    const meta = alvo.querySelector(".titulo-atelie") || alvo.querySelector(".at-abas");
+    if (!meta) return;
+    const topo = alvo.scrollTop + meta.getBoundingClientRect().top - alvo.getBoundingClientRect().top - 8;
+    alvo.scrollTo({ top: Math.max(0, topo), behavior: poucoMov ? "auto" : "smooth" });
+  });
 
   const carregaImagens = () => {
     const proms = [];
@@ -114,13 +131,13 @@
     if (poucoMov) { entra(); return; }
     const r = e.currentTarget.getBoundingClientRect();
     const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
-    transita("Abrindo o Ateliê...", 1000, x, y, { antes: carregaImagens, durante: entra });
+    transita("Abrindo o Ateliê...", 3500, x, y, { antes: carregaImagens, durante: entra });
   };
 
   const fecha = () => {
     if (!aberto || ocupado) return;
     if (poucoMov) { sai(); return; }
-    transita("Voltando para o site...", 600, innerWidth / 2, innerHeight / 2, { durante: sai });
+    transita("Voltando para o site...", 1300, innerWidth / 2, innerHeight / 2, { durante: sai });
   };
 
   links.forEach((a) => a.addEventListener("click", abre));

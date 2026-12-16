@@ -414,10 +414,10 @@ video {
     font-size: 1rem;
   }
   #faixaAnt {
-    left: -18px;
+    left: -12px;
   }
   #faixaProx {
-    right: -18px;
+    right: -12px;
   }
 }
 @media (max-height: 480px) and (orientation: landscape) {
@@ -688,3 +688,16 @@ video {
   body.em-jogo .vol{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 }
 @media(forced-colors:active){.vol-btn,.vol-painel{border:2px solid ButtonText}}
+
+/* ===== Celular: tela de entrada sem estourar a largura ===== */
+#loader { overflow: hidden; padding: 1rem; }
+#loader p {
+  max-width: 100%;
+  padding: 0 0.5rem;
+  font-size: clamp(1.5rem, 7vw, 1.9rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#loaderBtns { max-width: 100%; }
+#loaderBtns .btn { max-width: 100%; padding-inline: clamp(1rem, 6vw, 2rem); }
