@@ -8,19 +8,19 @@
   if (!cena) return;
   const IMG = "img/atelie/";
   const D = {
-    top: [["", "Sem blusa"], ["camiseta", "Camiseta de estrelas"], ["regata", "Regata coração"], ["listrado", "Camiseta listrada"], ["explorer", "Colete exploradora"], ["gamer", "Moletom gamer"], ["jaqueta", "Jaqueta universitária"], ["chuva", "Capa de chuva"], ["colorblock", "Jaqueta colorida"], ["colete", "Colete mostarda"], ["moletomrosa", "Moletom lilás com pochete"], ["varsitylilas", "Jaqueta lilás brilhante"], ["croppedpreto", "Cropped preto com mangas lilás"], ["varsityrosa", "Jaqueta rosa com bolsa de estrela"]],
-    bottom: [["", "Sem parte de baixo"], ["short", "Short jeans"], ["regata", "Short rosa"], ["listrado", "Calça jeans"], ["explorer", "Bermuda cargo"], ["chuva", "Short preto"], ["gamer", "Saia gamer"], ["jaqueta", "Saia lilás"], ["cargolilas", "Calça cargo lilás"], ["saiaxadrez", "Saia xadrez"], ["cargopreta", "Calça cargo preta"], ["saiagalaxia", "Saia galáxia"], ["shortcargo", "Short cargo preto"], ["saiapreta", "Saia plissada preta"]],
-    inteiro: [["", "Nenhum"], ["floral", "Vestido floral"], ["estrelas", "Vestido estrelado"], ["fada", "Fada"], ["macacao", "Macacão jeans"], ["macazip", "Macacão de zíper"], ["florzinha", "Vestido de florzinhas"], ["princesa", "Vestido de princesa"]],
-    sapato: [["", "Descalça"], ["tenis", "Tênis rosa"], ["sapatilha", "Sapatilha"], ["bota", "Bota"], ["tenisgamer", "Tênis e meias"], ["tenisroxo", "Tênis roxo"], ["tenischunky", "Tênis rosa e branco"], ["meiabranca", "Meias e tênis branco"], ["meiapreta", "Meias e tênis preto"], ["meiarosa", "Meias e tênis rosa"]],
-    cabeca: [["", "Nada"], ["viseira", "Viseira rosa"], ["chapeu", "Chapéu de palha"], ["oculos", "Óculos escuros"], ["oculoscoracao", "Óculos de coração"]],
-    mochila: [["", "Nada"], ["mochila", "Mochila"], ["bolsa", "Bolsa de coração"]],
+    top: [["", "Sem blusa"], ["camiseta", "Camiseta de estrelas"], ["regata", "Regata coração"], ["listrado", "Camiseta listrada"], ["explorer", "Colete exploradora"], ["gamer", "Moletom gamer"], ["jaqueta", "Jaqueta universitária"], ["chuva", "Capa de chuva"], ["colorblock", "Jaqueta colorida"], ["colete", "Colete mostarda"], ["moletomrosa", "Moletom lilás com pochete"], ["varsitylilas", "Jaqueta lilás brilhante"], ["croppedpreto", "Cropped preto com mangas lilás"], ["varsityrosa", "Jaqueta rosa com bolsa de estrela"], ["cardigan", "Cardigã amarelo com colar"]],
+    bottom: [["", "Sem parte de baixo"], ["short", "Short jeans"], ["regata", "Short rosa"], ["listrado", "Calça jeans"], ["explorer", "Bermuda cargo"], ["chuva", "Short preto"], ["gamer", "Saia gamer"], ["jaqueta", "Saia lilás"], ["cargolilas", "Calça cargo lilás"], ["saiaxadrez", "Saia xadrez"], ["cargopreta", "Calça cargo preta"], ["saiagalaxia", "Saia galáxia"], ["shortcargo", "Short cargo preto"], ["saiapreta", "Saia plissada preta"], ["saiaazul", "Saia azul de margaridas"]],
+    inteiro: [["", "Nenhum"], ["floral", "Vestido floral"], ["estrelas", "Vestido estrelado"], ["fada", "Fada"], ["macacao", "Macacão jeans"], ["macazip", "Macacão de zíper"], ["florzinha", "Vestido de florzinhas"], ["princesa", "Vestido de princesa"], ["jardineira", "Jardineira verde e blusa de florzinhas"]],
+    sapato: [["", "Descalça"], ["tenis", "Tênis rosa"], ["sapatilha", "Sapatilha"], ["bota", "Bota"], ["tenisgamer", "Tênis e meias"], ["tenischunky", "Tênis rosa e branco"], ["meiabranca", "Meias e tênis branco"], ["meiapreta", "Meias e tênis preto"], ["meiarosa", "Meias e tênis rosa"], ["maryjane", "Sapatinho boneca e meias de babado"], ["meiaverde", "Meias listradas e tênis verde"]],
+    cabeca: [["", "Nada"], ["viseira", "Viseira rosa"], ["chapeu", "Chapéu de palha"], ["oculos", "Óculos escuros"], ["oculoscoracao", "Óculos de coração"], ["margaridas", "Presilha e brincos de margarida"]],
+    mochila: [["", "Nada"], ["mochila", "Mochila"], ["bolsa", "Bolsa de coração"], ["bolsapalha", "Bolsa de palha"]],
     lua: [["", "Sem acessório"], ["chapeu1", "Chapéu rosa"], ["chapeu2", "Chapéu de laço"], ["chapeu3", "Praiana"], ["flor", "Florzinha e gravata"], ["bone", "Boné e óculos escuros"], ["oculoscoracao", "Óculos de coração e laço"]],
     lua2: [["", "Nada"], ["coleira", "Coleira rosa"], ["lenco", "Lenço de bolinhas"], ["osso", "Osso de brinquedo"]],
   };
   const PAD = { inteiro: "", top: "", bottom: "short", sapato: "tenis", cabeca: "", mochila: "", lua: "", lua2: "" };
   const GRUPOS = { roupas: [["top", "👚 Blusas e casacos"], ["bottom", "👖 Parte de baixo"], ["inteiro", "👗 Vestidos e macacão"]], acess: [["cabeca", "🎀 Cabeça"], ["mochila", "🎒 Mochila e bolsa"]], calcados: [["sapato", "👟 Calçados"]], lua: [["lua", "🎩 Chapéus e óculos da Lua"], ["lua2", "🧣 Pescoço e brinquedo da Lua"]] };
   const valido = (g, v) => D[g].some((o) => o[0] === v);
-  let st = { ...PAD }, aba = "roupas", aberto = "top", pronto = false;
+  let st = { ...PAD }, aba = "roupas", pronto = false;
   try {
     const x = JSON.parse(localStorage.getItem("atelie2") || "{}");
     if (x && typeof x === "object") for (const g in PAD) if (typeof x[g] === "string" && valido(g, x[g])) st[g] = x[g];
@@ -29,7 +29,7 @@
   const nome = (g, v) => D[g].find((o) => o[0] === v)[1];
 
   // a Sophia básica fica sempre; as roupas entram em camadas por cima (parte de baixo, depois a de cima) e o cabelo da frente passa por cima de tudo
-  const camadasSophia = () => [st.mochila === "mochila" && "mochila-tras", "look-basico", st.inteiro ? "inteiro-" + st.inteiro : [st.bottom && "bottom-" + st.bottom, st.top && "top-" + st.top], st.mochila === "mochila" && "mochila-frente", st.mochila === "bolsa" && "bolsa-coracao", st.sapato && "sap-" + st.sapato, "cabelo-frente", st.cabeca && "cab-" + st.cabeca].flat().filter(Boolean);
+  const camadasSophia = () => [st.mochila === "mochila" && "mochila-tras", "look-basico", st.inteiro ? "inteiro-" + st.inteiro : [st.bottom && "bottom-" + st.bottom, st.top && "top-" + st.top], st.mochila === "mochila" && "mochila-frente", st.mochila === "bolsa" && "bolsa-coracao", st.mochila === "bolsapalha" && "bolsa-palha", st.sapato && "sap-" + st.sapato, "cabelo-frente", st.cabeca && "cab-" + st.cabeca].flat().filter(Boolean);
   const camadasLua = () => ["lua-base", st.lua2 && "lua-" + st.lua2, st.lua && "lua-" + st.lua].filter(Boolean);
   const pinta = (el, lista) => { el.innerHTML = lista.map((n) => `<img src="${IMG}${n}.webp" alt="" draggable="false" decoding="async">`).join(""); };
 
@@ -41,35 +41,29 @@
   }
   const thumb = (g, v) => {
     if (!v) return `<span class="at-th nada" aria-hidden="true">🚫</span>`;
-    const t = { top: "top-" + v, bottom: "bottom-" + v, inteiro: "inteiro-" + v, sapato: "sap-" + v, cabeca: "cab-" + v, mochila: v === "bolsa" ? "bolsa-coracao" : "mochila", lua: "lua-" + v, lua2: "lua-" + v }[g];
+    const t = { top: "top-" + v, bottom: "bottom-" + v, inteiro: "inteiro-" + v, sapato: "sap-" + v, cabeca: "cab-" + v, mochila: v === "bolsa" ? "bolsa-coracao" : v === "bolsapalha" ? "bolsa-palha" : "mochila", lua: "lua-" + v, lua2: "lua-" + v }[g];
     return `<img class="at-th" src="${IMG}t-${t}.webp" alt="" loading="lazy" decoding="async">`;
   };
-  // guarda-roupa: cada categoria é uma gaveta; só uma fica aberta por vez, então a lista não fica enorme
-  const gaveta = ([g, rot]) => {
-    const on = g === aberto;
+  // vitrine: todas as categorias da aba ficam expostas ao mesmo tempo, cada uma na sua prateleira (nada para abrir ou fechar)
+  const prateleira = ([g, rot]) => {
     const chips = D[g].map(([v, n]) => `<button type="button" class="chip${st[g] === v ? " on" : ""}" data-g="${g}" data-v="${v}" aria-pressed="${st[g] === v}">${thumb(g, v)}<small>${n}</small></button>`).join("");
-    return `<section class="gaveta${on ? " aberta" : ""}" data-gaveta="${g}"><h4><button type="button" class="gaveta-btn" id="gb-${g}" data-gaveta="${g}" aria-expanded="${on}" aria-controls="gv-${g}"><span class="gv-rot">${rot}</span><span class="gv-atual"><span class="gv-mini">${thumb(g, st[g])}</span><span class="gv-nome">${nome(g, st[g])}</span></span><span class="gv-puxador" aria-hidden="true">▾</span></button></h4><div class="gaveta-corpo" id="gv-${g}" role="region" aria-labelledby="gb-${g}"><div class="gaveta-int"><div class="chips">${chips}</div></div></div></section>`;
+    return `<div class="prateleira" data-g="${g}" role="group" aria-labelledby="pr-${g}"><h4 class="pr-topo" id="pr-${g}"><span class="pr-rot">${rot}</span><span class="pr-atual"><span class="pr-mini">${thumb(g, st[g])}</span><span class="pr-nome">${nome(g, st[g])}</span></span></h4><div class="chips">${chips}</div></div>`;
   };
   function painel() {
     document.querySelectorAll("#atAbas .aba").forEach((b) => { const on = b.dataset.aba === aba; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-    $("#atPainel").innerHTML = GRUPOS[aba].map(gaveta).join("");
+    $("#atPainel").innerHTML = GRUPOS[aba].map(prateleira).join("");
   }
-  // atualiza só as marcações (sem refazer a lista), para não perder a rolagem lateral das peças no celular
+  // atualiza só as marcações (sem refazer a vitrine), para não perder o lugar da rolagem
   function marca() {
     document.querySelectorAll("#atPainel .chip").forEach((b) => { const on = st[b.dataset.g] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-    document.querySelectorAll("#atPainel .gaveta").forEach((sec) => { const g = sec.dataset.gaveta; sec.querySelector(".gv-mini").innerHTML = thumb(g, st[g]); sec.querySelector(".gv-nome").textContent = nome(g, st[g]); });
+    document.querySelectorAll("#atPainel .prateleira").forEach((sec) => { const g = sec.dataset.g; sec.querySelector(".pr-mini").innerHTML = thumb(g, st[g]); sec.querySelector(".pr-nome").textContent = nome(g, st[g]); });
   }
-  const abreGaveta = (g) => {
-    aberto = aberto === g ? "" : g;
-    document.querySelectorAll("#atPainel .gaveta").forEach((sec) => { const on = sec.dataset.gaveta === aberto; sec.classList.toggle("aberta", on); sec.querySelector(".gaveta-btn").setAttribute("aria-expanded", on); });
-  };
   const avisa = (t) => ($("#atStatus").textContent = t);
   const recompensa = (x, y) => { try { vestiu(x, y); } catch (e) {} };
   const salto = (el) => { el.classList.remove("at-pula"); void el.offsetWidth; el.classList.add("at-pula"); setTimeout(() => el.classList.remove("at-pula"), 700); };
 
-  $("#atAbas").onclick = (e) => { const b = e.target.closest("[data-aba]"); if (b) { aba = b.dataset.aba; aberto = GRUPOS[aba][0][0]; painel(); } };
+  $("#atAbas").onclick = (e) => { const b = e.target.closest("[data-aba]"); if (b) { aba = b.dataset.aba; painel(); } };
   $("#atPainel").onclick = (e) => {
-    const gb = e.target.closest(".gaveta-btn"); if (gb) { abreGaveta(gb.dataset.gaveta); return; }
     const b = e.target.closest(".chip"); if (!b) return;
     const g = b.dataset.g, v = b.dataset.v;
     st[g] = v;
@@ -114,7 +108,7 @@
   };
 
   // carrega as roupas só quando o Ateliê está perto da tela
-  const aquece = () => { if (pronto) return; pronto = true; ["top", "bottom", "inteiro", "sapato", "cabeca", "lua", "lua2"].forEach((g) => D[g].forEach(([v]) => { if (v) new Image().src = IMG + { top: "top-", bottom: "bottom-", inteiro: "inteiro-", sapato: "sap-", cabeca: "cab-", lua: "lua-", lua2: "lua-" }[g] + v + ".webp"; })); ["look-basico", "cabelo-frente", "mochila-tras", "mochila-frente", "bolsa-coracao"].forEach((n) => (new Image().src = IMG + n + ".webp")); new Image().src = "img/cenas/closet.webp"; };
+  const aquece = () => { if (pronto) return; pronto = true; ["top", "bottom", "inteiro", "sapato", "cabeca", "lua", "lua2"].forEach((g) => D[g].forEach(([v]) => { if (v) new Image().src = IMG + { top: "top-", bottom: "bottom-", inteiro: "inteiro-", sapato: "sap-", cabeca: "cab-", lua: "lua-", lua2: "lua-" }[g] + v + ".webp"; })); ["look-basico", "cabelo-frente", "mochila-tras", "mochila-frente", "bolsa-coracao", "bolsa-palha"].forEach((n) => (new Image().src = IMG + n + ".webp")); new Image().src = "img/cenas/closet.webp"; };
   if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { aquece(); o.disconnect(); } }, { rootMargin: "600px" }).observe($("#atelie")); else aquece();
   // vida própria: de vez em quando a Lua e a Sophia dão um pulinho sozinhas (só com o Ateliê na tela e se o aparelho não pediu menos movimento)
   const poucoMov = matchMedia("(prefers-reduced-motion: reduce)").matches;

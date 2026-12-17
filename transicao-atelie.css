@@ -110,6 +110,8 @@
 }
 
 /* ===== o Ateliê vira uma "página" própria: sem a barra do site, com a imagem do ateliê ocupando a tela ===== */
+/* O Ateliê NÃO aparece solto na página (ao rolar a seção Jogos): ele só existe quando aberto pelo menu Jogos > Ateliê */
+.caixa-jogo.atelie:not(.at-tela) { display: none; }
 html.at-cheia { overflow: hidden; }
 /* a barra rosa do topo (e a barrinha de progresso) saem enquanto o Ateliê está aberto */
 html.at-cheia header.topo,
@@ -246,6 +248,8 @@ html.at-cheia .btn.at-voltar { display: inline-flex; }
 /* música e volume continuam acessíveis por cima do ateliê; o botão de subir não faz sentido aqui */
 html.at-cheia .musica, html.at-cheia .vol, html.at-cheia .faixas { z-index: 75; }
 html.at-cheia #topoBtn { display: none; }
+/* ⏮ ⏭ trocam as faixas do site; no Ateliê toca só a música dele, então ficam escondidos (voltam ao sair) */
+html.at-cheia .faixas { display: none !important; }
 @media (max-width: 600px) {
   .caixa-jogo.atelie.at-tela { --pad: 0.5rem; padding-bottom: 6rem; }
   .btn.at-voltar { font-size: 1rem; padding: 0.3rem 0.95rem 0.3rem 0.75rem; }

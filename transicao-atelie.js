@@ -1,6 +1,7 @@
 /* Ateliê em tela cheia: ao clicar em "Ateliê" no menu Jogos, uma cortina rosa "carrega" por cima do site e,
    por baixo dela, o Ateliê vira uma página própria que ocupa a tela toda. O botão "Voltar ao site"
-   (ou a tecla Esc, ou o voltar do navegador) fecha com outra cortina e devolve você ao ponto onde estava. */
+   (ou a tecla Esc, ou o voltar do navegador) fecha com outra cortina e devolve você ao ponto onde estava.
+   Música: só no Ateliê toca "Sunny Threadbeat" (audio/Sunny_Threadbeat.ogg/.mp3). Ao voltar ao site, a música do site retoma de onde parou. */
 (() => {
   "use strict";
   const alvo = document.getElementById("atelie");
@@ -57,6 +58,75 @@
     return Promise.all(proms);
   };
 
+  // ---- música do Ateliê ----
+  // Usa o mesmo <audio id="musica"> do site, então o botão da patinha, o volume 🔊 e o "abaixa no efeito sonoro" valem aqui também.
+  // Ao abrir: a música do site some num fade e entra a do Ateliê (em loop). Ao voltar: a do site retoma de onde parou.
+  // Respeita quem escolheu "Entrar sem música" (nada toca sozinho). Funções do script.js usadas: comecar, fade, atualizaBtn.
+  const som = (() => {
+    const m = document.getElementById("musica");
+    if (!m) return { prepara() {}, toca() {}, volta() {} };
+    const EXT = m.canPlayType('audio/ogg; codecs="vorbis"') ? "ogg" : "mp3"; // .ogg onde toca, senão .mp3 (iPhone, Safari antigo, TVs)
+    const FAIXA = "audio/Sunny_Threadbeat." + EXT;
+    const quer = () => (typeof querTocar === "undefined" ? true : querTocar);
+    let salvo = null, esperando = null;
+
+    // se o navegador bloquear o início automático, toca no primeiro toque/tecla dentro do Ateliê
+    const aguardaToque = () => {
+      if (esperando) return;
+      const ev = ["pointerdown", "keydown", "touchend"];
+      const tira = () => { ev.forEach((e) => removeEventListener(e, vai, true)); esperando = null; };
+      const vai = () => {
+        if (!salvo || !m.paused) return tira();
+        if (quer()) comecar(1200).then(tira, () => {});
+      };
+      ev.forEach((e) => addEventListener(e, vai, true));
+      esperando = tira;
+    };
+
+    // no clique (enquanto a cortina fecha): guarda a música do site, tira o som dela e já deixa a do Ateliê carregando
+    const prepara = async (rapido) => {
+      if (salvo) return;
+      salvo = { src: m.currentSrc, t: m.currentTime, loop: m.loop, tocava: !m.paused };
+      if (salvo.tocava) {
+        if (rapido) m.pause();
+        else { fade(0, 900); await espera(980); clearInterval(fade.t); m.pause(); }
+      }
+      if (!salvo) return; // fechou antes de terminar
+      m.loop = true;
+      m.preload = quer() ? "auto" : "metadata";
+      m.src = FAIXA;
+      m.load();
+    };
+
+    // ao entrar no Ateliê: começa sozinha, com fade-in
+    const toca = () => {
+      if (!salvo || !quer()) return;
+      comecar(1800).catch(aguardaToque);
+    };
+
+    // ao sair do Ateliê: some num fade e a música do site volta (do ponto em que estava)
+    const volta = async (rapido) => {
+      if (!salvo) return;
+      const s = salvo; salvo = null;
+      if (esperando) esperando();
+      const retoma = s.tocava || !m.paused; // ou o site já tocava, ou a pessoa ligou a música dentro do Ateliê
+      if (!m.paused) {
+        if (rapido) m.pause();
+        else { fade(0, 800); await espera(880); clearInterval(fade.t); m.pause(); }
+      }
+      m.loop = s.loop;
+      m.preload = "metadata";
+      if (s.src) m.src = s.src; else m.removeAttribute("src"); // sem endereço guardado: volta às <source> do HTML
+      m.addEventListener("loadedmetadata", () => {
+        try { if (s.t > 0) m.currentTime = s.t; } catch (e) {}
+        if (retoma) comecar(1500).catch(() => {}); else atualizaBtn();
+      }, { once: true });
+      m.load();
+    };
+
+    return { prepara, toca, volta };
+  })();
+
   // enquanto o Ateliê está aberto, o resto do site não recebe foco do teclado
   let travados = [];
   const bloqueia = (sim) => {
@@ -109,6 +179,7 @@
     void alvo.offsetWidth;
     alvo.classList.add("atelie-entra");
     setTimeout(() => alvo.classList.remove("atelie-entra"), 800);
+    som.toca(); // a música do Ateliê começa assim que a página aparece
   };
 
   const sai = () => {
@@ -128,14 +199,15 @@
     document.getElementById("menu")?.classList.remove("aberto");
     document.getElementById("jogosItem")?.classList.remove("aberto");
     if (!empurrou && location.hash !== "#atelie") { history.pushState({ atelie: 1 }, "", "#atelie"); empurrou = true; }
-    if (poucoMov) { entra(); return; }
+    if (poucoMov) { som.prepara(true); entra(); return; }
     const r = e.currentTarget.getBoundingClientRect();
     const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
-    transita("Abrindo o Ateliê...", 3500, x, y, { antes: carregaImagens, durante: entra });
+    transita("Abrindo o Ateliê...", 3500, x, y, { antes: () => Promise.all([carregaImagens(), som.prepara()]), durante: entra });
   };
 
   const fecha = () => {
     if (!aberto || ocupado) return;
+    som.volta(poucoMov);
     if (poucoMov) { sai(); return; }
     transita("Voltando para o site...", 1300, innerWidth / 2, innerHeight / 2, { durante: sai });
   };

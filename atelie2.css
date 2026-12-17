@@ -44,28 +44,23 @@
   .caixa-jogo.atelie .at-cena{border-radius:16px}
 }
 
-/* ===== Guarda-roupa: cada categoria é uma gaveta que abre com as peças (uma por vez) ===== */
-.at-painel{display:grid;gap:.6rem}
-.gaveta{border:3px solid var(--roxo);border-radius:18px;background:var(--card);overflow:hidden}
-.gaveta h4{margin:0;font:inherit}
-.gaveta-btn{display:flex;align-items:center;gap:.7rem;width:100%;min-height:3.6rem;padding:.4rem .8rem;border:0;background:var(--rosa-claro);color:var(--texto);font:inherit;font-weight:800;text-align:left;cursor:var(--pata,pointer);transition:background .2s,color .2s}
-.gaveta-btn:focus-visible{outline:3px solid var(--amarelo);outline-offset:-6px}
-.gv-rot{flex:1 1 auto;font-size:1.05rem}
-.gv-atual{display:flex;align-items:center;gap:.4rem;min-width:0;font-size:.8rem}
-.gv-mini .at-th{width:2.1rem;height:2.7rem;margin:0}
-.gv-mini .at-th.nada{font-size:1.2rem}
-.gv-nome{max-width:11rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gv-puxador{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border:3px solid #000;border-radius:50%;background:var(--amarelo);color:#000;font-size:.9rem;line-height:1;transition:transform .3s}
-.gaveta.aberta .gaveta-btn{background:var(--roxo);color:#fff}
-.gaveta.aberta .gv-puxador{transform:rotate(180deg)}
-.gaveta-corpo{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
-.gaveta.aberta .gaveta-corpo{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
-.gaveta-int{min-height:0;overflow:hidden}
-.gaveta .chips{justify-content:center;gap:.5rem;padding:.8rem}
+/* ===== Vitrine: todas as categorias da aba ficam expostas, cada uma na sua prateleira ===== */
+.at-painel{display:grid;gap:1rem}
+.prateleira{border:3px solid var(--roxo);border-radius:18px;background:var(--card);overflow:hidden}
+.pr-topo{display:flex;align-items:center;gap:.7rem;margin:0;padding:.45rem .9rem;border-bottom:3px solid var(--roxo);background:var(--rosa-claro);color:var(--texto);font:inherit;font-weight:800}
+.pr-rot{flex:1 1 auto;font-size:1.05rem}
+.pr-atual{display:flex;align-items:center;gap:.4rem;min-width:0;font-size:.8rem;font-weight:700}
+.pr-mini .at-th{width:2.1rem;height:2.7rem;margin:0}
+.pr-mini .at-th.nada{font-size:1.2rem}
+.pr-nome{max-width:11rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* peças em azulejos do mesmo tamanho, todas à vista */
+.prateleira .chips{justify-content:center;gap:.5rem;padding:.8rem}
+.at-painel .prateleira .chip{flex:0 0 6.4rem;width:6.4rem;min-width:0;padding:.3rem .35rem}
+.prateleira .chip small{text-align:center;line-height:1.15;overflow-wrap:anywhere}
 @media(max-width:600px){
-  .gv-nome{max-width:6rem}
-  /* no celular as peças ficam numa fileira que se arrasta para o lado, sem alongar a página */
-  .gaveta .chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:1rem}
-  .gaveta .chip{flex:0 0 auto;scroll-snap-align:start}
+  .pr-nome{max-width:6rem}
+  .prateleira .chips{gap:.4rem;padding:.6rem .5rem}
+  .at-painel .prateleira .chip{flex-basis:5rem;width:5rem}
+  .prateleira .at-th{width:3rem;height:3.8rem}
+  .prateleira .chip small{font-size:.66rem}
 }
-@media(prefers-reduced-motion:reduce){.gaveta-corpo,.gv-puxador,.gaveta-btn{transition:none}}

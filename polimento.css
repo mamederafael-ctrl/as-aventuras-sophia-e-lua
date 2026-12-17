@@ -295,6 +295,15 @@ footer {
   background: linear-gradient(135deg, var(--roxo), #3a1060);
   border-top: 4px solid var(--amarelo);
 }
+footer .creditos {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+footer .creditos strong {
+  color: var(--amarelo);
+  font-weight: 800;
+}
 @media (prefers-reduced-motion: reduce) {
   .hero h1,
   .faisca,

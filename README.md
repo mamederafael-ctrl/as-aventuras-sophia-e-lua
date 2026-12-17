@@ -9,6 +9,7 @@ Abra a pasta no VS Code, instale a extensão **Live Server**, clique com o botã
 - `index.html`, `style.css`, `script.js`: o site
 - `polimento.css`, `polimento.js`: acabamento, sons, botões de música e adaptação às telas
 - `img/`, `audio/`, `fonts/`: imagens, músicas (em .ogg e .mp3, para tocar em qualquer aparelho) e fontes (tudo local, sem serviços externos)
+- `transicao-atelie.js`: abre o Ateliê em tela cheia e toca a música dele (`audio/Sunny_Threadbeat`), devolvendo a música do site ao voltar
 - `_headers`: cabeçalhos de segurança para Netlify e Cloudflare Pages
 - `manifest.webmanifest`: permite instalar o site na tela inicial
 
