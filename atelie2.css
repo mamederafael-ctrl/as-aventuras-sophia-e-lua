@@ -89,5 +89,7 @@
 .at-cen-op img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
 .at-cen-op:hover{transform:translateY(-3px) scale(1.03)}
 .at-cen-op.on{border-color:#ffb300;background:#fff3c4;box-shadow:0 0 0 2px #fff,0 0 10px #ffd23f}
-@media(max-width:600px){.at-cen-grade{grid-template-columns:repeat(2,1fr);gap:.5rem;padding:.6rem}.at-cen-op{font-size:.78rem}.at-cen-btn{width:clamp(76px,22vw,96px)}}
+@media(max-width:600px){.at-cen-grade{grid-template-columns:repeat(2,1fr);gap:.5rem;padding:.6rem}.at-cen-op{font-size:.78rem}.at-cen-btn{width:clamp(54px,15vw,66px);top:max(.5rem,env(safe-area-inset-top,0px));right:max(.5rem,env(safe-area-inset-right,0px))}}
+/* celular deitado: pouca altura, então o botão fica pequeno também */
+@media(max-height:480px) and (orientation:landscape){.at-cen-btn{width:clamp(54px,8vw,68px)}}
 @media(prefers-reduced-motion:reduce){.at-fundo.entra,.at-cen-caixa{animation:none}.at-cen-btn,.at-cen-op{transition:none}}
