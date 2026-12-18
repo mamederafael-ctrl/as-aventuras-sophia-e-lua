@@ -39,7 +39,8 @@
   const dica = document.createElement("button");
   dica.type = "button";
   dica.className = "at-dica";
-  dica.innerHTML = '<span>👗 Escolher o look</span><span aria-hidden="true">▼</span>';
+  dica.innerHTML = '<img src="img/btn-escolher-look.webp" alt="Escolher o look" width="700" height="175" decoding="async">';
+  dica.setAttribute("aria-label", "Escolher o look");
   document.getElementById("atCena")?.appendChild(dica);
   dica.addEventListener("click", () => {
     const meta = alvo.querySelector(".titulo-atelie") || alvo.querySelector(".at-abas");
