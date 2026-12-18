@@ -131,7 +131,7 @@
   let travados = [];
   const bloqueia = (sim) => {
     if (!sim) { travados.forEach((el) => { el.inert = false; }); travados = []; return; }
-    const poupa = ".musica,.vol,.faixas,#transAtelie,.at-voltar,#confete,#flutuantes,script,#topoBtn";
+    const poupa = ".musica,.vol,.faixas,#transAtelie,.at-voltar,#confete,#flutuantes,script,#topoBtn,.at-cen-painel"; // .at-cen-painel: janelinha de Cenários do Ateliê
     for (let no = alvo; no && no !== document.body; no = no.parentElement) {
       [...no.parentElement.children].forEach((irmao) => { if (irmao !== no && !irmao.matches(poupa) && !irmao.inert) { irmao.inert = true; travados.push(irmao); } });
     }

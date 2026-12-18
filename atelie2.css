@@ -64,3 +64,30 @@
   .prateleira .at-th{width:3rem;height:3.8rem}
   .prateleira .chip small{font-size:.66rem}
 }
+
+/* ===== Botão e janelinha de Cenários ===== */
+.at-fundo{position:absolute;inset:0;background:#f6d9e8 center/cover no-repeat;z-index:0;pointer-events:none}
+.at-fundo.entra{animation:atFundoIn .55s ease-out both}
+@keyframes atFundoIn{from{opacity:0}to{opacity:1}}
+@media(min-aspect-ratio:16/9){.caixa-jogo.atelie.at-tela .at-cena .at-fundo{background-position:center bottom}}
+.at-sophia,.at-lua{z-index:2}
+/* botão no cantinho de cima à direita da cena (o Voltar fica em cima à esquerda; música e volume embaixo à esquerda) */
+.at-cen-btn{position:absolute;right:max(.7rem,env(safe-area-inset-right,0px));top:max(.7rem,env(safe-area-inset-top,0px));z-index:5;width:clamp(84px,11vw,124px);padding:0;border:0;background:none;line-height:0;cursor:var(--pata,pointer);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));transition:transform .2s cubic-bezier(.34,1.56,.64,1),filter .2s;-webkit-tap-highlight-color:transparent}
+.at-cen-btn img{display:block;width:100%;height:auto;pointer-events:none}
+.at-cen-btn:hover{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.at-cen-btn:active{transform:scale(.95)}
+.at-cen-btn:focus-visible,.at-cen-op:focus-visible,.at-cen-x:focus-visible{outline:3px solid #ff4fa3;outline-offset:3px}
+.at-cen-painel{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:max(.8rem,env(safe-area-inset-top,0px)) max(.8rem,env(safe-area-inset-right,0px)) max(.8rem,env(safe-area-inset-bottom,0px)) max(.8rem,env(safe-area-inset-left,0px));background:rgba(58,16,96,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.at-cen-painel[hidden]{display:none}
+.at-cen-caixa{display:flex;flex-direction:column;width:min(100%,58rem);max-height:100%;border:4px solid #7a1d6b;border-radius:22px;background:#fff;color:#2b1b33;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden;animation:atCenPop .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes atCenPop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.at-cen-topo{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem .9rem;border-bottom:3px solid #7a1d6b;background:#ffd6ec}
+.at-cen-topo h4{margin:0;font:inherit;font-weight:900;font-size:1.15rem}
+.at-cen-x{flex:none;width:2.5rem;height:2.5rem;border:3px solid #7a1d6b;border-radius:50%;background:#fff8e1;color:#7a1d6b;font:inherit;font-weight:900;font-size:1.1rem;line-height:1;cursor:var(--pata,pointer)}
+.at-cen-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.7rem;padding:.9rem;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.at-cen-op{display:flex;flex-direction:column;gap:.35rem;padding:.3rem .3rem .45rem;border:3px solid transparent;border-radius:14px;background:#ffd6ec;color:#2b1b33;font:inherit;font-weight:800;font-size:.88rem;line-height:1.15;text-align:center;cursor:var(--pata,pointer);transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s}
+.at-cen-op img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.at-cen-op:hover{transform:translateY(-3px) scale(1.03)}
+.at-cen-op.on{border-color:#ffb300;background:#fff3c4;box-shadow:0 0 0 2px #fff,0 0 10px #ffd23f}
+@media(max-width:600px){.at-cen-grade{grid-template-columns:repeat(2,1fr);gap:.5rem;padding:.6rem}.at-cen-op{font-size:.78rem}.at-cen-btn{width:clamp(76px,22vw,96px)}}
+@media(prefers-reduced-motion:reduce){.at-fundo.entra,.at-cen-caixa{animation:none}.at-cen-btn,.at-cen-op{transition:none}}
