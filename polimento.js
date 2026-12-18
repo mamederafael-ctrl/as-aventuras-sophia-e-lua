@@ -183,7 +183,6 @@
     link.setAttribute("aria-expanded", abrir);
     /* no celular a lista ocupa a tela toda: tira o desfoque da barra (ele prenderia a lista dentro dela) e trava a rolagem do fundo */
     document.documentElement.classList.toggle("jogos-aberto", abrir);
-    if (!abrir) { const m = document.getElementById("menu"); if (m) m.classList.remove("aberto"); }
   };
   const fechar = document.getElementById("mjFechar");
   if (fechar) fechar.addEventListener("click", () => { muda(false); link.focus(); });
