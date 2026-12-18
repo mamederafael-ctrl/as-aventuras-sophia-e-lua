@@ -710,3 +710,102 @@ video {
 }
 #loaderBtns { max-width: 100%; }
 #loaderBtns .btn { max-width: 100%; padding-inline: clamp(1rem, 6vw, 2rem); }
+
+/* ===== Menu de Jogos no celular: a lista abre em TELA CHEIA ===== */
+.mj-fechar { display: none; }
+@media (max-width: 760px) {
+  html.jogos-aberto { overflow: hidden; }
+  /* backdrop-filter na barra faria o "fixed" da lista se prender nela; some enquanto a lista está aberta */
+  html.jogos-aberto header.topo {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  html.jogos-aberto nav {
+    animation: none;
+    overflow: visible;
+  }
+  .tem-sub.aberto .submenu {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    /* 26px da moldura + respiro; respeita o entalhe e a barra de gestos */
+    padding: calc(26px + env(safe-area-inset-top, 0px) + 0.6rem) calc(26px + 0.9rem + env(safe-area-inset-right, 0px))
+      calc(26px + env(safe-area-inset-bottom, 0px) + 0.6rem) calc(26px + 0.9rem + env(safe-area-inset-left, 0px));
+    border-radius: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    animation: none;
+  }
+  /* a moldura dourada fica colada nas bordas da tela, mesmo se a lista rolar */
+  .tem-sub.aberto .submenu::after {
+    position: fixed;
+    inset: 0;
+    border-radius: 0;
+  }
+  .tem-sub.aberto .submenu .mj-topo {
+    width: min(78%, 300px);
+    max-width: none;
+    margin: 0 auto 0.6rem;
+    flex: none;
+  }
+  .tem-sub.aberto .submenu li:not(.mj-topo):not(.mj-fechar) {
+    flex: 1 1 auto;
+    max-height: 5.6rem;
+    display: flex;
+  }
+  .tem-sub.aberto .submenu li a {
+    flex: 1;
+    min-height: 56px;
+    margin: 0.3rem 0;
+    padding: 0.5rem 1rem;
+    font-size: 1.1rem;
+    border-radius: 16px;
+  }
+  .tem-sub.aberto .submenu li a img {
+    width: 42px;
+    height: 42px;
+  }
+  .tem-sub.aberto .submenu .mj-fechar {
+    display: block;
+    position: absolute;
+    top: calc(26px + env(safe-area-inset-top, 0px) + 0.2rem);
+    right: calc(26px + 0.3rem + env(safe-area-inset-right, 0px));
+    z-index: 4;
+  }
+  .mj-fechar button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 3px solid var(--amarelo);
+    background: var(--rosa);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+/* celular deitado: pouca altura, então os itens ficam mais compactos e a lista rola */
+@media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) {
+  .tem-sub.aberto .submenu {
+    justify-content: flex-start;
+  }
+  .tem-sub.aberto .submenu li:not(.mj-topo):not(.mj-fechar) {
+    max-height: none;
+  }
+  .tem-sub.aberto .submenu .mj-topo {
+    width: 34%;
+  }
+}

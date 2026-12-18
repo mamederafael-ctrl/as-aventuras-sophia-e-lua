@@ -178,7 +178,15 @@
   "use strict";
   const item = document.getElementById("jogosItem"), link = document.getElementById("jogosLink");
   if (!item || !link) return;
-  const muda = (abrir) => { item.classList.toggle("aberto", abrir); link.setAttribute("aria-expanded", abrir); };
+  const muda = (abrir) => {
+    item.classList.toggle("aberto", abrir);
+    link.setAttribute("aria-expanded", abrir);
+    /* no celular a lista ocupa a tela toda: tira o desfoque da barra (ele prenderia a lista dentro dela) e trava a rolagem do fundo */
+    document.documentElement.classList.toggle("jogos-aberto", abrir);
+    if (!abrir) { const m = document.getElementById("menu"); if (m) m.classList.remove("aberto"); }
+  };
+  const fechar = document.getElementById("mjFechar");
+  if (fechar) fechar.addEventListener("click", () => { muda(false); link.focus(); });
   link.addEventListener("click", (e) => { e.preventDefault(); muda(!item.classList.contains("aberto")); });
   item.querySelectorAll(".submenu a").forEach((a) => a.addEventListener("click", () => muda(false)));
   document.addEventListener("click", (e) => { if (!item.contains(e.target)) muda(false); });
