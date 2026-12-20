@@ -1,0 +1,223 @@
+/* Cinema da Sophia e da Lua — vídeo dentro da página
+   A arte (assets/cinema-cortina-limpa.webp) é a moldura do palco. Atrás dela fica o vídeo;
+   as cortinas são duas camadas independentes (.curtain-left e .curtain-right) que reaproveitam
+   a mesma arte e deslizam para os lados ao clicar em "Abrir cortinas".
+   Janela = todo o vão da moldura (arte 1344×756): x 327→1015, y 253→643, proporção 16:9 igual à do vídeo. */
+.cinema {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 0 3rem;
+  color: #fff;
+  background:
+    radial-gradient(2px 2px at 30px 40px, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 120px 90px, rgba(255, 210, 63, 0.6), transparent),
+    radial-gradient(2px 2px at 170px 20px, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(ellipse at 50% 35%, #1d1236 0, #100d22 70%);
+  background-size: 200px 130px, 200px 130px, 200px 130px, auto;
+}
+
+/* palco: a arte inteira, com as bordas se misturando ao fundo da seção */
+.cinema-palco {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+  aspect-ratio: 1344 / 756;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(180deg, transparent, #000 5%, #000 97.8%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(180deg, transparent, #000 5%, #000 97.8%, transparent);
+  mask-composite: intersect;
+}
+
+.cinema-tela {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1344 / 756;
+}
+
+/* a arte fica por cima de tudo, com um "buraco" na área da cortina (e recortes onde a fita de
+   filme passa na frente). Não recebe cliques, então nunca atrapalha os controles do player. */
+.cinema-arte {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  clip-path: polygon(
+    evenodd,
+    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    24.330% 41.402%, 24.398% 40.024%, 24.600% 38.688%, 24.928% 37.434%,
+    25.375% 36.301%, 25.925% 35.322%, 26.562% 34.529%, 27.268% 33.944%,
+    28.019% 33.586%, 28.795% 33.466%, 47.619% 33.466%, 49.107% 34.127%,
+    50.000% 34.392%, 50.893% 34.127%, 52.381% 33.466%, 71.057% 33.466%,
+    71.832% 33.586%, 72.583% 33.944%, 73.289% 34.529%, 73.926% 35.322%,
+    74.476% 36.301%, 74.923% 37.434%, 75.252% 38.688%, 75.453% 40.024%,
+    75.521% 41.402%, 75.521% 80.688%, 74.405% 82.540%, 74.702% 85.053%,
+    26.190% 85.053%, 26.488% 82.275%, 24.851% 80.159%, 24.330% 80.159%,
+    24.330% 41.402%
+  );
+}
+
+/* janela da cortina: vídeo atrás, cortinas na frente */
+.cinema-janela {
+  position: absolute;
+  z-index: 1;
+  left: 24.3304%;
+  top: 33.4656%;
+  width: 51.1905%;
+  height: 51.5873%;
+  overflow: hidden;
+  background: #07040f;
+}
+
+.cinema-janela video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #07040f;
+}
+
+/* cortinas: cada uma cobre ~50,5% da janela (a sobreposição de 1% no meio tapa qualquer fresta).
+   O fundo é a própria arte, alinhada à janela, então fechadas elas se encaixam na moldura. */
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 50.5%;
+  pointer-events: none;
+  background-image: url("assets/cinema-cortina-limpa.webp");
+  background-repeat: no-repeat;
+  background-size: 386.829% auto;
+  will-change: transform;
+  transition: transform 1.5s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.curtain-left {
+  left: 0;
+  background-position: 32.813% 69.126%;
+  transform-origin: left center;
+}
+
+.curtain-right {
+  right: 0;
+  background-position: 66.986% 69.126%;
+  transform-origin: right center;
+}
+
+/* aberta: cada lado desliza para fora e franze um pouco (scaleX) */
+.cinema-tela.aberta .curtain-left {
+  transform: translateX(-102%) scaleX(0.88);
+}
+
+.cinema-tela.aberta .curtain-right {
+  transform: translateX(102%) scaleX(0.88);
+}
+
+/* botão "Abrir cortinas": cobre a cortina inteira, é transparente (o desenho já traz o texto) */
+.cinema-play {
+  position: absolute;
+  z-index: 4;
+  left: 24.3304%;
+  top: 33.4656%;
+  width: 51.1905%;
+  height: 51.5873%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity 0.35s,
+    visibility 0.35s;
+}
+
+/* brilho dourado em volta da bobina: chama o clique */
+.cinema-play::before {
+  content: "";
+  position: absolute;
+  left: 52.03%;
+  top: 44.62%;
+  width: 29.07%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 120, 0.55) 0, rgba(255, 210, 63, 0.18) 45%, transparent 70%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  animation: cinemaBrilho 2.6s ease-in-out infinite;
+}
+
+.cinema-play:hover::before,
+.cinema-play:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.12);
+  animation: none;
+}
+
+.cinema-play:focus-visible {
+  outline: 4px solid var(--amarelo, #ffd23f);
+  outline-offset: -4px;
+}
+
+@keyframes cinemaBrilho {
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.cinema-tela.aberta .cinema-play {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* celular: aproxima a arte (corta só as laterais decorativas) para a tela do vídeo não ficar minúscula */
+@media (max-width: 700px) {
+  .cinema {
+    padding: 1.5rem 0 2rem;
+  }
+
+  .cinema .container {
+    width: 100%;
+  }
+
+  .cinema-palco {
+    aspect-ratio: 840 / 756;
+  }
+
+  .cinema-tela {
+    left: -30%;
+    width: 160%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    transition: none;
+  }
+
+  .cinema-play::before {
+    animation: none;
+  }
+}

@@ -27,11 +27,15 @@
     <link rel="stylesheet" href="lua.css" />
     <link rel="stylesheet" href="atelie2.css?v=7" />
     <link rel="stylesheet" href="transicao-atelie.css?v=9" />
+    <link rel="stylesheet" href="palco-luzes.css?v=2" />
+    <link rel="stylesheet" href="cinema.css?v=3" />
     <script src="script.js" defer></script>
     <script src="polimento.js?v=2" defer></script>
     <script src="lua.js" defer></script>
-    <script src="atelie2.js?v=10" defer></script>
+    <script src="atelie2.js?v=16" defer></script>
     <script src="transicao-atelie.js?v=9" defer></script>
+    <script src="palco-luzes.js?v=2" defer></script>
+    <script src="cinema.js?v=2" defer></script>
   </head>
 
   <body>
@@ -174,6 +178,28 @@
           </p>
         </div>
       </div>
+
+      <section class="cinema" id="cinema" aria-labelledby="cinemaTitulo">
+        <div class="container">
+          <h2 class="sr-only" id="cinemaTitulo">Cinema da Sophia e da Lua</h2>
+          <p class="sr-only">Abra as cortinas e assista à abertura da aventura! Assista até o final e ganhe a medalha Cinéfila.</p>
+          <div class="cinema-palco revela">
+            <div class="cinema-tela" id="cinemaTela">
+              <div class="cinema-janela">
+                <video id="cinemaVideo" preload="none" playsinline disablepictureinpicture controlslist="nodownload" poster="img/cinema-poster.jpg" aria-label="Abertura de As Aventuras de Sophia e Lua">
+                  <source src="video/abertura.mp4" type="video/mp4" />
+                </video>
+                <div class="curtain curtain-left" aria-hidden="true"></div>
+                <div class="curtain curtain-right" aria-hidden="true"></div>
+              </div>
+              <img class="cinema-arte" src="assets/cinema-cortina-limpa.webp" alt="" width="1344" height="756" decoding="async" draggable="false" />
+              <button class="cinema-play" id="cinemaPlay" type="button">
+                <span class="sr-only" id="cinemaPlayTxt">Abrir cortinas</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="personagens">
         <div class="container">

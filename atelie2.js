@@ -11,11 +11,11 @@
     top: [["", "Sem blusa"], ["camiseta", "Camiseta de estrelas"], ["regata", "Regata coração"], ["listrado", "Camiseta listrada"], ["explorer", "Colete exploradora"], ["gamer", "Moletom gamer"], ["jaqueta", "Jaqueta universitária"], ["chuva", "Capa de chuva"], ["colorblock", "Jaqueta colorida"], ["colete", "Colete mostarda"], ["moletomrosa", "Moletom lilás com pochete"], ["varsitylilas", "Jaqueta lilás brilhante"], ["croppedpreto", "Cropped preto com mangas lilás"], ["varsityrosa", "Jaqueta rosa com bolsa de estrela"], ["cardigan", "Cardigã amarelo com colar"], ["casacoinverno", "Casaco lilás de inverno"]],
     bottom: [["", "Sem parte de baixo"], ["short", "Short jeans"], ["regata", "Short rosa"], ["listrado", "Calça jeans"], ["explorer", "Bermuda cargo"], ["chuva", "Short preto"], ["gamer", "Saia gamer"], ["jaqueta", "Saia lilás"], ["cargolilas", "Calça cargo lilás"], ["saiaxadrez", "Saia xadrez"], ["cargopreta", "Calça cargo preta"], ["saiagalaxia", "Saia galáxia"], ["shortcargo", "Short cargo preto"], ["saiapreta", "Saia plissada preta"], ["saiaazul", "Saia azul de margaridas"], ["legging", "Legging preta"]],
     inteiro: [["", "Nenhum"], ["floral", "Vestido floral"], ["estrelas", "Vestido estrelado"], ["fada", "Fada"], ["macacao", "Macacão jeans"], ["macazip", "Macacão de zíper"], ["florzinha", "Vestido de florzinhas"], ["princesa", "Vestido de princesa"], ["jardineira", "Jardineira verde e blusa de florzinhas"], ["praia", "Maiô listrado de praia"]],
-    sapato: [["", "Descalça"], ["tenis", "Tênis rosa"], ["sapatilha", "Sapatilha"], ["bota", "Bota"], ["tenisgamer", "Tênis e meias"], ["tenischunky", "Tênis rosa e branco"], ["meiabranca", "Meias e tênis branco"], ["meiapreta", "Meias e tênis preto"], ["meiarosa", "Meias e tênis rosa"], ["maryjane", "Sapatinho boneca e meias de babado"], ["meiaverde", "Meias listradas e tênis verde"], ["botapelo", "Bota de inverno com pelinho"], ["chinelo", "Chinelo rosa"]],
+    sapato: [["", "Descalça"], ["tenis", "Tênis rosa"], ["sapatilha", "Sapatilha"], ["bota", "Bota"], ["tenisgamer", "Tênis e meias"], ["tenischunky", "Tênis rosa e branco"], ["meiabranca", "Meias e tênis branco"], ["meiapreta", "Meias e tênis preto"], ["meiarosa", "Meias e tênis rosa"], ["maryjane", "Sapatinho boneca e meias de babado"], ["meiaverde", "Meias listradas e tênis verde"], ["botapelo", "Bota de inverno com pelinho"], ["chinelo", "Chinelo rosa"], ["galochas", "Galochas amarelas"], ["sandalialilas", "Sandália lilás"], ["allstar", "All Star vermelho"], ["patins", "Patins retrô"], ["crocslilas", "Crocs lilás"], ["ballet", "Sapatilha de ballet"], ["plataforma", "Sandália plataforma"], ["pantufacoelho", "Pantufa de coelhinho"], ["cowboy", "Bota cowboy marrom"], ["tenisesporte", "Tênis esportivo colorido"], ["gladiadora", "Sandália gladiadora"], ["maryjanevermelho", "Sapato Mary Jane"]],
     cabeca: [["", "Nada"], ["viseira", "Viseira rosa"], ["chapeu", "Chapéu de palha"], ["oculos", "Óculos escuros"], ["oculoscoracao", "Óculos de coração"], ["margaridas", "Presilha e brincos de margarida"], ["oculoscabeca", "Óculos de coração na cabeça"]],
     mochila: [["", "Nada"], ["mochila", "Mochila"], ["bolsa", "Bolsa de coração"], ["bolsapalha", "Bolsa de palha"]],
     lua: [["", "Sem acessório"], ["chapeu1", "Chapéu rosa"], ["chapeu2", "Chapéu de laço"], ["chapeu3", "Praiana"], ["flor", "Florzinha e gravata"], ["bone", "Boné e óculos escuros"], ["oculoscoracao", "Óculos de coração e laço"], ["viseira", "Viseira de palha"]],
-    lua3: [["", "Sem roupinha"], ["jaqueta", "Jaqueta jeans"], ["abelha", "Abelhinha"], ["joaninha", "Joaninha"], ["leao", "Leãozinho"], ["dino", "Dinossauro"]],
+    lua3: [["", "Sem roupinha"], ["jaqueta", "Jaqueta jeans"], ["leao", "Leãozinho"], ["dino", "Dinossauro"]],
     lua2: [["", "Nada"], ["coleira", "Coleira rosa"], ["lenco", "Lenço de bolinhas"], ["osso", "Osso de brinquedo"], ["bandana", "Lenço de flores"]],
   };
   // CENÁRIOS: [id, nome, emoji, arquivo]. Para ADICIONAR um cenário novo: coloque o WebP 16:9 (ex.: 1344x756) em img/cenas/ como cen-nome.webp,
@@ -48,8 +48,12 @@
 
   // a Sophia básica fica sempre; as roupas entram em camadas por cima (parte de baixo, depois a de cima) e o cabelo da frente passa por cima de tudo
   const camadasSophia = () => [st.mochila === "mochila" && "mochila-tras", "look-basico", st.inteiro ? "inteiro-" + st.inteiro : [st.bottom && "bottom-" + st.bottom, st.top && "top-" + st.top], st.mochila === "mochila" && "mochila-frente", st.mochila === "bolsa" && "bolsa-coracao", st.mochila === "bolsapalha" && "bolsa-palha", st.sapato && "sap-" + st.sapato, "cabelo-frente", st.cabeca && "cab-" + st.cabeca].flat().filter(Boolean);
-  const CAPUZ = ["abelha", "joaninha", "leao", "dino"]; // fantasias com capuz: escondem as orelhas da Lua
-  const camadasLua = () => [CAPUZ.includes(st.lua3) ? "lua-base-capuz" : "lua-base", st.lua3 && "lua-" + st.lua3, st.lua2 && "lua-" + st.lua2, st.lua && "lua-" + st.lua].filter(Boolean);
+  const CAPUZ = ["leao"]; // fantasias com capuz: escondem as orelhas da Lua
+  // o leãozinho tem camadas próprias: forro do capuz (atrás da Lua), cabecinha da Lua sem orelhas, roupa e perninhas da frente saindo das mangas (o rostinho é o original da Lua)
+  const LEAO = ["lua-leao-fundo", "lua-base-leao3", "lua-leao", "lua-leao-pernas"];
+  // o dinossauro segue o mesmo esquema: forro do capuz (atrás), cabecinha da Lua sem orelhas (recortada para não passar da fantasia) e a fantasia por cima, com o formato do capuz aberto
+  const DINO = ["lua-dino-novo-fundo", "lua-dino-novo-cabeca", "lua-dino-novo"];
+  const camadasLua = () => [...(st.lua3 === "leao" ? LEAO : st.lua3 === "dino" ? DINO : [CAPUZ.includes(st.lua3) ? "lua-base-capuz" : "lua-base", st.lua3 && "lua-" + st.lua3]), st.lua2 && "lua-" + st.lua2, st.lua && "lua-" + st.lua].filter(Boolean);
   const pinta = (el, lista) => { el.innerHTML = lista.map((n) => `<img src="${IMG}${n}.webp" alt="" draggable="false" decoding="async">`).join(""); };
 
   const descLook = () => (st.inteiro ? nome("inteiro", st.inteiro) : [st.top && nome("top", st.top), st.bottom && nome("bottom", st.bottom)].filter(Boolean).join(" e ") || "a roupa básica");
@@ -60,7 +64,7 @@
   }
   const thumb = (g, v) => {
     if (!v) return `<span class="at-th nada" aria-hidden="true">🚫</span>`;
-    const t = { top: "top-" + v, bottom: "bottom-" + v, inteiro: "inteiro-" + v, sapato: "sap-" + v, cabeca: "cab-" + v, mochila: v === "bolsa" ? "bolsa-coracao" : v === "bolsapalha" ? "bolsa-palha" : "mochila", lua: "lua-" + v, lua2: "lua-" + v, lua3: "lua-" + v }[g];
+    const t = { top: "top-" + v, bottom: "bottom-" + v, inteiro: "inteiro-" + v, sapato: "sap-" + v, cabeca: "cab-" + v, mochila: v === "bolsa" ? "bolsa-coracao" : v === "bolsapalha" ? "bolsa-palha" : "mochila", lua: "lua-" + v, lua2: "lua-" + v, lua3: v === "dino" ? "lua-dino-novo" : "lua-" + v }[g];
     return `<img class="at-th" src="${IMG}t-${t}.webp" alt="" loading="lazy" decoding="async">`;
   };
   // vitrine: todas as categorias da aba ficam expostas ao mesmo tempo, cada uma na sua prateleira (nada para abrir ou fechar)
@@ -127,7 +131,7 @@
   };
 
   // carrega as roupas só quando o Ateliê está perto da tela
-  const aquece = () => { if (pronto) return; pronto = true; ["top", "bottom", "inteiro", "sapato", "cabeca", "lua", "lua2", "lua3"].forEach((g) => D[g].forEach(([v]) => { if (v) new Image().src = IMG + { top: "top-", bottom: "bottom-", inteiro: "inteiro-", sapato: "sap-", cabeca: "cab-", lua: "lua-", lua2: "lua-", lua3: "lua-" }[g] + v + ".webp"; })); ["lua-base-capuz", "look-basico", "cabelo-frente", "mochila-tras", "mochila-frente", "bolsa-coracao", "bolsa-palha"].forEach((n) => (new Image().src = IMG + n + ".webp")); new Image().src = cenaAtual().src; };
+  const aquece = () => { if (pronto) return; pronto = true; ["top", "bottom", "inteiro", "sapato", "cabeca", "lua", "lua2", "lua3"].forEach((g) => D[g].forEach(([v]) => { if (v && !(g === "lua3" && v === "dino")) new Image().src = IMG + { top: "top-", bottom: "bottom-", inteiro: "inteiro-", sapato: "sap-", cabeca: "cab-", lua: "lua-", lua2: "lua-", lua3: "lua-" }[g] + v + ".webp"; })); ["lua-base-capuz", ...DINO, "lua-leao-fundo", "lua-base-leao3", "lua-leao-pernas", "look-basico", "cabelo-frente", "mochila-tras", "mochila-frente", "bolsa-coracao", "bolsa-palha"].forEach((n) => (new Image().src = IMG + n + ".webp")); new Image().src = cenaAtual().src; };
   if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { aquece(); o.disconnect(); } }, { rootMargin: "600px" }).observe($("#atelie")); else aquece();
   // vida própria: de vez em quando a Lua e a Sophia dão um pulinho sozinhas (só com o Ateliê na tela e se o aparelho não pediu menos movimento)
   const poucoMov = matchMedia("(prefers-reduced-motion: reduce)").matches;

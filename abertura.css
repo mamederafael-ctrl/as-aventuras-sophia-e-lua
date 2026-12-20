@@ -1,0 +1,91 @@
+/* Abertura em vídeo — Aventuras de Sophia e Lua */
+#abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 200; /* acima do #loader (100) e de tudo no site */
+  display: grid;
+  place-items: center;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+#abertura.ativa {
+  opacity: 1;
+  visibility: visible;
+}
+
+#abertura.saindo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-duration: 0.9s;
+}
+
+/* contain = mostra o vídeo inteiro, sem cortar e sem esticar (nada de desfoque) */
+#abertura video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+#abertura button {
+  position: absolute;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-family: "Bangers Local", "Bangers", cursive;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#abertura button:hover,
+#abertura button:focus-visible {
+  background: var(--rosa, #e6007e);
+  border-color: #fff;
+  outline: none;
+}
+
+#aberturaPular {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+#aberturaSom {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  font-size: 1.4rem;
+  padding: 0.4rem 0.8rem;
+}
+
+/* patinha pulando enquanto o vídeo carrega */
+#abertura.carregando::after {
+  content: "🐾";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3.5rem;
+  pointer-events: none;
+  animation: aberturaPula 0.7s infinite alternate;
+}
+
+@keyframes aberturaPula {
+  to {
+    transform: translateY(-18px) rotate(15deg);
+  }
+}
+
+html.abertura-aberta {
+  overflow: hidden;
+}

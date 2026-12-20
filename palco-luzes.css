@@ -1,0 +1,221 @@
+/* ===== Jogo de luzes e brincadeiras no palco da página inicial ===== */
+.palco .luzes-palco {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Holofotes que balançam (por cima do cenário, por trás da Sophia e da Lua) */
+.luzes-palco .feixe-l {
+  position: absolute;
+  top: -2%;
+  width: 17cqw;
+  height: 84%;
+  margin-left: -8.5cqw;
+  transform-origin: 50% 0;
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, var(--c), transparent 92%);
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  animation: feixeBalanca var(--t, 5s) ease-in-out var(--d, 0s) infinite alternate;
+}
+@keyframes feixeBalanca {
+  from { transform: rotate(calc(var(--a, 14deg) * -1)); }
+  to   { transform: rotate(var(--a, 14deg)); }
+}
+
+/* Lâmpadas piscando em volta do palco, uma depois da outra */
+.luzes-palco .fila {
+  position: absolute;
+  left: 3cqw;
+  right: 3cqw;
+  display: flex;
+  justify-content: space-between;
+}
+.luzes-palco .fila.cima { top: 1.4cqw; }
+.luzes-palco .fila.baixo { bottom: 1.4cqw; }
+.luzes-palco .lamp {
+  width: 1.5cqw;
+  height: 1.5cqw;
+  min-width: 6px;
+  min-height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 1.6cqw 0.5cqw var(--c);
+  opacity: 0.25;
+  animation: lampPisca var(--v, 1.4s) steps(1, end) var(--d) infinite;
+}
+@keyframes lampPisca {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+
+/* Brilho pulsando na estrela do meio */
+.luzes-palco .brilho-estrela {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 34cqw;
+  height: 34cqw;
+  margin: -17cqw 0 0 -17cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 230, 120, 0.55), rgba(255, 90, 190, 0.25) 45%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: estrelaPulsa 2.4s ease-in-out infinite;
+}
+@keyframes estrelaPulsa {
+  0%, 100% { opacity: 0.35; transform: scale(0.92); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+/* Holofote que segue o dedo ou o mouse, e foco na Sophia ou na Lua ao tocar */
+.luzes-palco .holofote {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 26cqw;
+  height: 26cqw;
+  margin: -13cqw 0 0 -13cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 230, 0.75), rgba(255, 240, 150, 0.28) 45%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.luzes-palco .holofote.ver { opacity: 1; }
+.luzes-palco .foco {
+  position: absolute;
+  width: 30cqw;
+  height: 46cqw;
+  margin: -23cqw 0 0 -15cqw;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 220, 0.6), transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.luzes-palco .foco.ver { animation: focoPisca 1.3s ease-out; }
+@keyframes focoPisca {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Modo SHOW: tudo mais rápido e colorido (sem piscar forte demais) */
+.palco[data-luzes="show"] .luzes-palco .feixe-l {
+  --t: 1.8s;
+  opacity: 0.7;
+  animation-name: feixeBalanca, feixeCor;
+  animation-duration: 1.8s, 3.6s;
+  animation-timing-function: ease-in-out, linear;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: alternate, normal;
+}
+@keyframes feixeCor {
+  to { filter: hue-rotate(360deg); }
+}
+.palco[data-luzes="show"] .luzes-palco .lamp { --v: 0.7s; }
+.palco[data-luzes="show"] .luzes-palco .brilho-estrela { animation-duration: 0.9s; }
+
+/* Modo APAGADO: só um respiro bem fraco */
+.palco[data-luzes="off"] .luzes-palco .feixe-l,
+.palco[data-luzes="off"] .luzes-palco .brilho-estrela { opacity: 0; animation: none; }
+.palco[data-luzes="off"] .luzes-palco .lamp { animation: none; opacity: 0.2; }
+.palco[data-luzes="off"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(10, 0, 30, 0.38);
+}
+
+/* Botões redondos de brincar, na lateral esquerda do palco */
+.palco .brincar {
+  position: absolute;
+  left: 2cqw;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+}
+.palco .brincar button {
+  width: clamp(38px, 6cqw, 58px);
+  height: clamp(38px, 6cqw, 58px);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.1rem, 3cqw, 1.7rem);
+  line-height: 1;
+  color: #fff;
+  background: rgba(58, 15, 82, 0.82);
+  border: 3px solid var(--amarelo, #ffd23f);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.15s;
+}
+.palco .brincar button:hover { transform: scale(1.1); }
+.palco .brincar button:active { transform: translateY(3px) scale(0.96); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+.palco .brincar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.palco .brincar button[aria-pressed="true"] { background: var(--rosa, #e6007e); }
+
+/* Dança da Sophia e truques da Lua */
+.palco img.sophia-hero.dancando {
+  animation: sophiaDanca 0.9s ease-in-out infinite;
+}
+@keyframes sophiaDanca {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  25% { transform: rotate(0deg) translateY(-2.5cqw) scale(1.02); }
+  50% { transform: rotate(4deg) translateY(0); }
+  75% { transform: rotate(0deg) translateY(-2.5cqw) scale(1.02); }
+}
+.palco img.lua-mascote.dancando {
+  animation: luaDanca 0.6s ease-in-out infinite;
+}
+@keyframes luaDanca {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-3cqw); }
+}
+.palco img.lua-mascote.truque-gira {
+  animation: luaGira 0.9s ease-in-out;
+}
+@keyframes luaGira {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(360deg); }
+}
+.palco img.lua-mascote.truque-pulos {
+  animation: luaPulos 1.5s ease-in-out;
+}
+@keyframes luaPulos {
+  0%, 100% { transform: translateY(0) scale(1); }
+  16%, 50%, 83% { transform: translateY(-6cqw) scale(1.04, 0.97); }
+  33%, 66% { transform: translateY(0) scale(0.97, 1.03); }
+}
+.palco img.lua-mascote.truque-rebola {
+  animation: luaRebola 1.2s ease-in-out;
+}
+@keyframes luaRebola {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(-14deg); }
+  35% { transform: rotate(14deg); }
+  55% { transform: rotate(-14deg); }
+  75% { transform: rotate(14deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luzes-palco .feixe-l,
+  .luzes-palco .lamp,
+  .luzes-palco .brilho-estrela,
+  .luzes-palco .foco.ver,
+  .palco img.dancando,
+  .palco img.truque-gira,
+  .palco img.truque-pulos,
+  .palco img.truque-rebola { animation: none !important; }
+  .luzes-palco .lamp { opacity: 0.8; }
+}

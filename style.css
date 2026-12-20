@@ -1695,6 +1695,41 @@ button:disabled {
   }
 }
 
+/* ===== Palco no celular: mesma proporção do computador (Sophia 72% e Lua ~47% da altura do palco) ===== */
+@media (max-width: 700px) {
+  .palco {
+    container-type: inline-size;
+    aspect-ratio: 4 / 3;
+    padding-top: 0;
+  }
+
+  .dupla {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 5.25cqw;
+    padding: 0;
+  }
+
+  .dupla .pers:first-child {
+    margin-right: 1.5cqw;
+  }
+
+  img.lua-mascote {
+    height: 35cqw;
+  }
+
+  img.sophia-hero {
+    height: 54cqw;
+  }
+
+  .fala {
+    max-width: 44cqw;
+    font-size: clamp(0.9rem, 4.2cqw, 1.3rem);
+    padding: 0.3rem 0.7rem;
+  }
+}
+
 /* ===== Início: o palco "cola" no menu e a página vira um teatro ===== */
 header.topo {
   border-bottom: 4px solid var(--amarelo);
