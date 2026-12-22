@@ -22,5 +22,6 @@ A política de segurança (CSP) já está ativa no `index.html` para o GitHub Pa
 
 ## Cuidados
 - Não adicione nome completo, escola, cidade ou fotos reais da criança.
+- Recadinhos e contador se configuram no começo de `extras.js`.
 - Não adicione formulários, comentários ou estatísticas sem avisar e pedir consentimento.
 - Mantenha a verificação em duas etapas ativada no GitHub e na hospedagem.

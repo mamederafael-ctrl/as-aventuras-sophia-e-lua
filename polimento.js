@@ -84,11 +84,12 @@
     }, { once: true });
   });
 
-  // playlist: música 1 -> música 2 -> volta para a 1 (e botões para trocar de faixa)
+  // playlist: música 1 -> 2 -> 3 -> volta para a 1 (e botões para trocar de faixa)
   const mus = document.getElementById("musica");
   const FAIXAS = [
     { src: "audio/musica." + EXT, nome: "🎵 Pá Perfeito" },
     { src: "audio/Sol_Brilhante." + EXT, nome: "🎤 Sol Brilhante" },
+    { src: "audio/O_Jogo_da_Lua." + EXT, nome: "🐾 O Jogo da Lua" },
   ];
   let faixa = 0;
   function trocaFaixa(i, avisar) {

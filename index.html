@@ -10,18 +10,38 @@
     />
     <meta name="theme-color" content="#e6007e" />
     <meta property="og:title" content="Aventuras de Sophia e Lua" />
-    <meta property="og:description" content="Quadrinhos, jogos e muita fofura com a Sophia e a cachorrinha Lua." />
-    <meta property="og:image" content="img/capa-ep4.jpg" />
-    <meta property="og:type" content="website" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>"
+    <meta
+      property="og:description"
+      content="Quadrinhos, jogos e muita fofura com a Sophia e a cachorrinha Lua."
     />
-    <link rel="preload" href="fonts/Nunito-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/Bangers-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:image" content="https://sophiaelua.com.br/img/capa-ep4.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/icone-96.png" />
+    <link rel="apple-touch-icon" href="img/icone-192.png" />
+    <link rel="canonical" href="https://sophiaelua.com.br/" />
+    <meta property="og:url" content="https://sophiaelua.com.br/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="preload"
+      href="fonts/Nunito-VariableFont_wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/Bangers-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; media-src 'self'; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="polimento.css?v=3" />
     <link rel="stylesheet" href="lua.css" />
@@ -29,8 +49,10 @@
     <link rel="stylesheet" href="transicao-atelie.css?v=9" />
     <link rel="stylesheet" href="palco-luzes.css?v=2" />
     <link rel="stylesheet" href="cinema.css?v=3" />
+    <link rel="stylesheet" href="extras.css?v=5" />
     <script src="script.js" defer></script>
-    <script src="polimento.js?v=2" defer></script>
+    <script src="extras.js?v=4" defer></script>
+    <script src="polimento.js?v=3" defer></script>
     <script src="lua.js" defer></script>
     <script src="atelie2.js?v=16" defer></script>
     <script src="transicao-atelie.js?v=9" defer></script>
@@ -40,7 +62,11 @@
 
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <noscript><p style="padding:1rem;text-align:center;background:#ffd23f">Ative o JavaScript para ver os quadrinhos e jogar com a Lua! 🐾</p></noscript>
+    <noscript
+      ><p style="padding: 1rem; text-align: center; background: #ffd23f">
+        Ative o JavaScript para ver os quadrinhos e jogar com a Lua! 🐾
+      </p></noscript
+    >
     <div id="loader">
       <div>
         <div class="pata">🐾</div>
@@ -69,18 +95,121 @@
             <li><a href="#personagens">Personagens</a></li>
             <li><a href="#quadrinhos">Quadrinhos</a></li>
             <li><a href="#historia">História</a></li>
+            <li><a href="#recados">Recadinhos</a></li>
             <li class="tem-sub" id="jogosItem">
-              <a href="#jogos" id="jogosLink" data-sub="1" aria-haspopup="true" aria-expanded="false" aria-controls="submenuJogos">Jogos ▾</a>
+              <a
+                href="#jogos"
+                id="jogosLink"
+                data-sub="1"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="submenuJogos"
+                >Jogos ▾</a
+              >
               <ul class="submenu" id="submenuJogos" aria-label="Todos os jogos">
-                <li class="mj-fechar"><button type="button" id="mjFechar" aria-label="Fechar lista de jogos">✕</button></li>
-                <li class="mj-topo" aria-hidden="true"><img src="img/menu-faixa.webp" alt="" width="800" height="450" loading="lazy" decoding="async" /></li>
-                <li><a href="#quiz"><img src="img/menu-quiz.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Quiz Pet-Estrela</span></a></li>
-                <li><a href="#memoria"><img src="img/menu-memoria.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Jogo da Memória</span></a></li>
-                <li><a href="#toca"><img src="img/menu-cade-lua.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Cadê a Lua?</span></a></li>
-                <li><a href="#siga"><img src="img/menu-siga.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Siga a Lua</span></a></li>
-                <li><a href="#quebra"><img src="img/menu-quebra.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Quebra-cabeça</span></a></li>
-                <li><a href="#luaVirtual"><img src="img/menu-virtual.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Lua Virtual</span></a></li>
-                <li><a class="dest" href="#atelie"><img src="img/menu-atelie.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Ateliê da Sophia e da Lua</span></a></li>
+                <li class="mj-fechar">
+                  <button
+                    type="button"
+                    id="mjFechar"
+                    aria-label="Fechar lista de jogos"
+                  >
+                    ✕
+                  </button>
+                </li>
+                <li class="mj-topo" aria-hidden="true">
+                  <img
+                    src="img/menu-faixa.webp"
+                    alt=""
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+                <li>
+                  <a href="#quiz"
+                    ><img
+                      src="img/menu-quiz.webp"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    /><span>Quiz Pet-Estrela</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#memoria"
+                    ><img
+                      src="img/menu-memoria.webp"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    /><span>Jogo da Memória</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#toca"
+                    ><img
+                      src="img/menu-cade-lua.webp"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    /><span>Cadê a Lua?</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#siga"
+                    ><img
+                      src="img/menu-siga.webp"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    /><span>Siga a Lua</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#quebra"
+                    ><img
+                      src="img/menu-quebra.webp"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    /><span>Quebra-cabeça</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#luaVirtual"
+                    ><img
+                      src="img/menu-virtual.webp"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    /><span>Lua Virtual</span></a
+                  >
+                </li>
+                <li>
+                  <a class="dest" href="#atelie"
+                    ><img
+                      src="img/menu-atelie.webp"
+                      alt=""
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                    /><span>Ateliê da Sophia e da Lua</span></a
+                  >
+                </li>
               </ul>
             </li>
           </ul>
@@ -91,8 +220,28 @@
     <main id="conteudo">
       <section class="hero" id="inicio">
         <div class="container">
+          <h1 class="titulo-palco">
+            <img
+              class="titulo-arte"
+              src="img/titulo-aventuras.webp"
+              width="1200"
+              height="368"
+              alt="As Aventuras de Sophia e Lua"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </h1>
           <div class="palco">
-            <img class="cenario" src="img/palco.webp" width="1344" height="756" alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
+            <img
+              class="cenario"
+              src="img/palco.webp"
+              width="1344"
+              height="756"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              fetchpriority="high"
+            />
             <div class="patas-palco" id="patasPalco" aria-hidden="true"></div>
             <div class="dupla">
               <div class="pers">
@@ -100,7 +249,11 @@
                 <div class="dica-clique" id="dicaLua" aria-hidden="true">
                   <span>Toca em mim! 🐾</span>
                 </div>
-                <img width="450" height="600" fetchpriority="high" decoding="async"
+                <img
+                  width="450"
+                  height="600"
+                  fetchpriority="high"
+                  decoding="async"
                   class="lua-mascote"
                   id="lua"
                   src="img/lua-patinha.webp"
@@ -111,7 +264,11 @@
               </div>
               <div class="pers">
                 <div class="fala" id="falaSophia"></div>
-                <img width="450" height="800" fetchpriority="high" decoding="async"
+                <img
+                  width="450"
+                  height="800"
+                  fetchpriority="high"
+                  decoding="async"
                   class="sophia-hero"
                   id="sophia"
                   src="img/sophia-corpo.webp"
@@ -122,27 +279,7 @@
               </div>
             </div>
           </div>
-          <h1>As Aventuras de Sophia e Lua</h1>
           <p class="digita" id="digita"></p>
-          <div class="botoes">
-            <a href="#quadrinhos" class="btn">📖 Ler o quadrinho</a>
-            <a href="#jogos" class="btn amarelo">🎮 Jogar com a Lua</a>
-            <a
-              class="btn-yt"
-              data-youtube
-              href="#"
-              aria-label="Visite o meu canal, Sophia Games, no YouTube"
-            >
-              <span class="yt-avatar"
-                ><img loading="lazy" decoding="async"
-                  src="img/avatar-canal.png"
-                  alt=""
-                  width="52"
-                  height="52" /><i class="yt-play"></i
-              ></span>
-              <span><small>Visite o meu canal</small><b>Sophia Games</b></span>
-            </a>
-          </div>
           <p style="margin-top: 1.2rem; opacity: 0.8">
             Dica: clique na Sophia e na Lua!
           </p>
@@ -150,16 +287,35 @@
       </section>
 
       <div class="painel" id="painel">
+        <i class="pn-const a" aria-hidden="true"></i
+        ><i class="pn-const b" aria-hidden="true"></i
+        ><i class="pn-const c" aria-hidden="true"></i
+        ><i class="pn-const d" aria-hidden="true"></i>
         <div class="container">
-          <h2 class="painel-titulo">⭐ Meu painel de aventuras</h2>
+          <h2 class="painel-titulo">
+            <img
+              src="img/painel/titulo.png"
+              alt="Meu painel de aventuras"
+              width="960"
+              height="96"
+            />
+          </h2>
           <div class="painel-topo">
             <div class="contador" aria-live="polite">
-              <span class="estrela-g" aria-hidden="true">⭐</span>
+              <img
+                class="estrela-g"
+                src="img/painel/estrela-g.webp"
+                alt=""
+                width="66"
+                height="66"
+              />
               <strong id="estrelasN">0</strong>
               <small>estrelas</small>
             </div>
             <div class="nivel">
-              <div class="nivel-nome" id="nivelNome">🐣 Aventureira Iniciante</div>
+              <div class="nivel-nome" id="nivelNome">
+                🐣 Aventureira Iniciante
+              </div>
               <div class="nivel-barra"><i id="nivelBarra"></i></div>
               <small id="nivelTxt"></small>
             </div>
@@ -170,11 +326,13 @@
             lendo quadrinhos e descobrindo segredos nas fichas!
           </p>
           <p class="mini-stats">
-            📚 <strong id="nEps" data-alvo="8">0</strong> episódios ·
+            🎬 <strong id="nEps" data-alvo="8">0</strong> episódios ·
             <strong id="nQuadros" data-alvo="69">0</strong> quadros de aventura
           </p>
           <p class="zerar-linha">
-            <button type="button" class="zerar" id="zerarPainel">↺ Recomeçar painel</button>
+            <button type="button" class="zerar" id="zerarPainel">
+              ↺ Recomeçar painel
+            </button>
           </p>
         </div>
       </div>
@@ -182,17 +340,36 @@
       <section class="cinema" id="cinema" aria-labelledby="cinemaTitulo">
         <div class="container">
           <h2 class="sr-only" id="cinemaTitulo">Cinema da Sophia e da Lua</h2>
-          <p class="sr-only">Abra as cortinas e assista à abertura da aventura! Assista até o final e ganhe a medalha Cinéfila.</p>
+          <p class="sr-only">
+            Abra as cortinas e assista à abertura da aventura! Assista até o
+            final e ganhe a medalha Cinéfila.
+          </p>
           <div class="cinema-palco revela">
             <div class="cinema-tela" id="cinemaTela">
               <div class="cinema-janela">
-                <video id="cinemaVideo" preload="none" playsinline disablepictureinpicture controlslist="nodownload" poster="img/cinema-poster.jpg" aria-label="Abertura de As Aventuras de Sophia e Lua">
+                <video
+                  id="cinemaVideo"
+                  preload="none"
+                  playsinline
+                  disablepictureinpicture
+                  controlslist="nodownload"
+                  poster="img/cinema-poster.jpg"
+                  aria-label="Abertura de As Aventuras de Sophia e Lua"
+                >
                   <source src="video/abertura.mp4" type="video/mp4" />
                 </video>
                 <div class="curtain curtain-left" aria-hidden="true"></div>
                 <div class="curtain curtain-right" aria-hidden="true"></div>
               </div>
-              <img class="cinema-arte" src="assets/cinema-cortina-limpa.webp" alt="" width="1344" height="756" decoding="async" draggable="false" />
+              <img
+                class="cinema-arte"
+                src="assets/cinema-cortina-limpa.webp"
+                alt=""
+                width="1344"
+                height="756"
+                decoding="async"
+                draggable="false"
+              />
               <button class="cinema-play" id="cinemaPlay" type="button">
                 <span class="sr-only" id="cinemaPlayTxt">Abrir cortinas</span>
               </button>
@@ -206,12 +383,19 @@
           <h2 class="revela">Conheça a dupla</h2>
           <p class="sub revela">
             Quem faz as aventuras acontecerem<br />
-            <small>👆 Toque nos quadradinhos e nos botões para descobrir segredos!</small>
+            <small
+              >👆 Toque nos quadradinhos e nos botões para descobrir
+              segredos!</small
+            >
           </p>
           <div class="grid">
             <article class="card ficha revela">
               <div class="foto">
-                <img width="512" height="512" loading="lazy" decoding="async"
+                <img
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                  decoding="async"
                   class="rosto"
                   src="img/sophia-rosto.webp"
                   alt="Sophia"
@@ -247,25 +431,37 @@
               <div class="tiles">
                 <button class="tile" type="button" aria-pressed="false">
                   <span class="tile-in">
-                    <span class="frente"><b>✨</b><small>Superpoder</small></span>
-                    <span class="verso">Transformar qualquer momento comum em diversão!</span>
+                    <span class="frente"
+                      ><b>✨</b><small>Superpoder</small></span
+                    >
+                    <span class="verso"
+                      >Transformar qualquer momento comum em diversão!</span
+                    >
                   </span>
                 </button>
                 <button class="tile" type="button" aria-pressed="false">
                   <span class="tile-in">
                     <span class="frente"><b>💗</b><small>Visual</small></span>
-                    <span class="verso">Cabelo fashion rosa, óculos e uma tiara branca com laço.</span>
+                    <span class="verso"
+                      >Cabelo fashion rosa, óculos e uma tiara branca com
+                      laço.</span
+                    >
                   </span>
                 </button>
                 <button class="tile" type="button" aria-pressed="false">
                   <span class="tile-in">
                     <span class="frente"><b>🎯</b><small>Adora</small></span>
-                    <span class="verso">Desafios e brincadeiras: inventar missões e testar a coragem!</span>
+                    <span class="verso"
+                      >Desafios e brincadeiras: inventar missões e testar a
+                      coragem!</span
+                    >
                   </span>
                 </button>
                 <button class="tile" type="button" aria-pressed="false">
                   <span class="tile-in">
-                    <span class="frente"><b>🐶</b><small>Melhor amiga</small></span>
+                    <span class="frente"
+                      ><b>🐶</b><small>Melhor amiga</small></span
+                    >
                     <span class="verso">A Lua! As duas são inseparáveis.</span>
                   </span>
                 </button>
@@ -287,7 +483,11 @@
             </article>
             <article class="card ficha revela">
               <div class="foto">
-                <img width="512" height="512" loading="lazy" decoding="async"
+                <img
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                  decoding="async"
                   class="rosto rosto-lua"
                   src="img/lua-rosto.webp"
                   alt="Foto da Lua"
@@ -322,7 +522,10 @@
                 <button class="tile" type="button" aria-pressed="false">
                   <span class="tile-in">
                     <span class="frente"><b>🎀</b><small>Xodó</small></span>
-                    <span class="verso">O pompom rosa! É só aparecer que a diversão toma conta da casa.</span>
+                    <span class="verso"
+                      >O pompom rosa! É só aparecer que a diversão toma conta da
+                      casa.</span
+                    >
                   </span>
                 </button>
                 <button class="tile" type="button" aria-pressed="false">
@@ -333,13 +536,20 @@
                 </button>
                 <button class="tile" type="button" aria-pressed="false">
                   <span class="tile-in">
-                    <span class="frente"><b>🏆</b><small>Conquista</small></span>
-                    <span class="verso">Venceu o prêmio Pequeno Grande Talento no Concurso Pet-Estrela!</span>
+                    <span class="frente"
+                      ><b>🏆</b><small>Conquista</small></span
+                    >
+                    <span class="verso"
+                      >Venceu o prêmio Pequeno Grande Talento no Concurso
+                      Pet-Estrela!</span
+                    >
                   </span>
                 </button>
                 <button class="tile" type="button" aria-pressed="false">
                   <span class="tile-in">
-                    <span class="frente"><b>🦸</b><small>Super-Lua</small></span>
+                    <span class="frente"
+                      ><b>🦸</b><small>Super-Lua</small></span
+                    >
                     <span class="verso">Pequena, mas lendária!</span>
                   </span>
                 </button>
@@ -396,7 +606,11 @@
           <div class="caixa-jogo revela" id="quiz">
             <h3>🌟 Quiz Pet-Estrela</h3>
             <div class="lua-torce" id="luaTorce">
-              <img width="512" height="512" loading="lazy" decoding="async"
+              <img
+                width="512"
+                height="512"
+                loading="lazy"
+                decoding="async"
                 src="img/lua-torce.webp"
                 alt="Lua torcendo por você"
                 data-fb="self|🐶|emoji-lua"
@@ -413,7 +627,10 @@
             <div class="pose" id="pose">
               <h3>📸 Pose de Estrela</h3>
               <p>Lembre-se: não importa o tamanho, você é única!</p>
-              <img width="512" height="512" decoding="async"
+              <img
+                width="512"
+                height="512"
+                decoding="async"
                 class="pose-img"
                 src="img/sophia-rosto.webp"
                 alt="Sophia fazendo pose de estrela"
@@ -426,110 +643,485 @@
           </div>
           <div class="caixa-jogo jx revela" id="memoria">
             <h3>🃏 Jogo da Memória</h3>
-            <p class="sub-j">Encontre os pares da Sophia, da Lua e das coisas da aventura!</p>
-            <p class="jg-info" aria-live="polite"><span id="memJog">Jogadas: 0</span> · <span id="memPares">Pares: 0/6</span> <span id="memRec"></span></p>
+            <p class="sub-j">
+              Encontre os pares da Sophia, da Lua e das coisas da aventura!
+            </p>
+            <p class="jg-info" aria-live="polite">
+              <span id="memJog">Jogadas: 0</span> ·
+              <span id="memPares">Pares: 0/6</span> <span id="memRec"></span>
+            </p>
             <div class="mem-grade" id="memGrade"></div>
             <p class="jg-msg" id="memMsg" aria-live="polite"></p>
-            <button class="btn" type="button" id="memNovo">🔀 Embaralhar</button>
+            <button class="btn" type="button" id="memNovo">
+              🔀 Embaralhar
+            </button>
           </div>
 
           <div class="caixa-jogo jx revela" id="toca">
             <h3>🐶 Cadê a Lua?</h3>
-            <p class="sub-j">Toque só na <b>Lua</b> 🐶 ou na <b>Sophia</b> 👧 quando elas aparecerem! Se tocar em qualquer outra coisa, é erro e perde 1 ponto.</p>
-            <p class="jg-info" aria-live="off"><span id="tocaPts">Pontos: 0</span> · <span id="tocaTempo">⏱ 30s</span> · <span id="tocaErros">Erros: 0</span> <span id="tocaRec"></span></p>
+            <p class="sub-j">
+              Toque só na <b>Lua</b> 🐶 ou na <b>Sophia</b> 👧 quando elas
+              aparecerem! Se tocar em qualquer outra coisa, é erro e perde 1
+              ponto.
+            </p>
+            <p class="jg-info" aria-live="off">
+              <span id="tocaPts">Pontos: 0</span> ·
+              <span id="tocaTempo">⏱ 30s</span> ·
+              <span id="tocaErros">Erros: 0</span> <span id="tocaRec"></span>
+            </p>
             <div class="toca-grade" id="tocaGrade"></div>
             <p class="jg-msg" id="tocaMsg" aria-live="polite"></p>
-            <button class="btn" type="button" id="tocaIniciar">▶ Começar</button>
+            <button class="btn" type="button" id="tocaIniciar">
+              ▶ Começar
+            </button>
           </div>
 
           <div class="caixa-jogo jx revela" id="siga">
-            <h3>🐾 Siga a Lua</h3>
-            <p class="sub-j">Olhe as patinhas acenderem e repita a mesma ordem. A cada rodada a Lua inventa mais um passo!</p>
-            <p class="jg-info" aria-live="off"><span id="sigaRodada">Rodada: 0</span> <span id="sigaRec"></span></p>
-            <div class="siga-grade" id="sigaGrade">
-              <button type="button" class="pad p0" data-i="0" aria-label="Patinha rosa"><span>🐾</span></button>
-              <button type="button" class="pad p1" data-i="1" aria-label="Patinha azul"><span>🐾</span></button>
-              <button type="button" class="pad p2" data-i="2" aria-label="Patinha amarela"><span>🐾</span></button>
-              <button type="button" class="pad p3" data-i="3" aria-label="Patinha verde"><span>🐾</span></button>
-              <img loading="lazy" decoding="async" class="siga-lua" id="sigaLua" src="img/lua-rosto.webp" alt="" width="96" height="96" draggable="false" />
+            <i class="sg-canto c1" aria-hidden="true"></i
+            ><i class="sg-canto c2" aria-hidden="true"></i
+            ><i class="sg-canto c3" aria-hidden="true"></i
+            ><i class="sg-canto c4" aria-hidden="true"></i>
+            <h3 class="sg-titulo">
+              <img
+                src="img/siga/titulo.webp"
+                alt="Siga a Lua"
+                width="580"
+                height="116"
+                loading="lazy"
+                decoding="async"
+              />
+            </h3>
+            <p class="sub-j">
+              Olhe as patinhas acenderem e repita a mesma ordem. <br />A cada
+              rodada a Lua inventa mais um passo!
+            </p>
+            <div class="sg-placar">
+              <span class="sg-chip rodada"
+                >⭐ Rodada: <b id="sigaRodada">0</b></span
+              >
+              <span class="sg-chip recorde"
+                >🏆 Recorde: <b id="sigaRec">0</b></span
+              >
+              <span class="sg-chip"
+                >Vidas:
+                <b
+                  class="sg-vidas"
+                  id="sigaVidas"
+                  role="img"
+                  aria-label="3 vidas"
+                  >♥♥♥</b
+                ></span
+              >
+            </div>
+            <div class="sg-palco">
+              <span class="sg-enfeites" aria-hidden="true"
+                ><i>♪</i><i>♫</i><i>♪</i><i>♫</i><i>✦</i><i>✦</i><i>♪</i
+                ><i>✦</i></span
+              >
+              <div class="siga-grade" id="sigaGrade">
+                <button
+                  type="button"
+                  class="pad p0"
+                  data-i="0"
+                  aria-label="Patinha rosa"
+                ></button>
+                <button
+                  type="button"
+                  class="pad p1"
+                  data-i="1"
+                  aria-label="Nota azul"
+                ></button>
+                <button
+                  type="button"
+                  class="pad p2"
+                  data-i="2"
+                  aria-label="Estrela amarela"
+                ></button>
+                <button
+                  type="button"
+                  class="pad p3"
+                  data-i="3"
+                  aria-label="Coração verde"
+                ></button>
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  class="siga-lua"
+                  id="sigaLua"
+                  src="img/siga/lua-fone.webp"
+                  alt=""
+                  width="196"
+                  height="196"
+                  draggable="false"
+                />
+              </div>
             </div>
             <p class="jg-msg" id="sigaMsg" aria-live="polite"></p>
-            <button class="btn" type="button" id="sigaIniciar">▶ Começar</button>
+            <button class="sg-btn" type="button" id="sigaIniciar">
+              ▶ Começar
+            </button>
           </div>
 
           <div class="caixa-jogo jx revela" id="quebra">
-            <h3>🧩 Quebra-cabeça</h3>
-            <p class="sub-j">Deslize as peças até montar a foto. Toque numa peça ao lado do espaço vazio!</p>
-            <div class="pz-escolha" role="group" aria-label="Escolha a foto">
-              <button class="pz-op on" type="button" data-f="img/sophia-puzzle.jpg" aria-pressed="true">👧 Sophia</button>
-              <button class="pz-op" type="button" data-f="img/lua-rosto.webp" aria-pressed="false">🐶 Lua</button>
-              <button class="pz-op" type="button" data-f="img/parque-puzzle.jpg" aria-pressed="false">🌳 Parque</button>
+            <div class="pz-arte">
+              <h3>🧩 Quebra-cabeça</h3>
+              <p class="sub-j">
+                Deslize as peças até montar a foto. Toque numa peça ao lado do
+                espaço vazio!
+              </p>
+              <div class="pz-escolha" role="group" aria-label="Escolha a foto">
+                <button
+                  class="pz-op on"
+                  type="button"
+                  data-f="img/sophia-puzzle.jpg"
+                  aria-pressed="true"
+                >
+                  👧 Sophia
+                </button>
+                <button
+                  class="pz-op"
+                  type="button"
+                  data-f="img/lua-rosto.webp"
+                  aria-pressed="false"
+                >
+                  🐶 Lua
+                </button>
+                <button
+                  class="pz-op"
+                  type="button"
+                  data-f="img/parque-puzzle.jpg"
+                  aria-pressed="false"
+                >
+                  🌳 Parque
+                </button>
+              </div>
+              <div class="pz-topo">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  class="pz-ref"
+                  id="pzRef"
+                  src="img/sophia-rosto.webp"
+                  alt="Foto completa, para você se guiar"
+                  width="64"
+                  height="64"
+                />
+                <p class="jg-info" aria-live="polite">
+                  <span id="pzMov">Movimentos: 0</span><span id="pzRec"></span>
+                </p>
+              </div>
+              <div class="pz-grade" id="pzGrade"></div>
+              <p class="jg-msg" id="pzMsg" aria-live="polite"></p>
+              <button class="btn" type="button" id="pzNovo">
+                🔀 Embaralhar
+              </button>
             </div>
-            <div class="pz-topo">
-              <img loading="lazy" decoding="async" class="pz-ref" id="pzRef" src="img/sophia-rosto.webp" alt="Foto completa, para você se guiar" width="64" height="64" />
-              <p class="jg-info" aria-live="polite"><span id="pzMov">Movimentos: 0</span><span id="pzRec"></span></p>
-            </div>
-            <div class="pz-grade" id="pzGrade"></div>
-            <p class="jg-msg" id="pzMsg" aria-live="polite"></p>
-            <button class="btn" type="button" id="pzNovo">🔀 Embaralhar</button>
           </div>
 
           <div class="caixa-jogo jx revela" id="luaVirtual">
-            <h3>🐶 Lua Virtual</h3>
-            <p class="sub-j">Cuide da Lua! Dê biscoito, brinque, faça carinho e coloque-a para dormir. Ela fica esperando você voltar!</p>
-            <div class="lv-palco" id="lvPalco" data-cena="jardim">
-              <div class="lv-fundos" aria-hidden="true"><i class="f f-jardim"></i><i class="f f-cozinha"></i><i class="f f-parque"></i><i class="f f-quarto"></i><i class="f f-chuva"></i></div>
-              <span class="lv-cama" aria-hidden="true"></span>
+            <h3>Lua Virtual</h3>
+            <p class="sub-j">
+              Cuide da Lua! Dê biscoito, brinque, faça carinho e coloque-a para
+              dormir. Ela fica esperando você voltar!
+            </p>
+            <div class="lv-palco" id="lvPalco" data-cena="sala">
+              <div class="lv-fundos" aria-hidden="true">
+                <img
+                  class="f f-sala"
+                  src="img/cenas/lv-sala.webp"
+                  alt=""
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                  decoding="async"
+                /><img
+                  class="f f-cozinha"
+                  src="img/cenas/lv-cozinha.webp"
+                  alt=""
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                  decoding="async"
+                /><img
+                  class="f f-parque"
+                  src="img/cenas/lv-parque.webp"
+                  alt=""
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                  decoding="async"
+                /><img
+                  class="f f-quarto"
+                  src="img/cenas/lv-quarto.webp"
+                  alt=""
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <img
+                class="lv-borda"
+                aria-hidden="true"
+                src="img/cenas/lv-quarto.webp"
+                alt=""
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+              />
               <p class="lv-fala" id="lvFala" aria-live="polite"></p>
+              <span
+                class="lv-relogio"
+                id="lvRelogio"
+                role="timer"
+                hidden
+              ></span>
               <span class="lv-zzz" aria-hidden="true">Z z z</span>
-              <button type="button" class="lv-lua" id="lvLua" aria-label="Fazer carinho na Lua">
-                <img id="lvImg" src="img/lua-feliz.webp" alt="" width="392" height="720" loading="lazy" decoding="async" draggable="false" />
+              <button
+                type="button"
+                class="lv-lua"
+                id="lvLua"
+                aria-label="Fazer carinho na Lua"
+              >
+                <span class="lv-sombra" aria-hidden="true"></span>
+                <img
+                  id="lvImg"
+                  src="img/lua-patinha.webp"
+                  alt=""
+                  width="450"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
               </button>
             </div>
-            <p class="jg-info" id="lvHumor" aria-live="polite">Humor da Lua: 🙂</p>
+            <p class="jg-info" id="lvHumor" aria-live="polite">
+              Humor da Lua: 🙂
+            </p>
             <div class="lv-hud">
-              <div class="lv-linha"><span>🍪 Fome</span><div class="lv-barra f" id="lvFome" role="progressbar" aria-label="Barriguinha cheia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><i></i></div></div>
-              <div class="lv-linha"><span>💖 Carinho</span><div class="lv-barra" id="lvFeliz" role="progressbar" aria-label="Felicidade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><i></i></div></div>
-              <div class="lv-linha"><span>⚡ Energia</span><div class="lv-barra e" id="lvEnergia" role="progressbar" aria-label="Energia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><i></i></div></div>
+              <div class="lv-linha">
+                <span>🍪 Fome</span>
+                <div
+                  class="lv-barra f"
+                  id="lvFome"
+                  role="progressbar"
+                  aria-label="Barriguinha cheia"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="80"
+                >
+                  <i></i>
+                </div>
+              </div>
+              <div class="lv-linha">
+                <span>💖 Carinho</span>
+                <div
+                  class="lv-barra"
+                  id="lvFeliz"
+                  role="progressbar"
+                  aria-label="Felicidade"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="80"
+                >
+                  <i></i>
+                </div>
+              </div>
+              <div class="lv-linha">
+                <span>⚡ Energia</span>
+                <div
+                  class="lv-barra e"
+                  id="lvEnergia"
+                  role="progressbar"
+                  aria-label="Energia"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="80"
+                >
+                  <i></i>
+                </div>
+              </div>
             </div>
             <div class="lv-acoes">
-              <button class="btn" type="button" id="lvComer">🍪 Biscoito</button>
-              <button class="btn" type="button" id="lvBrincar">🎾 Brincar</button>
-              <button class="btn" type="button" id="lvCarinho">🤗 Carinho</button>
-              <button class="btn amarelo" type="button" id="lvDormir">😴 Dormir</button>
+              <button class="btn" type="button" id="lvComer">
+                <i aria-hidden="true">🍪</i> Biscoito
+              </button>
+              <button class="btn" type="button" id="lvBrincar">
+                <i aria-hidden="true">🎾</i> Brincar
+              </button>
+              <button class="btn" type="button" id="lvCarinho">
+                <i aria-hidden="true">🤗</i> Carinho
+              </button>
+              <button class="btn amarelo" type="button" id="lvDormir">
+                <i aria-hidden="true">😴</i> Dormir
+              </button>
             </div>
           </div>
 
           <div class="caixa-jogo atelie revela" id="atelie">
-            <h3 class="titulo-atelie"><img src="img/titulo-atelie.webp" alt="Ateliê da Sophia e da Lua" width="1200" height="396" loading="lazy" decoding="async" /></h3>
+            <h3 class="titulo-atelie">
+              <img
+                src="img/titulo-atelie.webp"
+                alt="Ateliê da Sophia e da Lua"
+                width="1200"
+                height="396"
+                loading="lazy"
+                decoding="async"
+              />
+            </h3>
             <div class="at-cena" id="atCena">
               <div class="at-fundo" id="atFundo" aria-hidden="true"></div>
-              <button type="button" class="at-cen-btn" id="atCenBtn" aria-label="Cenários" aria-expanded="false" aria-controls="atCenPainel"><img src="img/aba-cenarios.webp" alt="" width="440" height="189" decoding="async" /></button>
-              <div class="at-sophia" id="atSophia" role="button" tabindex="0"></div>
+              <button
+                type="button"
+                class="at-cen-btn"
+                id="atCenBtn"
+                aria-label="Cenários"
+                aria-expanded="false"
+                aria-controls="atCenPainel"
+              >
+                <img
+                  src="img/aba-cenarios.webp"
+                  alt=""
+                  width="440"
+                  height="189"
+                  decoding="async"
+                />
+              </button>
+              <div
+                class="at-sophia"
+                id="atSophia"
+                role="button"
+                tabindex="0"
+              ></div>
               <div class="at-lua" id="atLua" role="button" tabindex="0"></div>
             </div>
-            <div class="at-cen-painel" id="atCenPainel" role="dialog" aria-modal="true" aria-labelledby="atCenTit" hidden>
+            <div
+              class="at-cen-painel"
+              id="atCenPainel"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="atCenTit"
+              hidden
+            >
               <div class="at-cen-caixa">
-                <div class="at-cen-topo"><h4 id="atCenTit">🖼️ Escolha o cenário</h4><button type="button" class="at-cen-x" id="atCenX" aria-label="Fechar">✕</button></div>
+                <div class="at-cen-topo">
+                  <h4 id="atCenTit">🖼️ Escolha o cenário</h4>
+                  <button
+                    type="button"
+                    class="at-cen-x"
+                    id="atCenX"
+                    aria-label="Fechar"
+                  >
+                    ✕
+                  </button>
+                </div>
                 <div class="at-cen-grade" id="atCenGrade"></div>
               </div>
             </div>
             <div class="at-abas" id="atAbas" role="tablist">
-              <button type="button" class="aba" role="tab" data-aba="roupas" aria-label="Roupas"><img src="img/aba-roupas.webp" alt="" width="400" height="201" decoding="async" /></button>
-              <button type="button" class="aba" role="tab" data-aba="acess" aria-label="Acessórios"><img src="img/aba-acessorios.webp" alt="" width="400" height="212" decoding="async" /></button>
-              <button type="button" class="aba" role="tab" data-aba="calcados" aria-label="Calçados"><img src="img/aba-calcados.webp" alt="" width="400" height="212" decoding="async" /></button>
-              <button type="button" class="aba" role="tab" data-aba="lua" aria-label="Lua"><img src="img/aba-lua.webp" alt="" width="400" height="193" decoding="async" /></button>
+              <button
+                type="button"
+                class="aba"
+                role="tab"
+                data-aba="roupas"
+                aria-label="Roupas"
+              >
+                <img
+                  src="img/aba-roupas.webp"
+                  alt=""
+                  width="400"
+                  height="201"
+                  decoding="async"
+                />
+              </button>
+              <button
+                type="button"
+                class="aba"
+                role="tab"
+                data-aba="acess"
+                aria-label="Acessórios"
+              >
+                <img
+                  src="img/aba-acessorios.webp"
+                  alt=""
+                  width="400"
+                  height="212"
+                  decoding="async"
+                />
+              </button>
+              <button
+                type="button"
+                class="aba"
+                role="tab"
+                data-aba="calcados"
+                aria-label="Calçados"
+              >
+                <img
+                  src="img/aba-calcados.webp"
+                  alt=""
+                  width="400"
+                  height="212"
+                  decoding="async"
+                />
+              </button>
+              <button
+                type="button"
+                class="aba"
+                role="tab"
+                data-aba="lua"
+                aria-label="Lua"
+              >
+                <img
+                  src="img/aba-lua.webp"
+                  alt=""
+                  width="400"
+                  height="193"
+                  decoding="async"
+                />
+              </button>
             </div>
             <div class="at-painel" id="atPainel" role="tabpanel"></div>
-            <div id="atStatus" class="sr-only" role="status" aria-live="polite"></div>
+            <div
+              id="atStatus"
+              class="sr-only"
+              role="status"
+              aria-live="polite"
+            ></div>
             <div class="acoes-atelie">
-              <button class="btn" type="button" id="atSurpresa">🎲 Surpresa</button>
+              <button class="btn" type="button" id="atSurpresa">
+                🎲 Surpresa
+              </button>
               <button class="btn" type="button" id="atLimpar">🧹 Limpar</button>
-              <button class="btn amarelo" type="button" id="atFoto">📸 Salvar foto</button>
+              <button class="btn amarelo" type="button" id="atFoto">
+                📸 Salvar foto
+              </button>
             </div>
             <div hidden aria-hidden="true">
-              <div class="cena f0" id="cena"></div><div id="abasAtelie"></div><div id="opcoesAtelie"></div><div id="ateStatus"></div>
-              <button type="button" id="ateSurpresa"></button><button type="button" id="ateLimpar"></button>
+              <div class="cena f0" id="cena"></div>
+              <div id="abasAtelie"></div>
+              <div id="opcoesAtelie"></div>
+              <div id="ateStatus"></div>
+              <button type="button" id="ateSurpresa"></button
+              ><button type="button" id="ateLimpar"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="recados" id="recados">
+        <div class="container">
+          <h2><span aria-hidden="true">🐾</span> Mural de recadinhos <span aria-hidden="true">🐾</span></h2>
+          <p class="sub">Mural de recadinhos para Sophia e Lua</p>
+          <a class="mural-botao" id="recadoLink" href="#recados">🐾 Escrever Recadinho</a>
+          <p id="recadoAviso" role="status"></p>
+          <div class="quadro">
+            <img class="varal" src="img/mural/varal.svg" alt="" width="900" height="56" />
+            <ul id="mural"></ul><i class="adesivo" aria-hidden="true" style="left:8%;top:20%;rotate:-20deg">🦴</i><i class="adesivo" aria-hidden="true" style="left:31%;top:17%;rotate:15deg">⭐</i><i class="adesivo" aria-hidden="true" style="left:87%;top:19%;rotate:10deg">🐾</i><i class="adesivo" aria-hidden="true" style="left:6%;top:54%;rotate:-10deg">🐾</i><i class="adesivo" aria-hidden="true" style="left:92%;top:32%;rotate:12deg">⭐</i><i class="adesivo" aria-hidden="true" style="left:91%;top:55%;rotate:8deg">💗</i><i class="adesivo" aria-hidden="true" style="left:35%;top:80%;rotate:-30deg">🦴</i><i class="adesivo" aria-hidden="true" style="left:30%;top:88%;rotate:-12deg">⭐</i><i class="adesivo" aria-hidden="true" style="left:68%;top:80%;rotate:0deg">😊</i>
+            <div class="rodape-quadro">
+              <img src="img/mural/sophia-mural.webp" class="sophia" alt="Sophia" loading="lazy" />
+              <img src="img/mural/lua-mural.webp" class="lua-m" alt="Lua" loading="lazy" />
             </div>
           </div>
         </div>
@@ -537,7 +1129,9 @@
 
       <section class="canal" id="canal">
         <div class="container revela">
-          <img loading="lazy" decoding="async"
+          <img
+            loading="lazy"
+            decoding="async"
             class="avatar-grande"
             src="img/avatar-canal.png"
             alt="Foto do canal Sophia Games no YouTube"
@@ -553,7 +1147,9 @@
             aria-label="Visite o meu canal, Sophia Games, no YouTube"
           >
             <span class="yt-avatar"
-              ><img loading="lazy" decoding="async"
+              ><img
+                loading="lazy"
+                decoding="async"
                 src="img/avatar-canal.png"
                 alt=""
                 width="52"
@@ -593,7 +1189,14 @@
         </div>
       </div>
       <div class="leitor-corpo" id="lCorpo">
-        <img loading="lazy" decoding="async" decoding="async" id="lImg" src="" alt="" />
+        <img
+          loading="lazy"
+          decoding="async"
+          decoding="async"
+          id="lImg"
+          src=""
+          alt=""
+        />
       </div>
       <div class="leitor-nav">
         <button class="lb" id="lAnt">◀ Anterior</button>
@@ -637,14 +1240,16 @@
     </button>
 
     <footer>
+      <p class="visitas" id="minhasVisitas"></p>
+      <p class="visitas" id="total" hidden>Visitas ao site: <strong id="totalN"></strong></p>
+      <p class="privacidade">Contamos as visitas sem cookies e sem guardar o seu IP. Recadinhos só aparecem depois que um responsável aprova.</p>
       <p>
         © <span id="ano"></span> Aventuras de Sophia e Lua. Feito com 💖 e
         patinhas.
       </p>
       <p class="creditos">
-        Desenvolvido por <strong>Rafael Mamede</strong> · Desenvolvedor
+        Desenvolvido por <strong>Rafael Mamede</strong> · Developer
       </p>
     </footer>
-
   </body>
 </html>

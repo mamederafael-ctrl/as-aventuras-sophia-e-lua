@@ -1,0 +1,44 @@
+/* ===== Mural de recadinhos ===== */
+.recados{background:var(--fundo);text-align:center}
+#recados h2{font-family:"Fredoka","Baloo 2","Nunito Local","Nunito",system-ui,sans-serif;font-size:clamp(1.9rem,6vw,3.6rem);font-weight:900;text-transform:uppercase;line-height:1.1;color:#ffd23f;background:none;-webkit-text-fill-color:#ffd23f;-webkit-text-stroke:8px #8a4a12;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #e59a2f)}
+#recados .sub{font-weight:800;font-size:1.15rem;color:var(--texto);margin:.6rem 0 1.2rem}
+.mural-botao{display:inline-block;background:linear-gradient(#4fd0d4,#1599a8);color:#fff;font-weight:900;font-size:1.15rem;text-decoration:none;text-shadow:0 2px 0 #0b6470;padding:.7rem 2.2rem;border-radius:999px;border:4px solid #ffd873;box-shadow:0 5px 0 #0b6470}
+.mural-botao:hover{filter:brightness(1.08)}
+.mural-botao:active{translate:0 3px;box-shadow:0 2px 0 #0b6470}
+.mural-botao:focus-visible{outline:3px solid var(--texto);outline-offset:4px}
+#recadoAviso{min-height:1.6em;margin:.6rem 0;font-weight:800}
+.quadro{position:relative;max-width:960px;margin:0 auto;border:18px solid #c98d4e;border-radius:22px;outline:3px solid #8a572b;background:#d9ad76 radial-gradient(#b9854f 1px,transparent 1.6px) 0 0/11px 11px;box-shadow:inset 0 0 0 3px #8a572b,inset 0 0 30px #8a572b66,0 14px 30px #0003}
+.quadro::before{content:"";position:absolute;inset:-22px;z-index:3;pointer-events:none;--c:#b99ad8 0 100%;background:linear-gradient(var(--c)) 0 0,linear-gradient(var(--c)) 100% 0,linear-gradient(var(--c)) 0 100%,linear-gradient(var(--c)) 100% 100%;background-size:38px 38px;background-repeat:no-repeat}
+.quadro .varal{display:block;width:100%;height:auto;min-height:40px;object-fit:cover}
+#mural{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:2.2rem 1.6rem;padding:1.6rem 1.2rem 1rem;margin:0;min-height:200px}
+#mural li{position:relative;width:min(240px,100%);padding:1.5rem 1.1rem 1rem;background:#fff3a6;color:#2b1b33;text-align:left;font-weight:700;line-height:1.45;border-radius:3px 3px 20px 3px;box-shadow:2px 6px 10px #0003;rotate:-2deg}
+#mural li::before{content:"";position:absolute;top:-10px;left:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#e0a43a 30%);box-shadow:2px 4px 4px #0005}
+#mural li:nth-child(4n+2){background:#ffd3dc;rotate:1.5deg}
+#mural li:nth-child(4n+3){background:#cdf0f5;rotate:-1deg}
+#mural li:nth-child(4n){background:#e8dcfa;rotate:2deg}
+#mural b{display:block;margin-top:.7rem;text-align:right;color:#6a2c91}
+.rodape-quadro{display:flex;justify-content:space-between;align-items:flex-end;gap:.5rem;padding:0 .8rem}
+.rodape-quadro img{width:clamp(90px,22%,174px);height:auto}
+.rodape-quadro span{align-self:center;font-size:clamp(1.1rem,3vw,2rem);letter-spacing:.4em}
+@media (max-width:520px){.quadro{border-width:11px}.quadro::before{inset:-14px;background-size:24px 24px}.rodape-quadro span{display:none}}
+/* ajuste conforme a arte final */
+#recados h2{-webkit-text-stroke:10px #e8468c;filter:drop-shadow(0 3px 0 #a81f62) drop-shadow(0 0 12px #ff5fa877)}
+#recados h2 span{display:inline-block;-webkit-text-stroke:0;-webkit-text-fill-color:initial;filter:sepia(1) saturate(6) brightness(1.15);margin:0 .2em}
+.mural-botao{min-width:min(258px,100%);box-shadow:0 5px 0 #0b6470,0 0 18px #4fd0d499}
+#recadoAviso{font-style:italic}
+.quadro{max-width:890px;outline:3px solid #ee7fc0;box-shadow:inset 0 0 0 3px #8a572b,inset 0 0 30px #8a572b66,0 0 22px #ff5fa866}
+#mural{max-width:540px;margin:0 auto;gap:1.6rem 1.8rem;padding:1.6rem .8rem 2rem;min-height:370px;align-content:flex-start}
+#mural li{width:min(225px,100%);font-weight:600}
+#mural li:nth-child(2){margin-top:1.8rem}
+#mural li:nth-child(2)::before{background:radial-gradient(circle at 35% 30%,#fff 0 8%,#2f86c9 30%)}
+#mural li:nth-child(3){background:#dcd6fa;rotate:1.5deg}
+#mural li:nth-child(3)::before{background:radial-gradient(circle at 35% 30%,#fff 0 8%,#9a6bd0 30%)}
+.rodape-quadro{position:absolute;left:0;right:0;bottom:0;padding:0 1rem;pointer-events:none}
+.rodape-quadro img{width:clamp(110px,20%,170px)}
+.adesivo{position:absolute;font-style:normal;font-size:1.9rem;line-height:1;pointer-events:none;filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff) drop-shadow(1px 4px 3px #0004)}
+@media (max-width:760px){.adesivo{display:none}#mural{min-height:0}.rodape-quadro{position:static;padding:0 .4rem}.rodape-quadro img{width:42%}}
+.rodape-quadro img.sophia{border-radius:50%;border:5px solid #fff;box-shadow:0 5px 10px #0004;margin-bottom:.6rem}
+.rodape-quadro img.lua-m{filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 -2px #fff) drop-shadow(0 4px 4px #0004)}
+.visitas{font-weight:800;margin-top:.6rem}
+.visitas strong{background:#ffd23f;color:#2b1b33;border-radius:999px;padding:.1rem .7rem}
+.privacidade{font-size:.8rem;margin-top:.5rem}

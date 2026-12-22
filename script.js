@@ -5,7 +5,7 @@ const EPISODIOS = [
     categoria: "Amizade",
     tags: ["Concurso", "Amizade"],
     quadros: 6,
-    img: "img/ep1-concurso.jpg",
+    img: "img/ep1-concurso.webp",
     capa: "img/capa-ep1.jpg",
     resumo:
       "A Sophia descobre um concurso de pet-estrelas e treina a Lua para mostrar seu talento. No grande dia, a Lua se assusta com um concorrente enorme, mas a Sophia lembra que o tamanho não importa.",
@@ -21,7 +21,7 @@ const EPISODIOS = [
     categoria: "Natureza",
     tags: ["Praia", "Natureza"],
     quadros: 6,
-    img: "img/ep2-praia.jpg",
+    img: "img/ep2-praia.webp",
     capa: "img/capa-ep2.jpg",
     resumo:
       "Com lanchinhos saudáveis do food truck, Sophia e Lua passeiam pela praia, mas encontram lixo por toda parte e uma tartaruguinha. É hora da Operação Limpeza Total! No fim, a Lua desenterra um baú do tesouro.",
@@ -37,7 +37,7 @@ const EPISODIOS = [
     categoria: "Ciência",
     tags: ["Ciência", "Livros"],
     quadros: 6,
-    img: "img/ep3-novas-aventuras.jpg",
+    img: "img/ep3-novas-aventuras.webp",
     capa: "img/capa-ep3.jpg",
     resumo:
       "Na biblioteca, uma seção de super-heróis de estimação inspira a dupla. Entre treino de agilidade, uma poção de super-sopro e a feira de ciências, a Lua mostra que é pequena, mas lendária.",
@@ -53,7 +53,7 @@ const EPISODIOS = [
     categoria: "Mistério",
     tags: ["Mistério", "Receitas"],
     quadros: 8,
-    img: "img/ep4-castelo.jpg",
+    img: "img/ep4-castelo.webp",
     capa: "img/capa-ep4.jpg",
     resumo:
       "De noite, Sophia e Lua entram num castelo misterioso e reencontram um fantasma simpático. Juntos, resolvem um quebra-cabeça de livros e descobrem a receita do Bolo de Chocolate Estrelar.",
@@ -69,7 +69,7 @@ const EPISODIOS = [
     categoria: "Aventura",
     tags: ["Dinossauros", "Aventura"],
     quadros: 10,
-    img: "img/ep5-dinossauros.jpg",
+    img: "img/ep5-dinossauros.webp",
     capa: "img/capa-ep5.jpg",
     resumo: "Sophia e Lua são transportadas para a era dos dinossauros e precisam encontrar o caminho de volta para casa seguindo o rio. Entre um estegossauro curioso e um velociraptor assustador, elas se escondem numa caverna e levam um dente de dinossauro de lembrança.",
     momentos: ["Um estegossauro curioso perto do rio", "Corrida e esconderijo na caverna", "O dente de dinossauro de lembrança"],
@@ -80,7 +80,7 @@ const EPISODIOS = [
     categoria: "Magia",
     tags: ["Magia", "Enigma"],
     quadros: 13,
-    img: "img/ep6-castelo-encantado.jpg",
+    img: "img/ep6-castelo-encantado.webp",
     capa: "img/capa-ep6.jpg",
     resumo: "Num castelo cheio de mistérios, a dupla resolve o enigma do espelho mágico, encontra um baú de tesouros e conhece o dragão Dori, guardião do castelo. Depois de ajudar uma fada perdida, elas passam no teste de bondade e ganham o tesouro.",
     momentos: ["O enigma do espelho mágico", "Dori, o dragão guardião", "A fada perdida e o teste de bondade"],
@@ -91,7 +91,7 @@ const EPISODIOS = [
     categoria: "Magia",
     tags: ["Floresta", "Fada"],
     quadros: 10,
-    img: "img/ep7-floresta-encantada.jpg",
+    img: "img/ep7-floresta-encantada.webp",
     capa: "img/capa-ep7.jpg",
     resumo: "Numa floresta mágica cheia de vaga-lumes, a Sophia e a Lua conhecem uma fada e atravessam uma ponte sobre o rio. Quando um macaquinho leva o laço da Sophia, a Lua corre pelos galhos para recuperá-lo. No fim, um unicórnio bebê e um portal levam elas para casa.",
     momentos: ["A ponte de madeira sobre o rio", "A Lua recupera o laço no alto da árvore", "O unicórnio bebê no arco-íris"],
@@ -102,7 +102,7 @@ const EPISODIOS = [
     categoria: "Aventura",
     tags: ["Mar", "Natureza"],
     quadros: 10,
-    img: "img/ep8-fundo-do-mar.jpg",
+    img: "img/ep8-fundo-do-mar.webp",
     capa: "img/capa-ep8.jpg",
     resumo: "Mergulhando num recife colorido, Sophia e Lua nadam com golfinhos, cumprimentam o Sr. Tartaruga e encontram um polvo roxo e um navio pirata com tesouro. Depois de fugir de um tubarão, elas acham uma pérola linda e voltam por um portal brilhante.",
     momentos: ["Os golfinhos e o Sr. Tartaruga", "O navio pirata e o baú de tesouro", "A pérola linda dentro da concha"],
@@ -335,6 +335,7 @@ const MEDALHAS = [
   { id: "quiz", e: "🧠", nome: "Craque do quiz", dica: "Termine o quiz" },
   { id: "campea", e: "🏆", nome: "Campeã do quiz", dica: "Acerte 80% do quiz" },
   { id: "latido", e: "🔊", nome: "Super latido", dica: "Faça a Lua latir 5 vezes" },
+  { id: "estrela", e: "🌟", nome: "Estrela Guia", dica: "Complete todas as aventuras" },
 ];
 const NIVEIS = [
   [0, "🐣", "Aventureira Iniciante"],
@@ -361,6 +362,13 @@ const salvaJogo = () => {
     localStorage.setItem("aventureira", JSON.stringify(jogo));
   } catch (e) {}
 };
+// desenho de cada medalha (pasta img/painel)
+const MEDALHA_ARTE = {
+  sophia: "sophia", lua: "lua", sorrisao: "sorrisao", segredos: "segredos", leitora: "leitora",
+  quiz: "quiz", campea: "campea", latido: "latido", estilista: "estilista", memoria: "memoria",
+  toca: "toca", quebra: "quebra", siga: "siga", cinema: "cinema", estrela: "estrela",
+};
+const COM_CADEADO = ["sorrisao", "segredos", "leitora", "estilista", "memoria", "siga"];
 function desenhaPainel(animar) {
   const n = $("#estrelasN"),
     de = mostrado,
@@ -380,17 +388,21 @@ function desenhaPainel(animar) {
   const ni = nivelDe(para),
     [min, em, nome] = NIVEIS[ni],
     prox = NIVEIS[ni + 1];
-  $("#nivelNome").textContent = `${em} ${nome}`;
+  $("#nivelNome").innerHTML = `<img src="img/painel/moeda.webp" alt="" width="40" height="40" /> ${nome} 🐾`;
   if (prox) {
     $("#nivelBarra").style.width = ((para - min) / (prox[0] - min)) * 100 + "%";
-    $("#nivelTxt").textContent = `Faltam ${prox[0] - para} estrelas para ${prox[1]} ${prox[2]}`;
+    $("#nivelTxt").textContent = `Faltam ${prox[0] - para} estrelas para ⭐ ${prox[2]}`;
   } else {
     $("#nivelBarra").style.width = "100%";
     $("#nivelTxt").textContent = "Nível máximo! Você é uma lenda! 🎉";
   }
-  $("#medalhas").innerHTML = MEDALHAS.map((m) => {
+  // "Estrela Guia" fica sempre por último
+  const lista = [...MEDALHAS].sort((a, b) => (a.id === "estrela") - (b.id === "estrela"));
+  $("#medalhas").innerHTML = lista.map((m) => {
     const on = jogo.med.includes(m.id);
-    return `<div class="medalha${on ? " on" : ""}"><span class="m-emoji">${on ? m.e : "🔒"}</span><b>${m.nome}</b><small>${on ? "Conquistada! ✔" : m.dica}</small></div>`;
+    const id = m.id === "cinema" || MEDALHA_ARTE[m.id] ? m.id : "estrela";
+    const arte = (MEDALHA_ARTE[id] || id) + (!on && COM_CADEADO.includes(id) ? "-b" : "");
+    return `<div class="medalha${on ? " on" : ""}"><img class="m-arte" src="img/painel/${arte}.${["sophia", "lua", "latido"].includes(id) ? "webp" : "svg"}" alt="" /><b>${m.nome}</b><small>${on ? "Conquistada! ✔" : m.dica}</small></div>`;
   }).join("");
 }
 let timerToast;
@@ -437,7 +449,14 @@ function conquista(id) {
   toast(`🏅 Nova medalha: ${m.nome}! +5 ⭐`);
   confete(innerWidth / 2, innerHeight, 80);
   ganhaEstrelas(5);
+  confereEstrelaGuia();
 }
+function confereEstrelaGuia() {
+  // só confere quando todas as 15 medalhas já foram registradas
+  if (MEDALHAS.length < 15 || jogo.med.includes("estrela")) return;
+  if (MEDALHAS.every((m) => m.id === "estrela" || jogo.med.includes(m.id))) setTimeout(() => conquista("estrela"), 2500);
+}
+addEventListener("load", confereEstrelaGuia);
 $("#zerarPainel").onclick = () => {
   if (!confirm("Zerar as estrelas e as medalhas e recomeçar?")) return;
   jogo = { est: 0, med: [], viradas: 0, latidos: 0 };
@@ -556,7 +575,7 @@ function latir() {
 }
 
 // Sons do quiz (gerados pelo navegador): acerto, erro, vitória
-function nota(freq, atraso, dur, tipo = "triangle", vol = 0.18) {
+function nota(freq, atraso, dur, tipo = "triangle", vol = 0.18, saida) {
   const o = audio.createOscillator(),
     g = audio.createGain(),
     t = audio.currentTime + atraso;
@@ -565,7 +584,7 @@ function nota(freq, atraso, dur, tipo = "triangle", vol = 0.18) {
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g).connect(audio.destination);
+  o.connect(g).connect(saida || audio.destination);
   o.start(t);
   o.stop(t + dur + 0.02);
 }
@@ -608,6 +627,7 @@ try {
   if (isFinite(sv)) VOL = Math.max(0, Math.min(1, sv));
 } catch (e) {}
 let querTocar = true;
+let jogoSemMusica = false; // ligado durante o "Siga a Lua"
 try {
   querTocar = localStorage.getItem("musica") !== "off";
 } catch (e) {}
@@ -660,7 +680,7 @@ function comecar(ms) {
 const eventos = ["pointerdown", "click", "keydown", "touchstart", "touchend"];
 function primeiroToque(e) {
   if (e.target.closest && e.target.closest("#musicaBtn, #loaderBtns")) return;
-  if (!querTocar || !musica.paused) return;
+  if (jogoSemMusica || !querTocar || !musica.paused) return;
   comecar(2000)
     .then(() => eventos.forEach((ev) => removeEventListener(ev, primeiroToque)))
     .catch(() => {});
@@ -1850,7 +1870,7 @@ $("#tocaGrade").onclick = (e) => {
 tocaTexto();
 
 // ----- 3) Quebra-cabeça 3x3 com a foto da Sophia ou da Lua -----
-let pzFoto = FOTO_S,
+let pzFoto = "img/sophia-puzzle.jpg",
   pz = [],
   pzMov = 0,
   pzFim = false;
@@ -1942,14 +1962,39 @@ const SIGA_NOTAS = [330, 392, 523, 659],
   SIGA_NOMES = ["rosa", "azul", "amarela", "verde"];
 let sigaSeq = [],
   sigaIdx = 0,
+  sigaVidas = 3,
   sigaEstado = "parado", // parado | mostra | joga | espera
   sigaTimers = [];
+let sigaSaida = null,
+  sigaTinhaMusica = false;
+// a música do site só para durante a partida (do Começar até o fim do jogo)
+function sigaPausaMusica() {
+  jogoSemMusica = true; // um toque nas teclas não religa a música
+  if (musica.paused) return;
+  sigaTinhaMusica = true;
+  clearInterval(fade.t);
+  musica.pause();
+  atualizaBtn();
+}
+function sigaVoltaMusica() {
+  jogoSemMusica = false;
+  if (!sigaTinhaMusica) return;
+  sigaTinhaMusica = false;
+  if (querTocar && musica.paused) comecar(1500).catch(() => {});
+}
 function sigaTom(i) {
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     if (audio.state === "suspended") audio.resume();
-    abaixaMusica();
-    nota(SIGA_NOTAS[i], 0, 0.4, "sine", 0.24);
+    if (!sigaSaida) {
+      // compressor: deixa as teclas bem altas sem distorcer
+      sigaSaida = audio.createDynamicsCompressor();
+      sigaSaida.threshold.value = -6;
+      sigaSaida.ratio.value = 12;
+      sigaSaida.connect(audio.destination);
+    }
+    nota(SIGA_NOTAS[i], 0, 0.45, "triangle", 0.9, sigaSaida);
+    nota(SIGA_NOTAS[i] * 2, 0, 0.3, "square", 0.12, sigaSaida); // brilho: ouve melhor no celular
   } catch (e) {}
 }
 function sigaPisca(i, ms = 380) {
@@ -1965,12 +2010,14 @@ function sigaPisca(i, ms = 380) {
   setTimeout(() => p.classList.remove("acesa"), ms);
 }
 function sigaTexto() {
-  $("#sigaRodada").textContent = `Rodada: ${sigaEstado === "parado" ? Math.max(0, sigaSeq.length - 1) : sigaSeq.length}`;
-  $("#sigaRec").textContent = jogo.rec.siga ? `· Recorde: ${jogo.rec.siga}` : "";
+  $("#sigaRodada").textContent = sigaEstado === "parado" ? Math.max(0, sigaSeq.length - 1) : sigaSeq.length;
+  $("#sigaRec").textContent = jogo.rec.siga || 0;
+  const v = $("#sigaVidas");
+  v.textContent = "♥".repeat(sigaVidas) + "♡".repeat(3 - sigaVidas);
+  v.setAttribute("aria-label", `${sigaVidas} vida${sigaVidas === 1 ? "" : "s"}`);
 }
 const sigaEm = (fn, ms) => sigaTimers.push(setTimeout(fn, ms));
-function sigaProxima() {
-  sigaSeq.push(sorte(4));
+function sigaMostra() {
   sigaIdx = 0;
   sigaEstado = "mostra";
   sigaTexto();
@@ -1982,14 +2029,29 @@ function sigaProxima() {
     $("#sigaMsg").textContent = "Sua vez! 🐾";
   }, 700 + sigaSeq.length * passo);
 }
+function sigaProxima() {
+  sigaSeq.push(sorte(4));
+  sigaMostra();
+}
+function sigaErro() {
+  sigaVidas--;
+  somQuiz("errado");
+  $("#sigaLua").classList.remove("pulsa");
+  if (sigaVidas > 0) {
+    // ainda tem vida: repete a mesma sequência
+    sigaEstado = "espera";
+    sigaTexto();
+    $("#sigaMsg").textContent = `Quase! Veja de novo. 💖`;
+    sigaEm(sigaMostra, 1100);
+    return;
+  }
+  sigaFim();
+}
 function sigaFim() {
   const feitas = sigaSeq.length - 1;
   sigaEstado = "parado";
   sigaTimers.forEach(clearTimeout);
   sigaTexto();
-  somQuiz("errado");
-  const l = $("#sigaLua");
-  l.classList.remove("pulsa");
   $("#sigaMsg").textContent = feitas > 0 ? `Ops! Você completou ${feitas} rodada${feitas > 1 ? "s" : ""}! 💖` : "Ops! Tente de novo, você consegue! 💖";
   if (feitas > (jogo.rec.siga || 0)) {
     jogo.rec.siga = feitas;
@@ -2002,11 +2064,12 @@ function sigaFim() {
   }
   $("#sigaIniciar").disabled = false;
   $("#sigaIniciar").textContent = "🔁 Jogar de novo";
+  sigaTimers.push(setTimeout(sigaVoltaMusica, 1200));
 }
 function sigaToca(i) {
   if (sigaEstado !== "joga") return;
   sigaPisca(i, 260);
-  if (i !== sigaSeq[sigaIdx]) return sigaFim();
+  if (i !== sigaSeq[sigaIdx]) return sigaErro();
   sigaIdx++;
   if (sigaIdx < sigaSeq.length) return;
   // rodada completa
@@ -2035,7 +2098,11 @@ $("#sigaIniciar").onclick = () => {
   if (sigaEstado !== "parado") return;
   sigaTimers.forEach(clearTimeout);
   sigaSeq = [];
+  sigaVidas = 3;
   $("#sigaIniciar").disabled = true;
+  sigaPausaMusica();
+  // encaixa o jogo na tela
+  $("#siga").scrollIntoView({ block: "start", behavior: reduzir ? "auto" : "smooth" });
   sigaProxima();
 };
 sigaTexto();
