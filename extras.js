@@ -3,8 +3,8 @@ const GOAT = "";        // código do GoatCounter, ex.: "sophiaelua"
 const FORM_RECADO = "https://docs.google.com/forms/d/e/1FAIpQLScwhJYeAvDdynOvFC8nUvuDvirS9NvRvdRbnI_FRKazZbCGBg/viewform"; // link do Google Forms para enviar recadinho
 const RECADOS = [       // só o que o papai aprovar. Use apelido, nunca nome completo
   { de: "Lua 🐶", texto: "Au au! Bem-vinda ao nosso cantinho. Que bom que você veio brincar! 🐾" },
-  { de: "- Bia e Lucas", texto: "Que site fofo! Amamos as histórias e os jogos! 💕" },
-  { de: "- Júlia", texto: "Sophia e Lua, vocês são as melhores! Quero mais quadrinhos! 🎨" },
+ 
+  
   { de: "- Papai", texto: "Te amo filha 💗" },
 ];
 
