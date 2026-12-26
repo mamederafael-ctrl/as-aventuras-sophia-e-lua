@@ -5,7 +5,7 @@ const RECADOS = [       // só o que o papai aprovar. Use apelido, nunca nome co
   { de: "Lua 🐶", texto: "Au au! Bem-vinda ao nosso cantinho. Que bom que você veio brincar! 🐾" },
  
   
-  { de: "- Papai", texto: "Te amo filha 💗" },
+  { de: " Papai", texto: "Te amo filha 💗" },
 ];
 
 (() => {
