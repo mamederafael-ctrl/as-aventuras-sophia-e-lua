@@ -8,7 +8,7 @@
   const lim = (v) => Math.max(0, Math.min(100, v));
   const img = $("lvImg"), ALT = { feliz: "Lua feliz", come: "Lua comendo biscoito", dorme: "Lua dormindo", brinca: "Lua brincando", triste: "Lua carente" };
   const POSE = { feliz: "patinha" }, arte = (n) => "img/lua-" + (POSE[n] || n) + ".webp";
-  ["feliz", "come", "dorme", "brinca", "triste"].forEach((n) => { new Image().src = arte(n); });
+  addEventListener("load", () => setTimeout(() => ["feliz", "come", "dorme", "brinca", "triste"].forEach((n) => { new Image().src = arte(n); }), 3000));
   const CENA = { feliz: "sala", come: "cozinha", brinca: "parque", dorme: "quarto", triste: "sala" };
   // na sala a Lua fica sentada
 

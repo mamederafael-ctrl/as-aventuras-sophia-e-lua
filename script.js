@@ -1,3 +1,6 @@
+// Troque aqui se mudar a pasta (ou o CDN) dos quadros do Ep. 2
+const PASTA_EP2 = "img/ep2-praia/";
+
 const EPISODIOS = [
   {
     id: 1,
@@ -5,14 +8,22 @@ const EPISODIOS = [
     categoria: "Amizade",
     tags: ["Concurso", "Amizade"],
     quadros: 6,
-    img: "img/ep1-concurso.webp",
-    capa: "img/capa-ep1.jpg",
+    paginas: [1, 2, 3, 4, 5, 6].map((n) => `assets/historias/concurso-pet-estrela/0${n}.jpg`),
+    capa: "assets/historias/concurso-pet-estrela/capa-v3-ep.jpg",
+    falas: [
+      "Sophia no parque: Oi, Lua! Pronta para mais uma pose? Lua: Sempre, Sophia!",
+      "Sophia: Viu só, Lua? Um concurso para pet-estrelas! É a sua chance! Lua pensa: Talento? Eu sei dar a patinha e latir bem alto!",
+      "Sophia: Vamos treinar, Lua! Senta! A patinha! A Lua levanta a pata: Patinha! Consegui!",
+      "Sophia: Oh não, a Lua está nervosa! O concorrente é enorme! Lua pensa: Ele é muito grande! Não vou conseguir!",
+      "Sophia: Lua, olhe para mim! Lembra? Sorrisão e pose de estrela! Você é a minha pequena estrela, não importa o tamanho! A Lua faz a pose: Sorrisão!",
+      "Sophia com o troféu: Nós conseguimos, Lua! Campeãs do Concurso Pet-Estrela! Lua: Au au! Agora, bora comemorar no food truck!",
+    ],
     resumo:
       "A Sophia descobre um concurso de pet-estrelas e treina a Lua para mostrar seu talento. No grande dia, a Lua se assusta com um concorrente enorme, mas a Sophia lembra que o tamanho não importa.",
     momentos: [
-      "Sophia e Lua posam perto do food truck rosa",
+      "Sophia e Lua posam para fotos no parque",
       "Treino: senta e dá a patinha",
-      "A Lua vence a categoria “Pequeno Grande Talento”",
+      "As duas são campeãs do Concurso Pet-Estrela",
     ],
   },
   {
@@ -21,8 +32,16 @@ const EPISODIOS = [
     categoria: "Natureza",
     tags: ["Praia", "Natureza"],
     quadros: 6,
-    img: "img/ep2-praia.webp",
-    capa: "img/capa-ep2.jpg",
+    paginas: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"].map((f) => PASTA_EP2 + f),
+    falas: [
+      "Sophia e Lua no food truck: Vamos levar lanchinhos saudáveis para a praia!",
+      "Na praia, Sophia diz: O dia está perfeito! Vamos encontrar o lugar certo. Lua: Au au!",
+      "Sophia vê lixo e uma tartaruga: Nossa, que vergonha! Tanta sujeira.",
+      "Sophia recolhe garrafas: Vamos, Lua! Operação Limpeza Total! Lua: Au!",
+      "Diante de um baú na areia, Sophia pergunta: Uau! O que você achou?",
+      "Sophia com um troféu: Conseguimos! Limpamos a praia e Lua é uma heroína! Lua: Au au! Sorrisão!",
+    ],
+    capa: "img/capa-ep2-v3-ep.jpg",
     resumo:
       "Com lanchinhos saudáveis do food truck, Sophia e Lua passeiam pela praia, mas encontram lixo por toda parte e uma tartaruguinha. É hora da Operação Limpeza Total! No fim, a Lua desenterra um baú do tesouro.",
     momentos: [
@@ -37,14 +56,22 @@ const EPISODIOS = [
     categoria: "Ciência",
     tags: ["Ciência", "Livros"],
     quadros: 6,
-    img: "img/ep3-novas-aventuras.webp",
-    capa: "img/capa-ep3.jpg",
+    paginas: [1, 2, 3, 4, 5, 6].map((n) => `assets/historias/superlua/0${n}.jpg`),
+    capa: "assets/historias/superlua/capa-v4.jpg",
+    falas: [
+      "Na biblioteca, Sophia diz: Olha, Lua! Uma seção inteira de livros só sobre super-heróis de estimação! Vamos escolher um! Lua: Super-Lua? Eu gosto disso! Professora: Que descoberta incrível!",
+      "Sophia: Vamos treinar agilidade, Lua! Pelo túnel... isso! Lua: Eu sou rápida como o vento!",
+      "No laboratório, Sophia diz: Olha, Lua! O Super-Sopro está quase pronto! Vamos testar! Lua: Estou pronta para voar, Sophia!",
+      "Lua sai voando: Uau! Eu estou voando de verdade! Sophia: Deu certo, Lua! Você é a Super-Lua!",
+      "Um gatinho está preso na árvore. Sophia: Isso, Lua! Salva o gatinho! Lua: Não se preocupe, amiguinho! Eu te ajudo!",
+      "Na festa da escola, Sophia diz: Você foi incrível, Lua! A nossa maior aventura! Lua: E estou pronta para a próxima! Fim... por enquanto!",
+    ],
     resumo:
-      "Na biblioteca, uma seção de super-heróis de estimação inspira a dupla. Entre treino de agilidade, uma poção de super-sopro e a feira de ciências, a Lua mostra que é pequena, mas lendária.",
+      "Um livro de super-heróis de estimação inspira a dupla. Depois do treino de agilidade, Sophia testa o Super-Sopro e a Lua sai voando! Agora a Super-Lua tem um gatinho para salvar.",
     momentos: [
       "Biblioteca com livros de super-heróis de estimação",
-      "A poção de Super-Sopro na feira de ciências",
-      "“Pequena, mas lendária!”",
+      "O Super-Sopro faz a Lua voar",
+      "A Super-Lua salva o gatinho na árvore",
     ],
   },
   {
@@ -53,14 +80,24 @@ const EPISODIOS = [
     categoria: "Mistério",
     tags: ["Mistério", "Receitas"],
     quadros: 8,
-    img: "img/ep4-castelo.webp",
-    capa: "img/capa-ep4.jpg",
+    paginas: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/historias/castelo-do-fantasma/0${n}.jpg`),
+    capa: "assets/historias/castelo-do-fantasma/capa-v2.jpg",
+    falas: [
+      "Noite. Sophia diz no portão do castelo: A última vez foi incrível, mas hoje é outra história, Lua! Sem futebol! Lua: Au au!",
+      "Sophia: Aqui está tão silencioso. Cadê o nosso amigo fan...",
+      "Fantasma: Uhu! Vocês voltaram! Estava procurando minha Esfera das Estrelas Perdidas! Sophia: Uma caça ao tesouro bibliográfico?",
+      "Fantasma: Meu tataravô escondeu uma receita secreta de Bolo de Chocolate Estrelar! Lua: Eu amo bolo! Vamos resolver!",
+      "Fantasma: O mapa aponta para o espelho dourado! Lua: Tem uma estrela brilhando lá dentro! Vamos ver o que é!",
+      "Fantasma: Conseguimos! A receita estava aqui! Sophia: Agora só falta cozinhar!",
+      "Fantasma: Uma pitada de poeira estrelar e pronto! Sophia: Já consigo sentir o cheiro do bolo!",
+      "Fantasma: Ficou perfeito! Sophia: Missão cumprida! Até a próxima aventura, amigo!",
+    ],
     resumo:
-      "De noite, Sophia e Lua entram num castelo misterioso e reencontram um fantasma simpático. Juntos, resolvem um quebra-cabeça de livros e descobrem a receita do Bolo de Chocolate Estrelar.",
+      "De noite, Sophia e Lua voltam ao castelo e reencontram o amigo fantasma. Um mapa leva os três até o espelho dourado, onde está a receita do Bolo de Chocolate Estrelar.",
     momentos: [
-      "Visita ao castelo numa noite de lua cheia",
-      "Quebra-cabeça de livros com o fantasma",
-      "A receita do Bolo de Chocolate Estrelar",
+      "A volta ao castelo numa noite de lua cheia",
+      "O mapa e a estrela no espelho dourado",
+      "O Bolo de Chocolate Estrelar fica pronto",
     ],
   },
   {
@@ -68,44 +105,65 @@ const EPISODIOS = [
     titulo: "Aventura na Idade dos Dinossauros",
     categoria: "Aventura",
     tags: ["Dinossauros", "Aventura"],
-    quadros: 10,
-    img: "img/ep5-dinossauros.webp",
-    capa: "img/capa-ep5.jpg",
-    resumo: "Sophia e Lua são transportadas para a era dos dinossauros e precisam encontrar o caminho de volta para casa seguindo o rio. Entre um estegossauro curioso e um velociraptor assustador, elas se escondem numa caverna e levam um dente de dinossauro de lembrança.",
-    momentos: ["Um estegossauro curioso perto do rio", "Corrida e esconderijo na caverna", "O dente de dinossauro de lembrança"],
+    quadros: 7,
+    paginas: [1, 2, 3, 4, 5, 6, 7].map((n) => `assets/historias/dinossauros/0${n}.jpg`),
+    capa: "assets/historias/dinossauros/capa-v2.jpg",
+    falas: [
+      "Perto de um vulcão, Sophia diz: Uau, Lua! Olha só onde nós viemos parar! Lua: Au! Au!",
+      "Sophia: Olha, Lua! Um estegossauro perto do rio! Lua: Au! Au!",
+      "Sophia: Cuidado, Lua! Um velociraptor! Lua: Au! Au! Au!",
+      "Escondida na caverna, Sophia diz: Shhh! Ele passou direto! Estamos a salvo! Lua: Au... au!",
+      "Sophia: Olha só onde a saída deu! Um tricerátopo amigável! Lua: Au! Au!",
+      "Sob a lua cheia, Sophia diz: Lua! Esta pegada brilhante mostra o caminho de volta! Lua: Au! Au!",
+      "Diante do portal, Sophia diz: Conseguimos! Tchau, dinossauros! Até a próxima! Lua: Au! Au!",
+    ],
+    resumo:
+      "Sophia e Lua vão parar na era dos dinossauros. Depois de ver um estegossauro e escapar de um velociraptor numa caverna, elas conhecem um tricerátopo amigável e seguem uma pegada brilhante até o portal de volta.",
+    momentos: [
+      "Um estegossauro perto do rio",
+      "Esconderijo na caverna",
+      "A pegada brilhante e o portal de volta",
+    ],
   },
   {
     id: 6,
-    titulo: "O Castelo Encantado",
-    categoria: "Magia",
-    tags: ["Magia", "Enigma"],
-    quadros: 13,
-    img: "img/ep6-castelo-encantado.webp",
-    capa: "img/capa-ep6.jpg",
-    resumo: "Num castelo cheio de mistérios, a dupla resolve o enigma do espelho mágico, encontra um baú de tesouros e conhece o dragão Dori, guardião do castelo. Depois de ajudar uma fada perdida, elas passam no teste de bondade e ganham o tesouro.",
-    momentos: ["O enigma do espelho mágico", "Dori, o dragão guardião", "A fada perdida e o teste de bondade"],
-  },
-  {
-    id: 7,
     titulo: "Aventura na Floresta Encantada",
     categoria: "Magia",
     tags: ["Floresta", "Fada"],
-    quadros: 10,
-    img: "img/ep7-floresta-encantada.webp",
-    capa: "img/capa-ep7.jpg",
-    resumo: "Numa floresta mágica cheia de vaga-lumes, a Sophia e a Lua conhecem uma fada e atravessam uma ponte sobre o rio. Quando um macaquinho leva o laço da Sophia, a Lua corre pelos galhos para recuperá-lo. No fim, um unicórnio bebê e um portal levam elas para casa.",
-    momentos: ["A ponte de madeira sobre o rio", "A Lua recupera o laço no alto da árvore", "O unicórnio bebê no arco-íris"],
+    quadros: 6,
+    paginas: [1, 2, 3, 4, 5, 6].map((n) => `assets/historias/floresta-encantada/0${n}.jpg`),
+    capa: "assets/historias/floresta-encantada/capa-v2.jpg",
+    falas: [
+      "Na floresta de cogumelos gigantes, Sophia diz: Que floresta mágica, Lua! Vamos descobrir seus segredos! Lua: Au! Au!",
+      "Sophia: Olha, Lua! Uma fada nos guiando por esse jardim! Lua: Au! Au!",
+      "Na ponte de cipós, Sophia diz: Quase lá, Lua! Olha o reflexo do arco-íris na água! Lua: Au! Au!",
+      "Um macaquinho pega o laço. Sophia: Ei! Devolve meu laço, seu travesso! Lua: Deixa comigo! Vou buscar!",
+      "Sophia: Isso aí, Lua! Você pegou o laço no pulo! Lua: Peguei! Agora já tô levando de volta!",
+      "Perto da cachoeira, Sophia diz: Você recuperou meu laço, Lua! E olha quem veio conhecer a gente! Lua: Missão cumprida! Ele é tão fofo que parece feito de nuvem!",
+    ],
+    resumo:
+      "Numa floresta mágica de cogumelos gigantes, uma fada guia Sophia e Lua até uma ponte com vista para o arco-íris. Quando um macaquinho leva o laço da Sophia, a Lua salta para recuperá-lo. No fim, um unicórnio bebê aparece perto da cachoeira.",
+    momentos: ["A fada no jardim encantado", "A Lua pega o laço no pulo", "O unicórnio bebê na cachoeira"],
   },
   {
-    id: 8,
+    id: 7,
     titulo: "Aventura no Fundo do Mar",
     categoria: "Aventura",
     tags: ["Mar", "Natureza"],
-    quadros: 10,
-    img: "img/ep8-fundo-do-mar.webp",
-    capa: "img/capa-ep8.jpg",
-    resumo: "Mergulhando num recife colorido, Sophia e Lua nadam com golfinhos, cumprimentam o Sr. Tartaruga e encontram um polvo roxo e um navio pirata com tesouro. Depois de fugir de um tubarão, elas acham uma pérola linda e voltam por um portal brilhante.",
-    momentos: ["Os golfinhos e o Sr. Tartaruga", "O navio pirata e o baú de tesouro", "A pérola linda dentro da concha"],
+    quadros: 7,
+    paginas: [1, 2, 3, 4, 5, 6, 7].map((n) => `assets/historias/fundo-do-mar/0${n}.jpg`),
+    capa: "assets/historias/fundo-do-mar/capa-v2.jpg",
+    falas: [
+      "Sophia mergulha com a Lua: Uau, Lua! Olha esse recife! Lua: Au! Au!",
+      "Perto dos golfinhos, Sophia diz: Eles são tão lindos! Lua: Au! Au!",
+      "Sophia: Olá, Sr. Tartaruga! Que gigante legal! Lua: Au! Au!",
+      "Sophia vê um polvo roxo: Que polvo curioso! Lua: Au! Au!",
+      "Ao lado de um baú cheio de ouro, Sophia diz: Um navio pirata! Que demais! Lua: Au! Au! Tesouro!",
+      "Sophia: Corre, Lua! Um tubarão! Lua: Au! Au! Au!",
+      "Dentro de uma caverna, Sophia diz: Ufaa! Conseguimos despistar ele! Lua: Au! Au! Ufa!",
+    ],
+    resumo: "Mergulhando num recife colorido, Sophia e Lua veem golfinhos, cumprimentam o Sr. Tartaruga e encontram um polvo roxo e um navio pirata com tesouro. Quando um tubarão aparece, elas fogem e conseguem despistar ele.",
+    momentos: ["Os golfinhos e o Sr. Tartaruga", "O navio pirata e o baú de tesouro", "A fuga do tubarão"],
   },
 ];
 
@@ -123,18 +181,18 @@ const QUIZ = [
   },
   {
     p: "Qual truque a Lua sabe fazer?",
-    o: ["Dar a patinha", "Voar", "Cantar"],
+    o: ["Dar a patinha", "Miar", "Cantar"],
     c: 0,
   },
   { p: "De que cor é o food truck?", o: ["Azul", "Verde", "Rosa"], c: 2 },
   {
-    p: "Que concurso a Lua participou?",
+    p: "De que concurso a Lua participou?",
     o: ["Pet-Estrela", "Corrida de gatos", "Show de mágica"],
     c: 0,
   },
   {
-    p: "Qual categoria elas venceram?",
-    o: ["Maior cachorro", "Pequeno Grande Talento", "Mais rápida"],
+    p: "Depois de vencer o concurso, onde a Lua quer comemorar?",
+    o: ["Na biblioteca", "No food truck", "Na praia"],
     c: 1,
   },
   {
@@ -158,25 +216,17 @@ const QUIZ = [
     c: 0,
   },
   {
-    p: "Como se chama a poção da feira de ciências?",
-    o: ["Poção do Sono", "Poção de Super-Sopro", "Poção da Fome"],
+    p: "Como se chama a mistura que a Sophia testa no laboratório?",
+    o: ["Super-Sono", "Super-Sopro", "Super-Fome"],
     c: 1,
   },
-  {
-    p: "Quem ajuda a achar o livro no castelo?",
-    o: ["Um dragão", "Um gato falante", "Um bibliotecário de madeira"],
-    c: 2,
-  },
+  { p: "Para onde o mapa do fantasma aponta?", o: ["Para o portão", "Para o espelho dourado", "Para o baú"], c: 1 },
   {
     p: "Qual bolo está na receita do fantasma?",
     o: ["Bolo de cenoura", "Bolo de Chocolate Estrelar", "Bolo de morango"],
     c: 1,
   },
-  {
-    p: "Qual é o código da caixa do fantasma?",
-    o: ["9-9-9-LUA", "0-0-1-BOLO", "1-2-3-STAR"],
-    c: 2,
-  },
+  { p: "O que brilha dentro do espelho dourado?", o: ["Uma estrela", "Uma coroa", "Um osso"], c: 0 },
   {
     p: "Que palavras a Sophia lembra à Lua para acalmá-la no concurso?",
     o: ["Corre e pula", "Sorrisão e pose de estrela", "Senta e fica"],
@@ -188,8 +238,8 @@ const QUIZ = [
     c: 1,
   },
   {
-    p: "O que estava escrito na sacola que a Sophia levou para limpar a praia?",
-    o: ["Amigos da Natureza", "Lixo Zero", "Praia Feliz"],
+    p: "O que a Sophia e a Lua recolhem na Operação Limpeza Total?",
+    o: ["Garrafas", "Conchas", "Brinquedos"],
     c: 0,
   },
   {
@@ -203,12 +253,12 @@ const QUIZ = [
     c: 0,
   },
   {
-    p: "Que feira acontece perto do food truck no episódio 3?",
-    o: ["Feira de livros", "Feira de artesanato", "Feira de ciências"],
+    p: "Quem a Super-Lua vai salvar na árvore?",
+    o: ["Um passarinho", "Um esquilo", "Um gatinho"],
     c: 2,
   },
   {
-    p: "Quem aparece para ajudar a dupla no castelo?",
+    p: "Quem ajuda a dupla a achar a receita no Castelo do Fantasma?",
     o: ["Um fantasma simpático", "Um dragão", "Um mago"],
     c: 0,
   },
@@ -224,7 +274,7 @@ const QUIZ = [
   },
   {
     p: "Que acessório a Sophia usa no rosto?",
-    o: ["Máscara", "Óculos", "Bigode de mentira"],
+    o: ["Tapa-olho de pirata", "Óculos", "Bigode de mentira"],
     c: 1,
   },
   {
@@ -233,8 +283,8 @@ const QUIZ = [
     c: 0,
   },
   {
-    p: "Para onde Sophia e Lua foram transportadas no episódio dos dinossauros?",
-    o: ["Fundo do mar", "Era dos dinossauros", "Outro planeta"],
+    p: "Na era dos dinossauros, o que mostra o caminho de volta para casa?",
+    o: ["Um mapa antigo", "Uma pegada brilhante", "Um arco-íris"],
     c: 1,
   },
   {
@@ -248,48 +298,43 @@ const QUIZ = [
     c: 2,
   },
   {
-    p: "O que a Sophia levou de lembrança da era dos dinossauros?",
-    o: ["Um ovo", "Um dente de dinossauro", "Uma pena"],
+    p: "Que dinossauro amigável elas encontram na saída da caverna?",
+    o: ["Um tiranossauro", "Um tricerátopo", "Um pterodáctilo"],
     c: 1,
   },
   {
-    p: "Qual é o nome do dragão guardião do Castelo Encantado?",
-    o: ["Dori", "Fogo", "Dino"],
+    p: "O que havia de gigante na entrada da floresta encantada?",
+    o: ["Cogumelos", "Sorvetes", "Sapatos"],
     c: 0,
   },
   {
-    p: "Qual era a resposta do enigma do espelho mágico: “Quanto mais você tira, maior fica”?",
-    o: ["Uma sombra", "Um bolo", "Um buraco"],
+    p: "Quem guiou a Sophia e a Lua pelo jardim encantado?",
+    o: ["Um duende", "Uma fada", "Uma coruja"],
+    c: 1,
+  },
+  {
+    p: "O reflexo de que a Sophia mostrou para a Lua na água?",
+    o: ["Da lua cheia", "De um castelo", "Do arco-íris"],
     c: 2,
-  },
-  {
-    p: "Que teste o dragão fez para entregar o tesouro?",
-    o: ["De corrida", "De bondade", "De matemática"],
-    c: 1,
-  },
-  {
-    p: "Quem a dupla ajudou, perdida e chorando no castelo?",
-    o: ["Uma fada", "Um fantasma", "Um robô"],
-    c: 0,
   },
   {
     p: "O que o macaquinho pegou da Sophia na floresta encantada?",
-    o: ["Os óculos", "O laço", "O chapéu"],
+    o: ["Os óculos", "O laço", "O relógio"],
     c: 1,
   },
   {
-    p: "Quem recuperou o laço correndo pelo galho da árvore?",
-    o: ["A fada", "O unicórnio", "A Lua"],
-    c: 2,
-  },
-  {
-    p: "Que animal mágico apareceu perto da cachoeira com arco-íris?",
-    o: ["Um unicórnio bebê", "Um dragão", "Uma sereia"],
+    p: "Como a Lua recuperou o laço?",
+    o: ["Pegou no pulo", "Trocou por uma banana", "Pediu ajuda à fada"],
     c: 0,
   },
   {
-    p: "Como elas voltaram para casa na floresta encantada?",
-    o: ["De barco", "Por um portal numa árvore", "De avião"],
+    p: "Que animal mágico apareceu perto da cachoeira?",
+    o: ["Um dragão", "Uma sereia", "Um unicórnio bebê"],
+    c: 2,
+  },
+  {
+    p: "O unicórnio era tão fofo que parecia feito de quê?",
+    o: ["De algodão-doce", "De nuvem", "De pelúcia"],
     c: 1,
   },
   {
@@ -313,8 +358,8 @@ const QUIZ = [
     c: 2,
   },
   {
-    p: "O que a Sophia achou dentro da concha, perto da caverna?",
-    o: ["Uma pérola", "Uma moeda", "Uma chave"],
+    p: "O que a Sophia e a Lua fizeram quando o tubarão apareceu?",
+    o: ["Fugiram e despistaram ele", "Deram comida para ele", "Brincaram com ele"],
     c: 0,
   },
 ];
@@ -922,7 +967,7 @@ const card = (
   i,
 ) => `<article class="ep-card" style="animation-delay:${i * 0.08}s">
   <button class="capa" data-abrir="${e.id}" aria-label="Ler o episódio ${e.id}: ${e.titulo}"><img src="${e.capa}" alt="" loading="lazy" decoding="async"><span class="num">Ep. ${e.id}</span><span class="qtd">${e.quadros} quadros</span></button>
-  <div class="corpo"><h3>${e.titulo}</h3>${tagsHtml(e.tags)}<p>${e.resumo}</p><div><button class="btn" data-abrir="${e.id}">📖 Ler episódio</button></div></div></article>`;
+  <div class="corpo"><h3>${e.titulo}</h3>${e.selo ? `<p><strong>${e.selo}</strong></p>` : ""}${tagsHtml(e.tags)}<p>${e.resumo}</p><div><button class="btn" data-abrir="${e.id}"${e.paginas ? " data-tela" : ""}>${e.paginas ? "⛶ Ler em tela cheia" : "📖 Ler episódio"}</button></div></div></article>`;
 const breve = `<article class="ep-card breve" style="animation-delay:.4s"><div class="capa">🔒</div><div class="corpo"><h3>Em breve!</h3><p>Novas aventuras da Sophia e da Lua estão a caminho.</p></div></article>`;
 function desenhaGrade(cat) {
   const lista = EPISODIOS.filter((e) => cat === "Todos" || e.categoria === cat);
@@ -963,7 +1008,16 @@ const marca = (h) => {
     history.replaceState(null, "", h);
   } catch (e) {}
 };
+let pag = 0,
+  telaNativa = false;
+const paginas = () => EPISODIOS[atual].paginas;
 function aplicaZoom() {
+  if (paginas()) {
+    limg.style.width = "";
+    limg.style.setProperty("--zoom", zoom);
+    $("#lZoom").textContent = Math.round(zoom * 100) + "%";
+    return;
+  }
   const base = Math.min(900, corpo.clientWidth - 32);
   limg.style.width = base * zoom + "px";
   $("#lZoom").textContent = Math.round(zoom * 100) + "%";
@@ -972,25 +1026,69 @@ function mudaZoom(z) {
   zoom = Math.max(0.6, Math.min(3, z));
   aplicaZoom();
 }
+function mostraPagina(i) {
+  const e = EPISODIOS[atual],
+    n = e.paginas.length;
+  pag = Math.max(0, Math.min(n - 1, i));
+  limg.src = e.paginas[pag];
+  limg.alt = `Quadro ${pag + 1}. ${e.falas?.[pag] || e.titulo}`;
+  $("#lPos").textContent = `Quadro ${pag + 1} / ${n}`;
+  $("#lAnt").disabled = pag === 0;
+  $("#lProx").disabled = pag === n - 1;
+  zoom = 1;
+  aplicaZoom();
+  corpo.scrollTo(0, 0);
+  if (e.paginas[pag + 1]) new Image().src = e.paginas[pag + 1];
+}
+// setas, botões e swipe: quadro a quadro, ou episódio a episódio
+const passo = (d) => (paginas() ? mostraPagina(pag + d) : mostra(atual + d));
 function mostra(i) {
   atual = Math.max(0, Math.min(EPISODIOS.length - 1, i));
   const e = EPISODIOS[atual];
+  leitor.classList.toggle("paginado", !!e.paginas);
+  $("#lTitulo").textContent = `Ep. ${e.id}: ${e.titulo}`;
+  $("#lInfo").textContent = `${e.selo ? e.selo + " · " : ""}${e.quadros} quadros`;
+  marca("#ep" + e.id);
+  if (e.paginas) return mostraPagina(0);
+  limg.style.removeProperty("--zoom");
   limg.src = e.img;
   limg.alt = `Quadrinho completo do episódio ${e.id}: ${e.titulo}`;
-  $("#lTitulo").textContent = `Ep. ${e.id}: ${e.titulo}`;
-  $("#lInfo").textContent = `${e.quadros} quadros`;
   $("#lPos").textContent = `Episódio ${atual + 1} de ${EPISODIOS.length}`;
   $("#lAnt").disabled = atual === 0;
   $("#lProx").disabled = atual === EPISODIOS.length - 1;
   zoom = 1;
   aplicaZoom();
   corpo.scrollTop = 0;
-  marca("#ep" + e.id);
   [EPISODIOS[atual + 1], EPISODIOS[atual - 1]].forEach((x) => {
-    if (x) new Image().src = x.img;
+    if (x) new Image().src = x.paginas ? x.paginas[0] : x.img;
   });
 }
-function abre(id) {
+limg.addEventListener("load", () =>
+  limg.style.setProperty("--prop", limg.naturalWidth / limg.naturalHeight),
+);
+async function entraTelaCheia() {
+  const pedir = leitor.requestFullscreen || leitor.webkitRequestFullscreen;
+  try {
+    await pedir?.call(leitor);
+  } catch (e) {
+    // bloqueado (WebView, iframe): o overlay já cobre a tela toda
+  }
+}
+function saiTelaCheia() {
+  if (!(document.fullscreenElement || document.webkitFullscreenElement)) return;
+  const sair = document.exitFullscreen || document.webkitExitFullscreen;
+  Promise.resolve(sair.call(document)).catch(() => {});
+}
+// No fullscreen nativo o ESC não chega ao keydown: fecha ao sair dele
+["fullscreenchange", "webkitfullscreenchange"].forEach((ev) =>
+  document.addEventListener(ev, () => {
+    const cheia = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if (cheia && !leitor.classList.contains("ativo")) return saiTelaCheia();
+    if (!cheia && telaNativa && leitor.classList.contains("ativo")) fecha();
+    telaNativa = cheia;
+  }),
+);
+function abre(id, tela) {
   voltaFoco = document.activeElement;
   leitor.classList.add("ativo");
   document.body.style.overflow = "hidden";
@@ -998,8 +1096,11 @@ function abre(id) {
   ganhaEstrelas(1);
   mostra(EPISODIOS.findIndex((e) => e.id === id));
   $("#lFecha").focus();
+  if (tela) entraTelaCheia();
 }
 function fecha() {
+  telaNativa = false;
+  saiTelaCheia();
   leitor.classList.remove("ativo");
   document.body.style.overflow = "";
   marca("#quadrinhos");
@@ -1007,11 +1108,11 @@ function fecha() {
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-abrir]");
-  if (b) abre(+b.dataset.abrir);
+  if (b) abre(+b.dataset.abrir, "tela" in b.dataset);
 });
 $("#lFecha").onclick = fecha;
-$("#lAnt").onclick = () => mostra(atual - 1);
-$("#lProx").onclick = () => mostra(atual + 1);
+$("#lAnt").onclick = () => passo(-1);
+$("#lProx").onclick = () => passo(1);
 $("#lMais").onclick = () => mudaZoom(zoom + 0.25);
 $("#lMenos").onclick = () => mudaZoom(zoom - 0.25);
 $("#lZoom").onclick = () => mudaZoom(1);
@@ -1023,8 +1124,8 @@ addEventListener(
 addEventListener("keydown", (e) => {
   if (!leitor.classList.contains("ativo")) return;
   if (e.key === "Escape") fecha();
-  else if (e.key === "ArrowRight") mostra(atual + 1);
-  else if (e.key === "ArrowLeft") mostra(atual - 1);
+  else if (e.key === "ArrowRight") passo(1);
+  else if (e.key === "ArrowLeft") passo(-1);
   else if (e.key === "+" || e.key === "=") mudaZoom(zoom + 0.25);
   else if (e.key === "-") mudaZoom(zoom - 0.25);
   else if (e.key === "Tab") {
@@ -1055,7 +1156,7 @@ corpo.addEventListener(
     const dx = e.changedTouches[0].clientX - tx,
       dy = e.changedTouches[0].clientY - ty;
     if (zoom === 1 && Math.abs(dx) > 70 && Math.abs(dy) < 60)
-      mostra(atual + (dx < 0 ? 1 : -1));
+      passo(dx < 0 ? 1 : -1);
   },
   { passive: true },
 );

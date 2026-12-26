@@ -814,6 +814,15 @@ img.sophia-hero.pula {
   font-size: 1.4rem;
 }
 
+.ep-card .num {
+  top: 5px;
+  left: 5px;
+  padding: 0 0.4rem;
+  border-width: 2px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
 .qtd {
   bottom: 10px;
   right: 10px;
@@ -2939,3 +2948,82 @@ img.sophia-hero {
 @keyframes sigaEntra { from { opacity: 0; transform: scale(0.97); } }
 @media (max-width: 560px) { #siga .sg-canto { width: 54px; height: 54px; } #siga::after { inset: 4px; } }
 @media (prefers-reduced-motion: reduce) { #siga:target { animation: none; } }
+
+/* Leitor quadro a quadro */
+.leitor.ativo { width: 100vw; height: 100vh; width: 100dvw; height: 100dvh; }
+.leitor.paginado {
+  --corte: 0%;  /* apara as bordas, ex.: 1.5% */
+  --escala: 1;  /* aproxima depois do corte, ex.: 1.03 */
+}
+.leitor.paginado .leitor-corpo {
+  display: flex; min-height: 0; padding: 8px; overflow: auto;
+  container-type: size;
+}
+.leitor.paginado .leitor-corpo img {
+  margin: auto; flex: none; object-fit: contain;
+  max-width: calc(100% * var(--zoom, 1)); max-height: calc(100% * var(--zoom, 1));
+  clip-path: inset(var(--corte)); transform: scale(var(--escala));
+}
+@supports (width: 1cqw) {
+  .leitor.paginado .leitor-corpo img {
+    width: calc(min(100cqw, 100cqh * var(--prop, 1.7778)) * var(--zoom, 1));
+    height: auto; max-width: none; max-height: none;
+  }
+}
+
+/* capa em pé do Castelo do Fantasma: mostra a arte inteira */
+.ep-card .capa:has(img[src*="castelo-do-fantasma"]) {
+  aspect-ratio: 1466 / 2031;
+}
+/* capa em pé do Concurso Pet-Estrela */
+.ep-card .capa:has(img[src*="concurso-pet-estrela"]) {
+  aspect-ratio: 3 / 4;
+}
+.ep-card .capa:has(img[src*="capa-ep2-v3"]) {
+  aspect-ratio: 1608 / 2048;
+}
+
+/* capa em pé da Super-Lua */
+.ep-card .capa:has(img[src*="historias/superlua"]) {
+  aspect-ratio: 1;
+}
+
+/* capa quadrada do Fundo do Mar */
+.ep-card .capa:has(img[src*="historias/fundo-do-mar"]) {
+  aspect-ratio: 1;
+}
+/* destaque: capa quadrada inteira, sem passar da altura da tela */
+.destaque .capa-g:has(img[src*="historias/fundo-do-mar"]) {
+  aspect-ratio: auto;
+  min-height: min(520px, 75vh);
+}
+.destaque img[src*="historias/fundo-do-mar"] {
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 760px) {
+  .destaque .capa-g:has(img[src*="historias/fundo-do-mar"]) {
+    aspect-ratio: 1;
+    min-height: 0;
+  }
+}
+
+/* capa dos Dinossauros */
+.ep-card .capa:has(img[src*="historias/dinossauros"]) {
+  aspect-ratio: 1;
+}
+
+/* capa quadrada da Floresta Encantada */
+.ep-card .capa:has(img[src*="historias/floresta-encantada"]) {
+  aspect-ratio: 1;
+}
+
+/* selo "Ep." embaixo para nao cobrir o titulo da capa */
+.ep-card .capa:has(img[src*="historias/floresta-encantada"]) .num {
+  top: auto;
+  bottom: 5px;
+}
+
+/* celular: respeita o recorte da câmera e as bordas */
+header.topo { padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }

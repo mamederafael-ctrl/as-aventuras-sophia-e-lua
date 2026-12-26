@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Aventuras de Sophia e Lua</title>
     <meta
       name="description"
@@ -14,7 +14,7 @@
       property="og:description"
       content="Quadrinhos, jogos e muita fofura com a Sophia e a cachorrinha Lua."
     />
-    <meta property="og:image" content="https://sophiaelua.com.br/img/capa-ep4.jpg" />
+    <meta property="og:image" content="https://sophiaelua.com.br/assets/historias/castelo-do-fantasma/capa.jpg" />
     <meta property="og:type" content="website" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="96x96" href="/img/icone-96.png" />
@@ -42,7 +42,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; media-src 'self'; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=16" />
     <link rel="stylesheet" href="polimento.css?v=3" />
     <link rel="stylesheet" href="lua.css" />
     <link rel="stylesheet" href="atelie2.css?v=7" />
@@ -50,10 +50,10 @@
     <link rel="stylesheet" href="palco-luzes.css?v=2" />
     <link rel="stylesheet" href="cinema.css?v=3" />
     <link rel="stylesheet" href="extras.css?v=5" />
-    <script src="script.js" defer></script>
+    <script src="script.js?v=21" defer></script>
     <script src="extras.js?v=4" defer></script>
     <script src="polimento.js?v=3" defer></script>
-    <script src="lua.js" defer></script>
+    <script src="lua.js?v=2" defer></script>
     <script src="atelie2.js?v=16" defer></script>
     <script src="transicao-atelie.js?v=9" defer></script>
     <script src="palco-luzes.js?v=2" defer></script>
@@ -326,8 +326,8 @@
             lendo quadrinhos e descobrindo segredos nas fichas!
           </p>
           <p class="mini-stats">
-            🎬 <strong id="nEps" data-alvo="8">0</strong> episódios ·
-            <strong id="nQuadros" data-alvo="69">0</strong> quadros de aventura
+            🎬 <strong id="nEps" data-alvo="7">0</strong> episódios ·
+            <strong id="nQuadros" data-alvo="46">0</strong> quadros de aventura
           </p>
           <p class="zerar-linha">
             <button type="button" class="zerar" id="zerarPainel">
@@ -540,7 +540,7 @@
                       ><b>🏆</b><small>Conquista</small></span
                     >
                     <span class="verso"
-                      >Venceu o prêmio Pequeno Grande Talento no Concurso
+                      >Foi campeã, com a Sophia, do Concurso
                       Pet-Estrela!</span
                     >
                   </span>
@@ -550,7 +550,7 @@
                     <span class="frente"
                       ><b>🦸</b><small>Super-Lua</small></span
                     >
-                    <span class="verso">Pequena, mas lendária!</span>
+                    <span class="verso">Voa para salvar os amigos!</span>
                   </span>
                 </button>
               </div>
@@ -981,7 +981,7 @@
                 aria-expanded="false"
                 aria-controls="atCenPainel"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src="img/aba-cenarios.webp"
                   alt=""
                   width="440"
@@ -1028,7 +1028,7 @@
                 data-aba="roupas"
                 aria-label="Roupas"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src="img/aba-roupas.webp"
                   alt=""
                   width="400"
@@ -1043,7 +1043,7 @@
                 data-aba="acess"
                 aria-label="Acessórios"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src="img/aba-acessorios.webp"
                   alt=""
                   width="400"
@@ -1058,7 +1058,7 @@
                 data-aba="calcados"
                 aria-label="Calçados"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src="img/aba-calcados.webp"
                   alt=""
                   width="400"
@@ -1073,7 +1073,7 @@
                 data-aba="lua"
                 aria-label="Lua"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src="img/aba-lua.webp"
                   alt=""
                   width="400"
@@ -1117,10 +1117,10 @@
           <a class="mural-botao" id="recadoLink" href="#recados">🐾 Escrever Recadinho</a>
           <p id="recadoAviso" role="status"></p>
           <div class="quadro">
-            <img class="varal" src="img/mural/varal.svg" alt="" width="900" height="56" />
+            <img loading="lazy" decoding="async" class="varal" src="img/mural/varal.svg" alt="" width="900" height="56" />
             <ul id="mural"></ul><i class="adesivo" aria-hidden="true" style="left:8%;top:20%;rotate:-20deg">🦴</i><i class="adesivo" aria-hidden="true" style="left:31%;top:17%;rotate:15deg">⭐</i><i class="adesivo" aria-hidden="true" style="left:87%;top:19%;rotate:10deg">🐾</i><i class="adesivo" aria-hidden="true" style="left:6%;top:54%;rotate:-10deg">🐾</i><i class="adesivo" aria-hidden="true" style="left:92%;top:32%;rotate:12deg">⭐</i><i class="adesivo" aria-hidden="true" style="left:91%;top:55%;rotate:8deg">💗</i><i class="adesivo" aria-hidden="true" style="left:35%;top:80%;rotate:-30deg">🦴</i><i class="adesivo" aria-hidden="true" style="left:30%;top:88%;rotate:-12deg">⭐</i><i class="adesivo" aria-hidden="true" style="left:68%;top:80%;rotate:0deg">😊</i>
             <div class="rodape-quadro">
-              <img src="img/mural/sophia-mural.webp" class="sophia" alt="Sophia" loading="lazy" />
+              <img src="img/mural/sophia-mural-2d.webp" class="sophia" alt="Sophia" loading="lazy" />
               <img src="img/mural/lua-mural.webp" class="lua-m" alt="Lua" loading="lazy" />
             </div>
           </div>
@@ -1161,7 +1161,7 @@
       </section>
     </main>
 
-    <audio id="musica" preload="metadata">
+    <audio id="musica" preload="none">
       <source src="audio/musica.ogg" type="audio/ogg" />
       <source src="audio/musica.mp3" type="audio/mpeg" />
     </audio>
