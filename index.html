@@ -14,7 +14,7 @@
       property="og:description"
       content="Quadrinhos, jogos e muita fofura com a Sophia e a cachorrinha Lua."
     />
-    <meta property="og:image" content="https://sophiaelua.com.br/assets/historias/castelo-do-fantasma/capa.jpg" />
+    <meta property="og:image" content="https://sophiaelua.com.br/assets/historias/castelo-do-fantasma/capa-v2.jpg" />
     <meta property="og:type" content="website" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="96x96" href="/img/icone-96.png" />
@@ -46,18 +46,24 @@
     <link rel="stylesheet" href="polimento.css?v=3" />
     <link rel="stylesheet" href="lua.css" />
     <link rel="stylesheet" href="atelie2.css?v=7" />
-    <link rel="stylesheet" href="transicao-atelie.css?v=9" />
+    <link rel="stylesheet" href="transicao-atelie.css?v=10" />
     <link rel="stylesheet" href="palco-luzes.css?v=2" />
     <link rel="stylesheet" href="cinema.css?v=3" />
     <link rel="stylesheet" href="extras.css?v=5" />
-    <script src="script.js?v=21" defer></script>
+    <link rel="stylesheet" href="historias.css" />
+    <link rel="stylesheet" href="fliperama.css?v=5" />
+    <script src="script.js?v=22" defer></script>
     <script src="extras.js?v=5" defer></script>
     <script src="polimento.js?v=3" defer></script>
     <script src="lua.js?v=2" defer></script>
     <script src="atelie2.js?v=16" defer></script>
-    <script src="transicao-atelie.js?v=9" defer></script>
+    <script src="cortina.js?v=1" defer></script>
+    <script src="transicao-atelie.js?v=10" defer></script>
     <script src="palco-luzes.js?v=2" defer></script>
     <script src="cinema.js?v=2" defer></script>
+    <link rel="stylesheet" href="pintar.css?v=19" />
+    <script src="pintar.js?v=17" defer></script>
+    <script src="fliperama.js" defer></script>
   </head>
 
   <body>
@@ -92,9 +98,9 @@
         <nav id="menu">
           <ul>
             <li><a href="#inicio">Início</a></li>
-            <li><a href="#personagens">Personagens</a></li>
             <li><a href="#quadrinhos">Quadrinhos</a></li>
             <li><a href="#historia">História</a></li>
+            <li><a href="#personagens">Personagens</a></li>
             <li><a href="#recados">Recadinhos</a></li>
             <li class="tem-sub" id="jogosItem">
               <a
@@ -197,6 +203,9 @@
                       decoding="async"
                     /><span>Lua Virtual</span></a
                   >
+                </li>
+                <li>
+                  <a href="#pintar"><img src="img/menu-pintar.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Pintar</span></a>
                 </li>
                 <li>
                   <a class="dest" href="#atelie"
@@ -375,6 +384,34 @@
               </button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="quadrinhos">
+        <div class="container">
+          <h2 class="revela">Quadrinhos</h2>
+          <p class="sub revela">
+            Leia as aventuras da Sophia e da Lua, um episódio de cada vez
+          </p>
+          <div class="destaque revela" id="destaque"></div>
+          <div
+            class="filtros"
+            id="filtros"
+            role="group"
+            aria-label="Filtrar episódios"
+          ></div>
+          <div class="episodios" id="episodios"></div>
+        </div>
+      </section>
+
+      <section class="historia" id="historia">
+        <div class="container">
+          <h2 class="revela">Linha do tempo</h2>
+          <p class="sub revela">Os momentos mais especiais de cada aventura</p>
+          <details class="linha-caixa">
+            <summary class="btn">Ver a linha do tempo</summary>
+            <div class="linha" id="linha"></div>
+          </details>
         </div>
       </section>
 
@@ -574,35 +611,24 @@
         </div>
       </section>
 
-      <section id="quadrinhos">
-        <div class="container">
-          <h2 class="revela">Quadrinhos</h2>
-          <p class="sub revela">
-            Leia as aventuras da Sophia e da Lua, um episódio de cada vez
-          </p>
-          <div class="destaque revela" id="destaque"></div>
-          <div
-            class="filtros"
-            id="filtros"
-            role="group"
-            aria-label="Filtrar episódios"
-          ></div>
-          <div class="episodios" id="episodios"></div>
-        </div>
-      </section>
+      
 
-      <section class="historia" id="historia">
-        <div class="container">
-          <h2 class="revela">Linha do tempo</h2>
-          <p class="sub revela">Os momentos mais especiais de cada aventura</p>
-          <div class="linha" id="linha"></div>
-        </div>
-      </section>
+      
 
       <section class="jogos" id="jogos">
         <div class="container">
           <h2 class="revela">Jogos da Sophia e da Lua</h2>
           <p class="sub revela">Mostre que você conhece a Sophia e a Lua!</p>
+          <nav class="fliper" aria-label="Escolha um jogo">
+            <a href="#quiz"><img src="img/card-quiz.webp" alt="Quiz Pet-Estrela" width="360" height="480" loading="lazy" decoding="async" /></a>
+            <a href="#memoria"><img src="img/card-memoria.webp" alt="Jogo da Memória" width="360" height="480" loading="lazy" decoding="async" /></a>
+            <a href="#toca"><img src="img/card-cade-lua.webp" alt="Cadê a Lua?" width="360" height="480" loading="lazy" decoding="async" /></a>
+            <a href="#siga"><img src="img/card-siga.webp" alt="Siga a Lua" width="360" height="480" loading="lazy" decoding="async" /></a>
+            <a href="#quebra"><img src="img/card-quebra.webp" alt="Quebra-cabeça" width="360" height="480" loading="lazy" decoding="async" /></a>
+            <a href="#luaVirtual"><img src="img/card-virtual.webp" alt="Lua Virtual" width="360" height="480" loading="lazy" decoding="async" /></a>
+            <a href="#atelie"><img src="img/card-atelie.webp" alt="Ateliê da Sophia e da Lua" width="360" height="480" loading="lazy" decoding="async" /></a>
+            <a href="#pintar"><img src="img/card-pintar.webp" alt="Pintar" width="360" height="480" loading="lazy" decoding="async" /></a>
+          </nav>
           <div class="caixa-jogo revela" id="quiz">
             <h3>🌟 Quiz Pet-Estrela</h3>
             <div class="lua-torce" id="luaTorce">
@@ -960,6 +986,12 @@
             </div>
           </div>
 
+          <div class="caixa-jogo jx revela" id="pintar">
+            <h3>🎨 Pintar</h3>
+            <p class="sub-j">Seu estúdio de pintura em tela cheia!</p>
+            <button class="btn" type="button" id="ptAbrir">🖌️ Abrir o estúdio</button>
+          </div>
+
           <div class="caixa-jogo atelie revela" id="atelie">
             <h3 class="titulo-atelie">
               <img
@@ -1202,6 +1234,32 @@
         <button class="lb" id="lAnt">◀ Anterior</button>
         <span id="lPos"></span>
         <button class="lb" id="lProx">Próximo ▶</button>
+      </div>
+    </div>
+
+    <div class="pt-estudio" id="ptEstudio" role="dialog" aria-modal="true" aria-label="Estúdio de pintura" hidden>
+      <div class="pt-nav"><button type="button" id="ptJogos"><img src="img/estudio/voltar.webp" alt="Voltar aos jogos" loading="lazy" decoding="async" /></button><button type="button" id="ptSair"><img src="img/estudio/sair.webp" alt="Sair para o início" loading="lazy" decoding="async" /></button></div>
+      <div class="pt-varal"><button type="button" class="pt-seta" data-d="-1" aria-label="Desenhos anteriores">‹</button><div class="pt-folhas" id="ptFolhas" role="group" aria-label="Desenhos"></div><button type="button" class="pt-seta" data-d="1" aria-label="Próximos desenhos">›</button></div>
+      <div class="pt-acoes"><button type="button" id="ptVoltar" data-rotulo="Desfazer" class="pt-ac azul" aria-label="Desfazer" title="Desfazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button><button type="button" id="ptRefazer" data-rotulo="Refazer" class="pt-ac cinza" aria-label="Refazer" title="Refazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button><button type="button" id="ptSalvar" data-rotulo="Salvar" class="pt-ac azul" aria-label="Salvar pintura" title="Salvar pintura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg></button><button type="button" id="ptLimpar" data-rotulo="Apagar" class="pt-ac vermelho" aria-label="Apagar" title="Apagar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button><a id="ptBranco" data-rotulo="Imprimir" class="pt-ac roxo" aria-label="Imprimir desenho para colorir" title="Imprimir desenho para colorir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg></a></div>
+      <div class="pt-ferr" id="ptFerr" role="group" aria-label="Ferramentas"><button type="button" data-f="balde" aria-pressed="true"><img src="img/estudio/balde.webp" alt="Balde" loading="lazy" decoding="async" /></button><button type="button" data-f="pincel" aria-pressed="false"><img src="img/estudio/pincel.webp" alt="Pincel" loading="lazy" decoding="async" /></button><button type="button" data-f="arco" aria-pressed="false"><img src="img/estudio/arco.webp" alt="Arco-íris" loading="lazy" decoding="async" /></button><button type="button" data-f="brilho" aria-pressed="false"><img src="img/estudio/brilho.webp" alt="Brilho" loading="lazy" decoding="async" /></button><button type="button" data-f="adesivo" aria-pressed="false"><img src="img/estudio/adesivo.webp" alt="Adesivo" loading="lazy" decoding="async" /></button><button type="button" data-f="borracha" aria-pressed="false"><img src="img/estudio/borracha.webp" alt="Borracha" loading="lazy" decoding="async" /></button></div>
+      <div class="pt-palco"><div class="pt-cavalete"><div class="pt-tela"><div id="ptZoom"><canvas id="ptCanvas" width="900" height="1200"></canvas><img id="ptLinhas" alt="Desenho para colorir" /></div></div></div><div class="pt-zoom" role="group" aria-label="Zoom"><button type="button" id="ptMenos" aria-label="Diminuir imagem">➖</button><output id="ptZoomNivel">100%</output><button type="button" id="ptMais" aria-label="Aumentar imagem">🔍➕</button><button type="button" id="ptMao" aria-label="Mover imagem" aria-pressed="false">✋</button></div></div>
+      <div class="pt-lado">
+        <div class="pt-painel">
+          <div class="pt-tam" id="ptTam" role="group" aria-label="Tamanho"></div>
+          <button type="button" id="ptTonsChave" role="switch" aria-checked="true" aria-label="Mostrar tons ao tocar na cor" title="Mostrar tons"><i></i></button>
+          <div class="pt-cores" id="ptCores" role="group" aria-label="Cores"></div>
+          <div class="pt-adesivos" id="ptAdesivos" role="group" aria-label="Adesivos" hidden></div>
+          <button type="button" class="pt-efeito" id="ptGrad" data-e="grad" aria-pressed="false" aria-label="Gradientes"></button>
+          <button type="button" class="pt-efeito" id="ptGlitter" data-e="glitter" aria-pressed="false" aria-label="Glitter"></button>
+          <button type="button" class="pt-efeito" id="ptMistura" aria-pressed="false" aria-label="Mistura: junta a próxima cor com a atual"></button>
+          <label class="pt-mais" title="Mais cores"><input type="color" id="ptOutra" aria-label="Mais cores" /></label>
+        </div>
+      </div>
+      <div class="pt-tons" id="ptTons" hidden>
+        <div class="pt-tons-caixa" role="dialog" aria-labelledby="ptTonsNome">
+          <b id="ptTonsNome"></b><button type="button" id="ptTonsX" aria-label="Fechar">✕</button>
+          <div id="ptGrade"></div>
+        </div>
       </div>
     </div>
 

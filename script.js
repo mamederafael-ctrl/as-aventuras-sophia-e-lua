@@ -8,8 +8,8 @@ const EPISODIOS = [
     categoria: "Amizade",
     tags: ["Concurso", "Amizade"],
     quadros: 6,
-    paginas: [1, 2, 3, 4, 5, 6].map((n) => `assets/historias/concurso-pet-estrela/0${n}.jpg`),
-    capa: "assets/historias/concurso-pet-estrela/capa-v3-ep.jpg",
+    paginas: [1, 2, 3, 4, 5, 6].map((n) => `assets/historias/concurso-pet-estrela/0${n}.webp`),
+    capa: "assets/historias/concurso-pet-estrela/capa-v3-ep.webp",
     falas: [
       "Sophia no parque: Oi, Lua! Pronta para mais uma pose? Lua: Sempre, Sophia!",
       "Sophia: Viu só, Lua? Um concurso para pet-estrelas! É a sua chance! Lua pensa: Talento? Eu sei dar a patinha e latir bem alto!",
@@ -32,7 +32,7 @@ const EPISODIOS = [
     categoria: "Natureza",
     tags: ["Praia", "Natureza"],
     quadros: 6,
-    paginas: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"].map((f) => PASTA_EP2 + f),
+    paginas: ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"].map((f) => PASTA_EP2 + f),
     falas: [
       "Sophia e Lua no food truck: Vamos levar lanchinhos saudáveis para a praia!",
       "Na praia, Sophia diz: O dia está perfeito! Vamos encontrar o lugar certo. Lua: Au au!",
@@ -41,7 +41,7 @@ const EPISODIOS = [
       "Diante de um baú na areia, Sophia pergunta: Uau! O que você achou?",
       "Sophia com um troféu: Conseguimos! Limpamos a praia e Lua é uma heroína! Lua: Au au! Sorrisão!",
     ],
-    capa: "img/capa-ep2-v3-ep.jpg",
+    capa: "img/capa-ep2-v3-ep.webp",
     resumo:
       "Com lanchinhos saudáveis do food truck, Sophia e Lua passeiam pela praia, mas encontram lixo por toda parte e uma tartaruguinha. É hora da Operação Limpeza Total! No fim, a Lua desenterra um baú do tesouro.",
     momentos: [
@@ -56,8 +56,8 @@ const EPISODIOS = [
     categoria: "Ciência",
     tags: ["Ciência", "Livros"],
     quadros: 6,
-    paginas: [1, 2, 3, 4, 5, 6].map((n) => `assets/historias/superlua/0${n}.jpg`),
-    capa: "assets/historias/superlua/capa-v4.jpg",
+    paginas: [1, 2, 3, 4, 5, 6].map((n) => `assets/historias/superlua/0${n}.webp`),
+    capa: "assets/historias/superlua/capa-v4.webp",
     falas: [
       "Na biblioteca, Sophia diz: Olha, Lua! Uma seção inteira de livros só sobre super-heróis de estimação! Vamos escolher um! Lua: Super-Lua? Eu gosto disso! Professora: Que descoberta incrível!",
       "Sophia: Vamos treinar agilidade, Lua! Pelo túnel... isso! Lua: Eu sou rápida como o vento!",
@@ -80,8 +80,8 @@ const EPISODIOS = [
     categoria: "Mistério",
     tags: ["Mistério", "Receitas"],
     quadros: 8,
-    paginas: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/historias/castelo-do-fantasma/0${n}.jpg`),
-    capa: "assets/historias/castelo-do-fantasma/capa-v2.jpg",
+    paginas: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/historias/castelo-do-fantasma/0${n}.webp`),
+    capa: "assets/historias/castelo-do-fantasma/capa-v2.webp",
     falas: [
       "Noite. Sophia diz no portão do castelo: A última vez foi incrível, mas hoje é outra história, Lua! Sem futebol! Lua: Au au!",
       "Sophia: Aqui está tão silencioso. Cadê o nosso amigo fan...",
@@ -106,8 +106,8 @@ const EPISODIOS = [
     categoria: "Aventura",
     tags: ["Dinossauros", "Aventura"],
     quadros: 7,
-    paginas: [1, 2, 3, 4, 5, 6, 7].map((n) => `assets/historias/dinossauros/0${n}.jpg`),
-    capa: "assets/historias/dinossauros/capa-v2.jpg",
+    paginas: [1, 2, 3, 4, 5, 6, 7].map((n) => `assets/historias/dinossauros/0${n}.webp`),
+    capa: "assets/historias/dinossauros/capa-v2.webp",
     falas: [
       "Perto de um vulcão, Sophia diz: Uau, Lua! Olha só onde nós viemos parar! Lua: Au! Au!",
       "Sophia: Olha, Lua! Um estegossauro perto do rio! Lua: Au! Au!",
@@ -131,8 +131,8 @@ const EPISODIOS = [
     categoria: "Magia",
     tags: ["Floresta", "Fada"],
     quadros: 6,
-    paginas: [1, 2, 3, 4, 5, 6].map((n) => `assets/historias/floresta-encantada/0${n}.jpg`),
-    capa: "assets/historias/floresta-encantada/capa-v2.jpg",
+    paginas: [1, 2, 3, 4, 5, 6].map((n) => `assets/historias/floresta-encantada/0${n}.webp`),
+    capa: "assets/historias/floresta-encantada/capa-v2.webp",
     falas: [
       "Na floresta de cogumelos gigantes, Sophia diz: Que floresta mágica, Lua! Vamos descobrir seus segredos! Lua: Au! Au!",
       "Sophia: Olha, Lua! Uma fada nos guiando por esse jardim! Lua: Au! Au!",
@@ -151,8 +151,8 @@ const EPISODIOS = [
     categoria: "Aventura",
     tags: ["Mar", "Natureza"],
     quadros: 7,
-    paginas: [1, 2, 3, 4, 5, 6, 7].map((n) => `assets/historias/fundo-do-mar/0${n}.jpg`),
-    capa: "assets/historias/fundo-do-mar/capa-v2.jpg",
+    paginas: [1, 2, 3, 4, 5, 6, 7].map((n) => `assets/historias/fundo-do-mar/0${n}.webp`),
+    capa: "assets/historias/fundo-do-mar/capa-v2.webp",
     falas: [
       "Sophia mergulha com a Lua: Uau, Lua! Olha esse recife! Lua: Au! Au!",
       "Perto dos golfinhos, Sophia diz: Eles são tão lindos! Lua: Au! Au!",
@@ -962,24 +962,23 @@ $("#destaque").innerHTML =
   <div class="info"><span class="selo">NOVO! Ep. ${ultimo.id}</span><h3>${ultimo.titulo}</h3><p>${ultimo.resumo}</p>${tagsHtml(ultimo.tags)}
   <div><button class="btn" data-abrir="${ultimo.id}">📖 Ler agora</button></div></div>`;
 
-const card = (
-  e,
-  i,
-) => `<article class="ep-card" style="animation-delay:${i * 0.08}s">
-  <button class="capa" data-abrir="${e.id}" aria-label="Ler o episódio ${e.id}: ${e.titulo}"><img src="${e.capa}" alt="" loading="lazy" decoding="async"><span class="num">Ep. ${e.id}</span><span class="qtd">${e.quadros} quadros</span></button>
-  <div class="corpo"><h3>${e.titulo}</h3>${e.selo ? `<p><strong>${e.selo}</strong></p>` : ""}${tagsHtml(e.tags)}<p>${e.resumo}</p><div><button class="btn" data-abrir="${e.id}"${e.paginas ? " data-tela" : ""}>${e.paginas ? "⛶ Ler em tela cheia" : "📖 Ler episódio"}</button></div></div></article>`;
+let lidos = [];
+try {
+  lidos = JSON.parse(localStorage.getItem("sl-lidos")) || [];
+} catch (e) {}
+const card = (e) => `<article class="ep-card">
+  <button class="capa" data-abrir="${e.id}"${e.paginas ? " data-tela" : ""} aria-label="Ler o episódio ${e.id}: ${e.titulo}"><img src="${e.capa}" alt="" loading="lazy" decoding="async"><span class="num">Ep. ${e.id}</span><span class="qtd">${lidos.includes(e.id) ? "✓ Lido" : e.quadros + " quadros"}</span></button>
+  <div class="corpo"><h3>${e.titulo}</h3><p>${e.resumo}</p><div><button class="btn" data-abrir="${e.id}"${e.paginas ? " data-tela" : ""}>📖 Ler</button></div></div></article>`;
 const breve = `<article class="ep-card breve" style="animation-delay:.4s"><div class="capa">🔒</div><div class="corpo"><h3>Em breve!</h3><p>Novas aventuras da Sophia e da Lua estão a caminho.</p></div></article>`;
-function desenhaGrade(cat) {
-  const lista = EPISODIOS.filter((e) => cat === "Todos" || e.categoria === cat);
-  $("#episodios").innerHTML =
-    lista.map(card).join("") + (cat === "Todos" ? breve : "");
+let ordem = "antigos";
+function desenhaGrade() {
+  // o episódio mais novo já aparece no destaque
+  const lista = EPISODIOS.filter((e) => e !== ultimo);
+  if (ordem === "novos") lista.reverse();
+  $("#episodios").innerHTML = lista.map(card).join("") + breve;
 }
-const cats = ["Todos", ...new Set(EPISODIOS.map((e) => e.categoria))];
-$("#filtros").innerHTML = cats
-  .map(
-    (c, i) =>
-      `<button class="chip${i ? "" : " ativo"}" data-cat="${c}" aria-pressed="${!i}">${c}</button>`,
-  )
+$("#filtros").innerHTML = [["antigos", "Do começo"], ["novos", "Mais novos"]]
+  .map(([v, t], i) => `<button class="chip${i ? "" : " ativo"}" data-ord="${v}" aria-pressed="${!i}">${t}</button>`)
   .join("");
 $("#filtros").addEventListener("click", (e) => {
   const b = e.target.closest(".chip");
@@ -988,9 +987,10 @@ $("#filtros").addEventListener("click", (e) => {
     x.classList.toggle("ativo", x === b);
     x.setAttribute("aria-pressed", x === b);
   });
-  desenhaGrade(b.dataset.cat);
+  ordem = b.dataset.ord;
+  desenhaGrade();
 });
-desenhaGrade("Todos");
+desenhaGrade();
 
 $("#linha").innerHTML = EPISODIOS.map(
   (e) => `<article class="marco revela" data-n="${e.id}"><h3>${e.titulo}</h3>
@@ -1034,14 +1034,26 @@ function mostraPagina(i) {
   limg.alt = `Quadro ${pag + 1}. ${e.falas?.[pag] || e.titulo}`;
   $("#lPos").textContent = `Quadro ${pag + 1} / ${n}`;
   $("#lAnt").disabled = pag === 0;
-  $("#lProx").disabled = pag === n - 1;
+  const fim = pag === n - 1;
+  $("#lProx").disabled = fim && atual === EPISODIOS.length - 1;
+  $("#lProx").textContent = fim && atual < EPISODIOS.length - 1 ? "Próximo episódio ▶" : "Próximo ▶";
+  if (fim && !lidos.includes(e.id)) {
+    lidos.push(e.id);
+    try {
+      localStorage.setItem("sl-lidos", JSON.stringify(lidos));
+    } catch (err) {}
+    desenhaGrade();
+  }
   zoom = 1;
   aplicaZoom();
   corpo.scrollTo(0, 0);
   if (e.paginas[pag + 1]) new Image().src = e.paginas[pag + 1];
 }
 // setas, botões e swipe: quadro a quadro, ou episódio a episódio
-const passo = (d) => (paginas() ? mostraPagina(pag + d) : mostra(atual + d));
+const passo = (d) => {
+  if (!paginas() || (d > 0 && pag === paginas().length - 1)) return mostra(atual + d);
+  mostraPagina(pag + d);
+};
 function mostra(i) {
   atual = Math.max(0, Math.min(EPISODIOS.length - 1, i));
   const e = EPISODIOS[atual];

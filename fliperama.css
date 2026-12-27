@@ -1,0 +1,27 @@
+/* fliperama: cartões ilustrados e um jogo aberto por vez */
+.fliper { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; max-width: 900px; margin: 0 auto 2rem; padding-top: .8rem; }
+.fliper a { position: relative; width: calc(25% - .9rem); border-radius: 13% / 10%; transition: transform .2s; }
+.fliper a img { display: block; width: 100%; height: auto; border-radius: inherit; filter: drop-shadow(0 6px 10px rgba(60, 0, 60, .25)); }
+.fliper a:hover, .fliper a:focus-visible { transform: translateY(-6px) scale(1.03); }
+.fliper a:focus-visible, .fliper a[aria-current] { outline: 4px solid #ffd23f; outline-offset: 4px; }
+.fliper a[aria-current]::after { content: "Jogando"; position: absolute; top: 0; left: 50%; transform: translate(-50%, -55%); padding: .2rem .8rem; border: 3px solid #ffd23f; border-radius: 99px; background: #e6007e; color: #fff; font-weight: 800; font-size: .8rem; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 700px) { .fliper { gap: .9rem; } .fliper a { width: calc(50% - .45rem); } }
+@media (prefers-reduced-motion: reduce) { .fliper a { transition: none; } }
+#jogos .caixa-jogo.fechado:not(.at-tela) { display: none !important; }
+.voltar-jogos { display: block; margin: 1.5rem auto 0; }
+
+/* o menu do topo (regra "nav" no celular) não deve afetar os cartões dos jogos */
+nav.fliper { position: relative; top: auto; max-height: none; overflow: visible; padding: .8rem 0 0; background: none; animation: none; }
+
+/* Ateliê em tela cheia: a seção dos jogos fica acima das seções seguintes (mural) */
+html.at-cheia #jogos { z-index: 60; }
+
+/* celular deitado: barra do topo compacta, sem quebrar o logo */
+@media (min-width: 761px) and (max-height: 500px) and (orientation: landscape) {
+  header.topo .container { padding-block: .25rem; flex-wrap: nowrap; }
+  header.topo .logo { white-space: nowrap; font-size: 1.15rem; }
+  header.topo nav ul { gap: .1rem; flex-wrap: nowrap; }
+  header.topo nav a { padding: .25rem .45rem; font-size: .82rem; white-space: nowrap; }
+  header.topo nav .submenu a { font-size: .9rem; }
+  header.topo .submenu { max-height: calc(100vh - 4rem); overflow-y: auto; }
+}

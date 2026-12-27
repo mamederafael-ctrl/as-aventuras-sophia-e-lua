@@ -10,21 +10,11 @@
 
   const h = document.documentElement;
   const poucoMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const MAX = 3500; // se as imagens demorarem demais, entra assim mesmo
   const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-  // cortina rosa
-  const ov = document.createElement("div");
-  ov.id = "transAtelie";
-  ov.setAttribute("aria-hidden", "true");
-  const FOTO = "img/transicao-atelie.webp?v=3";
-  new Image().src = FOTO; // já deixa a imagem da transição carregada antes do clique
-  ov.innerHTML = `<img class="ta-foto" src="${FOTO}" alt="" decoding="async" /><div class="ta-texto"><p></p><div class="ta-barra"><i></i></div></div>`;
+  // cortina rosa (código em cortina.js)
+  const ov = Cortina.cria("transAtelie", "img/transicao-atelie.webp?v=3");
   const txt = ov.querySelector("p");
-  document.body.appendChild(ov);
-  const trava = (e) => e.preventDefault();
-  ov.addEventListener("wheel", trava, { passive: false });
-  ov.addEventListener("touchmove", trava, { passive: false });
 
   // botão de voltar
   const voltar = document.createElement("button");
@@ -147,20 +137,10 @@
     h.style.scrollBehavior = ant;
   };
 
-  // cortina: cobre a tela, roda "acao" por baixo dela e some
   const transita = async (texto, min, x, y, acao) => {
     ocupado = true;
     txt.textContent = texto;
-    ov.style.setProperty("--x", x + "px");
-    ov.style.setProperty("--y", y + "px");
-    ov.style.setProperty("--dur", Math.max(0.2, (min - 300) / 1000) + "s");
-    void ov.offsetWidth; // reinicia a animação
-    ov.classList.add("abre");
-    await Promise.all([espera(min), acao.antes ? Promise.race([acao.antes(), espera(MAX)]) : null]);
-    acao.durante();
-    ov.classList.add("fecha");
-    await espera(650);
-    ov.classList.remove("abre", "fecha");
+    await Cortina.passa(ov, { x, y, min, ...acao });
     ocupado = false;
   };
 

@@ -1,0 +1,144 @@
+/* ===== Estúdio de pintura em tela cheia ===== */
+.pt-estudio { position: fixed; inset: 0; z-index: 9000; display: grid; gap: 8px; padding: 8px; box-sizing: border-box; overflow: hidden;
+  grid-template-columns: minmax(0, 19vw) minmax(0, 1fr) minmax(232px, 19vw); grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "nav varal lado" "ferr varal lado" "ferr palco lado" "acoes palco lado";
+  background: linear-gradient(180deg, #f9e7cb, #eccb9c); overscroll-behavior: contain; -webkit-user-select: none; user-select: none; }
+.pt-estudio[hidden], .pt-estudio [hidden] { display: none !important; }
+.pt-estudio button, .pt-estudio .pt-ac, .pt-estudio .pt-mais { border: 0; padding: 0; margin: 0; background: none; font: inherit; }
+.pt-estudio img { -webkit-user-drag: none; }
+.pt-estudio :focus-visible { outline: 3px solid #e6007e; outline-offset: 2px; }
+
+/* Voltar / Sair */
+.pt-nav { grid-area: nav; display: flex; gap: 6px; align-items: center; }
+.pt-nav button { flex: 1; min-width: 0; }
+.pt-nav img { width: 100%; height: clamp(34px, 8vh, 64px); object-fit: contain; }
+
+/* varal de desenhos */
+.pt-varal { grid-area: varal; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pt-estudio .pt-seta { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #6a2c91; font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.pt-folhas { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; padding: 4px; scrollbar-width: none; }
+.pt-estudio .pt-folhas button { flex: none; height: clamp(48px, 9vh, 76px); aspect-ratio: 8 / 5; border: 3px solid #fff; border-radius: 8px; background: #fff; overflow: hidden; box-shadow: 0 3px 8px #0003; }
+.pt-estudio .pt-folhas button[aria-pressed="true"] { border-color: #e6007e; }
+.pt-folhas img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ferramentas */
+.pt-ferr { grid-area: ferr; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 130px); align-content: center; gap: 8px; min-height: 0; }
+.pt-ferr button { min-width: 0; min-height: 0; border-radius: 14px; }
+.pt-ferr img { width: 100%; height: 100%; object-fit: contain; }
+.pt-estudio .pt-ferr button[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 4px #e6007e; }
+
+/* desfazer, refazer, salvar, apagar, imprimir */
+.pt-acoes { grid-area: acoes; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; padding-bottom: 14px; }
+.pt-estudio .pt-ac { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #29a3e8; box-shadow: 0 3px 0 #0003; }
+.pt-estudio .pt-ac.cinza { background: #8b93a3; }
+.pt-estudio .pt-ac.vermelho { background: #ef4565; }
+.pt-estudio .pt-ac.roxo { background: #8a4fd0; }
+.pt-ac svg { width: 60%; height: 60%; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pt-ac::after { content: attr(data-rotulo); position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); font-size: .65rem; font-weight: 800; color: #5a3418; white-space: nowrap; }
+
+/* cavalete, folha e zoom */
+.pt-palco { grid-area: palco; position: relative; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
+/* moldura fina de madeira: a folha usa quase toda a altura disponível */
+.pt-cavalete { display: contents; }
+.pt-tela { position: relative; width: min(100cqw - 28px, (100cqh - 28px) * 3 / 4); aspect-ratio: 3 / 4; overflow: hidden; background: #fff; touch-action: none; box-shadow: 0 0 0 10px #dca46a, 0 0 0 13px #9c6232, 0 8px 18px 8px #0003; }
+#ptZoom { position: absolute; inset: 0; transform-origin: 0 0; }
+#ptCanvas, #ptLinhas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#ptCanvas { touch-action: none; cursor: crosshair; }
+#ptLinhas { pointer-events: none; mix-blend-mode: multiply; }
+.pt-tela[data-ferr="balde"] #ptCanvas { cursor: url("img/estudio/cur-balde.png") 46 43, crosshair; }
+.pt-tela[data-ferr="pincel"] #ptCanvas { cursor: url("img/estudio/cur-pincel.png") 3 53, crosshair; }
+.pt-tela[data-ferr="arco"] #ptCanvas { cursor: url("img/estudio/cur-arco.png") 28 30, crosshair; }
+.pt-tela[data-ferr="brilho"] #ptCanvas { cursor: url("img/estudio/cur-brilho.png") 44 13, crosshair; }
+.pt-tela[data-ferr="adesivo"] #ptCanvas { cursor: url("img/estudio/cur-adesivo.png") 28 28, crosshair; }
+.pt-tela[data-ferr="borracha"] #ptCanvas { cursor: url("img/estudio/cur-borracha.png") 10 48, crosshair; }
+.pt-tela.movendo #ptCanvas { cursor: grab; }
+.pt-zoom { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 99px; background: #fffd; color: #5a3418; font-weight: 800; font-size: .8rem; }
+.pt-estudio .pt-zoom button { min-width: 30px; height: 30px; border-radius: 99px; }
+.pt-estudio .pt-zoom button:disabled { opacity: .35; }
+.pt-estudio .pt-zoom button[aria-pressed="true"] { background: #ffd23f; }
+.pt-dedo { position: fixed; max-width: none; opacity: .85; pointer-events: none; z-index: 2; }
+
+/* painel de cores: botões transparentes sobre a arte */
+.pt-lado { grid-area: lado; min-height: 0; container-type: size; display: grid; place-items: center; }
+.pt-painel { position: relative; width: min(100cqw, 100cqh * 584 / 1106); aspect-ratio: 584 / 1106; background: url("img/estudio/painel-cores.webp") center / 100% 100% no-repeat; }
+.pt-tam, .pt-cores { display: contents; }
+.pt-estudio .pt-tam button { position: absolute; left: calc(15.75% + var(--i) * 14.75%); top: 24.2%; width: 13%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); }
+.pt-estudio .pt-cores button { position: absolute; left: calc(20.75% + var(--c) * 29%); top: calc(36.1% + var(--l) * 12.45%); width: 22%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); }
+.pt-estudio .pt-tam button[aria-pressed="true"], .pt-estudio .pt-cores button[aria-pressed="true"] { box-shadow: 0 0 0 4px #e6007e; }
+.pt-estudio #ptTonsChave { position: absolute; right: 9%; top: 24.2%; width: 14%; height: 3.6%; transform: translateY(-50%); border-radius: 99px; background: #b9a590; }
+#ptTonsChave i { position: absolute; top: 2px; bottom: 2px; left: 2px; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+.pt-estudio #ptTonsChave[aria-checked="true"] { background: #43b649; }
+#ptTonsChave[aria-checked="true"] i { left: auto; right: 2px; }
+.pt-estudio .pt-efeito { position: absolute; top: 84.3%; width: 26%; height: 8.4%; transform: translate(-50%, -50%); border-radius: 12px; }
+#ptGrad { left: 20%; }
+#ptGlitter { left: 50%; }
+#ptMistura { left: 79.5%; }
+.pt-estudio .pt-efeito[aria-pressed="true"] { box-shadow: 0 0 0 4px #e6007e; }
+.pt-mais { position: absolute; left: 7%; right: 7%; bottom: 1%; height: 7%; cursor: pointer; }
+.pt-mais input { width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.pt-mais:focus-within { outline: 3px solid #e6007e; }
+.pt-adesivos { position: absolute; left: 7%; right: 7%; top: 30%; height: 49%; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 16px; background: #fdebcb; }
+.pt-estudio .pt-adesivos button { font-size: 1.9rem; border-radius: 12px; min-height: 0; }
+.pt-estudio .pt-adesivos button[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 3px #e6007e inset; }
+
+/* janela de tons */
+.pt-tons { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; background: #0006; }
+.pt-tons-caixa { width: min(92vw, 340px); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 14px; border-radius: 18px; background: #fff6e6; color: #5a3418; }
+.pt-estudio #ptTonsX { width: 34px; height: 34px; border-radius: 50%; background: #ef4565; color: #fff; }
+#ptGrade { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pt-estudio #ptGrade button { height: 36px; border-radius: 10px; border: 2px solid #0002; }
+.pt-estudio #ptGrade button[aria-pressed="true"] { border: 3px solid #5a3418; }
+
+/* tela deitada: cavalete largo; desenhos deitados preenchem o quadro, os em pé ficam centralizados */
+@media (orientation: landscape) {
+  .pt-cavalete { display: block; position: relative; width: min(100cqw, 100cqh * 764 / 648); aspect-ratio: 764 / 648; background: url("img/estudio/cavalete-v2.webp") center / 100% 100% no-repeat; }
+  .pt-tela { position: absolute; left: 50%; top: 14.04%; width: auto; height: 68%; transform: translateX(-50%); box-shadow: none; }
+  .pt-tela.deitada { aspect-ratio: 8 / 5; }
+}
+
+/* celular em pé: tudo em uma coluna, com o painel compacto */
+@media (orientation: portrait) {
+  .pt-estudio { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; grid-template-areas: "nav" "varal" "palco" "acoes" "ferr" "lado"; gap: 6px; }
+  .pt-nav { justify-content: space-between; }
+  .pt-nav button { flex: 0 0 110px; }
+  .pt-nav img { height: 38px; }
+  .pt-estudio .pt-folhas button { height: 48px; }
+  .pt-tela { width: min(100cqw - 8px, (100cqh - 8px) * 3 / 4); box-shadow: 0 0 0 3px #9c6232; }
+  .pt-tela.deitada { width: min(100cqw - 8px, (100cqh - 8px) * 8 / 5); aspect-ratio: 8 / 5; }
+  .pt-ferr { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 56px; }
+  .pt-lado { container-type: normal; display: block; }
+  .pt-painel { width: 100%; aspect-ratio: auto; background: none; display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; align-items: center; justify-items: center; }
+  .pt-tam, .pt-cores { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(6, 1fr); gap: 6px; justify-items: center; width: 100%; }
+  .pt-tam { grid-column: 1 / 10; grid-row: 1; grid-template-columns: repeat(4, 1fr); }
+  .pt-estudio .pt-tam button, .pt-estudio .pt-cores button { position: static; transform: none; width: 34px; border: 3px solid #fff; }
+  .pt-estudio .pt-tam button { display: grid; place-items: center; background: #fff; }
+  .pt-tam button::before { content: ""; width: calc(7px + var(--i) * 6px); aspect-ratio: 1; border-radius: 50%; background: #8a5530; }
+  .pt-estudio #ptTonsChave { position: relative; inset: auto; transform: none; grid-column: 10 / -1; grid-row: 1; width: 48px; height: 26px; }
+  .pt-estudio .pt-cores button:nth-child(1) { background: #f8405a; }
+  .pt-estudio .pt-cores button:nth-child(2) { background: #ff8226; }
+  .pt-estudio .pt-cores button:nth-child(3) { background: #ffcb28; }
+  .pt-estudio .pt-cores button:nth-child(4) { background: #57cc40; }
+  .pt-estudio .pt-cores button:nth-child(5) { background: #349ff8; }
+  .pt-estudio .pt-cores button:nth-child(6) { background: #9b45f8; }
+  .pt-estudio .pt-cores button:nth-child(7) { background: #ff66b0; }
+  .pt-estudio .pt-cores button:nth-child(8) { background: #94522c; }
+  .pt-estudio .pt-cores button:nth-child(9) { background: #262626; }
+  .pt-estudio .pt-cores button:nth-child(10) { background: #ffffff; }
+  .pt-estudio .pt-cores button:nth-child(11) { background: #eed3ac; }
+  .pt-estudio .pt-cores button:nth-child(12) { background: #aab1ba; }
+  .pt-estudio .pt-efeito { position: static; transform: none; grid-column: span 3; width: 100%; height: 34px; background: #fff; color: #5a3418; font-weight: 800; font-size: .75rem; }
+  .pt-estudio .pt-efeito[aria-pressed="true"] { background: #ffd23f; }
+  #ptGrad::after { content: "Gradiente"; }
+  #ptGlitter::after { content: "Glitter"; }
+  #ptMistura::after { content: "Mistura"; }
+  .pt-mais { position: relative; inset: auto; grid-column: span 3; width: 100%; height: 34px; border-radius: 12px; background: #fff; }
+  .pt-mais::before { content: "Mais cores"; position: absolute; inset: 0; display: grid; place-items: center; color: #5a3418; font-weight: 800; font-size: .75rem; }
+  .pt-adesivos { position: static; grid-column: 1 / -1; width: 100%; height: auto; grid-template-columns: repeat(5, 1fr); }
+  .pt-zoom { top: 0; bottom: auto; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) { .pt-estudio .pt-ac { flex: none; width: 34px; height: 34px; } .pt-estudio .pt-acoes { gap: 14px; } .pt-ac::after { font-size: .55rem; } }
+@media (orientation: landscape) and (max-height: 500px) { .pt-estudio { grid-template-columns: minmax(0, 19vw) minmax(0, 1fr) minmax(232px, 19vw); } }
+
+/* abertura "Hora de pintar": o resto do visual vem de transicao-atelie.css */
+#transPintar { z-index: 9600; background: linear-gradient(180deg, #f6dfbd 0%, #f3d7b0 50%, #e9c293 100%); }

@@ -1,0 +1,11 @@
+/* organização da área de historinhas */
+#quadrinhos .episodios { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 1.2rem; }
+#quadrinhos .ep-card { display: flex; flex-direction: column; }
+#quadrinhos .ep-card .corpo { flex: 1; display: flex; flex-direction: column; gap: .6rem; }
+#quadrinhos .ep-card .corpo p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+#quadrinhos .ep-card .corpo > div { margin-top: auto; }
+.linha-caixa { text-align: center; }
+.linha-caixa > summary { display: inline-block; list-style: none; cursor: pointer; }
+.linha-caixa > summary::-webkit-details-marker { display: none; }
+.linha-caixa[open] > summary { margin-bottom: 2rem; }
+.linha-caixa .linha { text-align: left; }
